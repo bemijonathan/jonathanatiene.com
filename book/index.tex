@@ -1,0 +1,1777 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Hugging Face for Humans},
+  pdfauthor={Jonathan Atiene},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Hugging Face for Humans}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A Software Engineer's Guide to Choosing, Evaluating,
+Fine-Tuning and Shipping Open Models}
+\author{Jonathan Atiene}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Hugging Face for Humans}\label{hugging-face-for-humans}
+\addcontentsline{toc}{chapter}{Hugging Face for Humans}
+
+\markboth{Hugging Face for Humans}{Hugging Face for Humans}
+
+Open models have become easier to download and harder to choose.
+
+The Hugging Face ecosystem gives us models, datasets, libraries, demos
+and infrastructure. That abundance is useful, but it also creates a
+practical problem. A software engineer can run a model in five lines of
+code without knowing whether it is the right model, whether its licence
+permits the intended use, how its evaluation should be interpreted or
+what will happen when it meets production traffic.
+
+This book is a map for that journey.
+
+It is written for software engineers who want to build with open models
+without pretending to be machine-learning researchers. We will learn
+enough theory to make good engineering decisions, but each concept will
+end in something observable: code, a measurement, a failure case or a
+deployed application.
+
+\section*{What you will be able to
+do}\label{what-you-will-be-able-to-do}
+\addcontentsline{toc}{section}{What you will be able to do}
+
+\markright{What you will be able to do}
+
+By the end of the book, you will be able to:
+
+\begin{itemize}
+\tightlist
+\item
+  understand how the Hugging Face ecosystem fits together;
+\item
+  read model and dataset cards critically;
+\item
+  select a model using task, hardware, licence and quality constraints;
+\item
+  run small models locally with Python and JavaScript;
+\item
+  prepare data and decide whether adaptation is justified;
+\item
+  evaluate behaviour beyond a public leaderboard;
+\item
+  ship an observable application with clear human boundaries.
+\end{itemize}
+
+\section*{The governing principle}\label{the-governing-principle}
+\addcontentsline{toc}{section}{The governing principle}
+
+\markright{The governing principle}
+
+\begin{quote}
+Do not begin with a fashionable model. Begin with a decision you need
+the system to make well.
+\end{quote}
+
+\section*{Independent publication}\label{independent-publication}
+\addcontentsline{toc}{section}{Independent publication}
+
+\markright{Independent publication}
+
+This is an independent educational work by Jonathan Atiene. It is not
+affiliated with or endorsed by Hugging Face, Inc.~Product names and
+trademarks belong to their respective owners.
+
+\bookmarksetup{startatroot}
+
+\chapter*{Preface}\label{preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+\markboth{Preface}{Preface}
+
+\section*{Why I am writing this book}\label{why-i-am-writing-this-book}
+\addcontentsline{toc}{section}{Why I am writing this book}
+
+\markright{Why I am writing this book}
+
+Answer these questions in your first draft:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  When did you first encounter Hugging Face?
+\item
+  What did you initially think it was?
+\item
+  Which parts of the ecosystem confused you?
+\item
+  What did building real AI products teach you that documentation did
+  not?
+\item
+  What do software engineers misunderstand about open models?
+\item
+  Why does this book need to exist alongside the official courses and
+  documentation?
+\item
+  What should the reader be able to build or decide by the final page?
+\end{enumerate}
+
+\section*{Who this book is for}\label{who-this-book-is-for}
+\addcontentsline{toc}{section}{Who this book is for}
+
+\markright{Who this book is for}
+
+This book is for a software engineer who can read Python, use a terminal
+and understand an API. The reader does not need a machine-learning
+degree.
+
+The reader may be:
+
+\begin{itemize}
+\tightlist
+\item
+  moving from backend or full-stack engineering into AI;
+\item
+  evaluating open models for a product;
+\item
+  trying to understand model cards, datasets and licences;
+\item
+  deciding between prompting, retrieval, fine-tuning and another model;
+\item
+  responsible for making an AI prototype reliable enough to operate.
+\end{itemize}
+
+\section*{Who this book is not for}\label{who-this-book-is-not-for}
+\addcontentsline{toc}{section}{Who this book is not for}
+
+\markright{Who this book is not for}
+
+This book is not an encyclopaedia of every Hugging Face library. It is
+not a mathematical treatment of transformer architecture. It is not a
+list of notebook recipes without engineering judgment.
+
+\section*{How to use the book}\label{how-to-use-the-book}
+\addcontentsline{toc}{section}{How to use the book}
+
+\markright{How to use the book}
+
+Each chapter has five layers:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Observation:} the practical confusion that begins the chapter.
+\item
+  \textbf{Mechanism:} the technical model needed to understand it.
+\item
+  \textbf{Experiment:} runnable code that makes the mechanism
+  observable.
+\item
+  \textbf{Failure:} a realistic way the approach can break.
+\item
+  \textbf{Decision:} a reusable framework for choosing what to do next.
+\end{enumerate}
+
+Readers can follow the book with small, public models on ordinary
+hardware. Heavier experiments are clearly marked and remain optional.
+
+\part{Part I --- Finding your way}
+
+\chapter{Hugging Face Is Not Just a Model
+Library}\label{hugging-face-is-not-just-a-model-library}
+
+\section{Reader outcome}\label{reader-outcome}
+
+By the end of this chapter, the reader can explain the main parts of the
+Hugging Face ecosystem and choose the correct starting point for a task.
+
+\section{Central claim}\label{central-claim}
+
+Hugging Face is best understood as a connected development ecosystem:
+repositories hold reusable artifacts, libraries operate on them, Spaces
+make them interactive and infrastructure helps teams run them.
+
+The reader should leave with a map, not a list of product names.
+
+\section{Opening observation}\label{opening-observation}
+
+Possible opening tension:
+
+\begin{quote}
+Hugging Face makes it possible to run a model before you understand the
+system around it. That is both its greatest strength and the beginning
+of the confusion.
+\end{quote}
+
+\section{Chapter outline}\label{chapter-outline}
+
+\subsection{The five-minute mental
+model}\label{the-five-minute-mental-model}
+
+\begin{itemize}
+\tightlist
+\item
+  The Hub as a versioned collaboration layer.
+\item
+  Models as artifacts with code, weights, configuration and
+  documentation.
+\item
+  Datasets as versioned inputs with their own provenance and risks.
+\item
+  Spaces as executable demonstrations and small applications.
+\item
+  Libraries as interfaces between artifacts and engineering workflows.
+\end{itemize}
+
+\subsection{A repository is not merely a download
+page}\label{a-repository-is-not-merely-a-download-page}
+
+\begin{itemize}
+\tightlist
+\item
+  Git-backed history and revisions.
+\item
+  Model, dataset and Space repositories.
+\item
+  Cards, metadata, licences and files.
+\item
+  Why downloading unknown repository code can be risky.
+\end{itemize}
+
+\subsection{The library map}\label{the-library-map}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{huggingface\_hub} for Hub operations.
+\item
+  \texttt{transformers} for model inference and training interfaces.
+\item
+  \texttt{datasets} for loading and processing data.
+\item
+  \texttt{tokenizers} for turning inputs into model-readable units.
+\item
+  \texttt{accelerate} for device and distributed execution.
+\item
+  \texttt{evaluate} for reusable evaluation components.
+\item
+  \texttt{peft} and \texttt{trl} as later-stage adaptation tools.
+\item
+  \texttt{transformers.js} for browser and Node.js inference.
+\end{itemize}
+
+\subsection{Follow one artifact through the
+ecosystem}\label{follow-one-artifact-through-the-ecosystem}
+
+Trace one small text-classification model from its model card to local
+inference, an evaluation dataset and a simple demo.
+
+\subsection{What the ecosystem does not decide for
+you}\label{what-the-ecosystem-does-not-decide-for-you}
+
+\begin{itemize}
+\tightlist
+\item
+  Whether the model fits your task.
+\item
+  Whether a benchmark reflects your users.
+\item
+  Whether the licence fits your product.
+\item
+  Whether the model is safe or affordable to operate.
+\end{itemize}
+
+\section{Lab}\label{lab}
+
+\textbf{Lab 1: Trace one model from repository to result}
+
+The reader will:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  inspect the model card and repository files;
+\item
+  pin a revision;
+\item
+  download only the required artifacts;
+\item
+  run one inference locally;
+\item
+  record the model, revision, task and result.
+\end{enumerate}
+
+\section{Figures}\label{figures}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The ecosystem map: Hub at the centre, artifacts above, libraries below
+  and applications to the right.
+\item
+  Anatomy of a model repository.
+\item
+  One artifact's path from discovery to a user-facing result.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case}
+
+The reader chooses the most-downloaded model, runs arbitrary repository
+code and records neither the revision nor the licence.
+
+Explain why a successful output does not prove a sound engineering
+decision.
+
+\section{Decision tool}\label{decision-tool}
+
+Provide a table mapping common intentions to the correct starting point:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Intention
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Start here
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First question
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Use an existing model & Model Hub & What task and constraints do I
+have? \\
+Prepare training data & Datasets & Can I verify the source and
+licence? \\
+Demonstrate an idea & Spaces & Is this a demo or a production
+service? \\
+Run AI in a browser & Transformers.js & Does the model export to a
+supported runtime? \\
+\end{longtable}
+}
+
+\section{Evidence required}\label{evidence-required}
+
+\begin{itemize}
+\tightlist
+\item
+  Current official definitions of the Hub and repository types.
+\item
+  Current library boundaries from primary documentation.
+\item
+  A reproducible repository example pinned to a revision.
+\item
+  Security guidance for remote code and downloaded artifacts.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done}
+
+\begin{itemize}
+\tightlist
+\item
+  3,500--4,500 edited words.
+\item
+  One complete local example.
+\item
+  Three diagrams.
+\item
+  One failure investigation.
+\item
+  No unexplained Hugging Face library names.
+\end{itemize}
+
+\chapter{Choose a Model Without Trusting the
+Leaderboard}\label{choose-a-model-without-trusting-the-leaderboard}
+
+\section{Reader outcome}\label{reader-outcome-1}
+
+By the end of this chapter, the reader can turn a product requirement
+into a model shortlist and defend the final choice with evidence.
+
+\section{Central claim}\label{central-claim-1}
+
+Model selection is a constrained engineering decision. Public popularity
+and aggregate benchmark position are useful signals, but neither
+represents your product environment.
+
+\section{Opening observation}\label{opening-observation-1}
+
+\section{Chapter outline}\label{chapter-outline-1}
+
+\subsection{Begin with the decision, not the
+model}\label{begin-with-the-decision-not-the-model}
+
+\begin{itemize}
+\tightlist
+\item
+  Define the task and expected output.
+\item
+  Identify the cost of a wrong answer.
+\item
+  Establish latency, memory, privacy and deployment limits.
+\item
+  Define a minimum acceptable quality threshold.
+\end{itemize}
+
+\subsection{Read the model card
+critically}\label{read-the-model-card-critically}
+
+\begin{itemize}
+\tightlist
+\item
+  Intended use and excluded use.
+\item
+  Architecture and parameter count.
+\item
+  Context window and tokenizer.
+\item
+  Training data disclosures.
+\item
+  Evaluation results and missing evaluations.
+\item
+  Bias, risk and known limitations.
+\item
+  Licence and gated access.
+\end{itemize}
+
+\subsection{Translate model size into operational
+cost}\label{translate-model-size-into-operational-cost}
+
+\begin{itemize}
+\tightlist
+\item
+  Parameters, precision and approximate memory.
+\item
+  Quantization as a trade-off rather than a magic switch.
+\item
+  Input length, output length and throughput.
+\item
+  Cold starts and concurrent requests.
+\end{itemize}
+
+\subsection{Use leaderboards without outsourcing
+judgment}\label{use-leaderboards-without-outsourcing-judgment}
+
+\begin{itemize}
+\tightlist
+\item
+  Benchmark-task mismatch.
+\item
+  Contamination and overfitting.
+\item
+  Aggregate scores hiding important failures.
+\item
+  Why a smaller model can be the better system component.
+\end{itemize}
+
+\subsection{Build a shortlist}\label{build-a-shortlist}
+
+Compare three small models using the same inputs, environment and
+measurement method.
+
+\section{Lab}\label{lab-1}
+
+\textbf{Lab 2: A constraint-first model selection matrix}
+
+The reader will:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  write a task contract;
+\item
+  discover three candidate models;
+\item
+  extract comparable metadata;
+\item
+  run the same evaluation sample;
+\item
+  measure memory, latency and task performance;
+\item
+  record a decision with uncertainty.
+\end{enumerate}
+
+\section{Figures}\label{figures-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Constraint funnel from thousands of models to a shortlist of three.
+\item
+  Estimated memory at several numeric precisions.
+\item
+  Quality, latency and cost trade-off plot.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case-1}
+
+A benchmark-leading model cannot operate within the target device,
+licence or response-time constraint.
+
+\section{Decision tool}\label{decision-tool-1}
+
+Create a reusable model decision record:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Task:}
+\NormalTok{Users:}
+\NormalTok{Cost of error:}
+\NormalTok{Minimum quality:}
+\NormalTok{Maximum latency:}
+\NormalTok{Memory budget:}
+\NormalTok{Privacy boundary:}
+\NormalTok{Licence requirement:}
+\NormalTok{Candidates:}
+\NormalTok{Chosen model and revision:}
+\NormalTok{Rejected alternatives:}
+\NormalTok{Evidence:}
+\NormalTok{Known uncertainty:}
+\NormalTok{Review date:}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Evidence required}\label{evidence-required-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Official model-card guidance.
+\item
+  Official licence and gated-model guidance.
+\item
+  Primary benchmark documentation for any benchmark discussed.
+\item
+  Measurements collected by the book's own lab.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done-1}
+
+\begin{itemize}
+\tightlist
+\item
+  4,000--5,000 edited words.
+\item
+  Three models compared using one repeatable harness.
+\item
+  All performance claims linked to the measurement environment.
+\item
+  A downloadable decision template.
+\end{itemize}
+
+\part{Part II --- Working with open models}
+
+\chapter{Run Models Locally: Python and
+JavaScript}\label{run-models-locally-python-and-javascript}
+
+\section{Reader outcome}\label{reader-outcome-2}
+
+By the end of this chapter, the reader can run a small model locally,
+understand the execution path and decide whether Python, Node.js or the
+browser fits the application.
+
+\section{Central claim}\label{central-claim-2}
+
+Running locally is not only a cost decision. It changes privacy,
+latency, packaging, hardware access and the responsibility carried by
+the application.
+
+\section{Opening observation}\label{opening-observation-2}
+
+\section{Chapter outline}\label{chapter-outline-2}
+
+\subsection{\texorpdfstring{What happens during
+\texttt{from\_pretrained}}{What happens during from\_pretrained}}\label{what-happens-during-from_pretrained}
+
+\begin{itemize}
+\tightlist
+\item
+  Resolve repository and revision.
+\item
+  Download configuration, tokenizer and weights.
+\item
+  Cache artifacts.
+\item
+  Construct the model.
+\item
+  Select device and numeric precision.
+\end{itemize}
+
+\subsection{The canonical Python path}\label{the-canonical-python-path}
+
+\begin{itemize}
+\tightlist
+\item
+  Start with \texttt{pipeline} for a visible result.
+\item
+  Move to tokenizer and model classes when control is required.
+\item
+  Inspect inputs, outputs and generation settings.
+\item
+  Use inference mode and deterministic settings where possible.
+\end{itemize}
+
+\subsection{The focused JavaScript
+path}\label{the-focused-javascript-path}
+
+\begin{itemize}
+\tightlist
+\item
+  Browser versus Node.js execution.
+\item
+  Runtime model formats.
+\item
+  WebGPU and compatibility boundaries.
+\item
+  When local browser inference creates a meaningful privacy benefit.
+\end{itemize}
+
+\subsection{Compare the paths}\label{compare-the-paths}
+
+\begin{itemize}
+\tightlist
+\item
+  Developer experience.
+\item
+  Model and task coverage.
+\item
+  Memory and startup behaviour.
+\item
+  Deployment shape.
+\item
+  Observability and failure handling.
+\end{itemize}
+
+\subsection{Package a repeatable local
+experiment}\label{package-a-repeatable-local-experiment}
+
+\begin{itemize}
+\tightlist
+\item
+  Pin model revision and dependencies.
+\item
+  Separate downloaded artifacts from source code.
+\item
+  Record hardware and runtime information.
+\item
+  Create a smoke test.
+\end{itemize}
+
+\section{Lab}\label{lab-2}
+
+\textbf{Lab 3: Run the same task in Python and JavaScript}
+
+Use the same small model and input set where runtime support permits it.
+Compare:
+
+\begin{itemize}
+\tightlist
+\item
+  first-run download time;
+\item
+  warm-start time;
+\item
+  memory consumption;
+\item
+  output equivalence;
+\item
+  application constraints.
+\end{itemize}
+
+The lesson is the decision, not language competition.
+
+\section{Figures}\label{figures-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Artifact download, cache, load and inference sequence.
+\item
+  Python server versus Node server versus browser topology.
+\item
+  Local execution decision tree.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case-2}
+
+An example works on the author's machine but fails for the reader
+because the device, runtime, model revision and cache state were not
+recorded.
+
+\section{Decision tool}\label{decision-tool-2}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Python
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Node.js
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Browser
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Training ecosystem & Strong & Limited & Not the target \\
+Server inference & Strong & Useful & Not applicable \\
+Client-side privacy & Not direct & Not direct & Strong use case \\
+Model coverage & Broad & Narrower & Narrower \\
+Product integration & Service boundary & Native JS service & Native web
+experience \\
+\end{longtable}
+}
+
+Replace qualitative cells with evidence-backed wording during drafting.
+
+\section{Evidence required}\label{evidence-required-2}
+
+\begin{itemize}
+\tightlist
+\item
+  Current Transformers and Transformers.js support tables.
+\item
+  Runtime and WebGPU compatibility checked near publication.
+\item
+  Recorded measurements from both labs.
+\item
+  A documented clean-install test.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done-2}
+
+\begin{itemize}
+\tightlist
+\item
+  4,000--5,000 edited words.
+\item
+  One tested Python example.
+\item
+  One tested JavaScript example.
+\item
+  Hardware and software environment recorded.
+\item
+  No claim that both ecosystems have identical capabilities.
+\end{itemize}
+
+\chapter{Your Dataset Is Probably the Hard
+Part}\label{your-dataset-is-probably-the-hard-part}
+
+\section{Reader outcome}\label{reader-outcome-3}
+
+By the end of this chapter, the reader can prepare a small dataset,
+determine whether fine-tuning is justified and run a constrained
+adaptation experiment.
+
+\section{Central claim}\label{central-claim-3}
+
+Fine-tuning cannot repair an undefined task or unexamined data. The
+training method is often easier than deciding what behaviour the data
+should teach.
+
+\section{Opening observation}\label{opening-observation-3}
+
+\section{Chapter outline}\label{chapter-outline-3}
+
+\subsection{Diagnose before you adapt}\label{diagnose-before-you-adapt}
+
+\begin{itemize}
+\tightlist
+\item
+  Prompting as the cheapest intervention.
+\item
+  Retrieval for changing knowledge.
+\item
+  Tool use for external capability.
+\item
+  Fine-tuning for repeated behavioural adaptation.
+\item
+  Replacing the model when the base capability is missing.
+\end{itemize}
+
+\subsection{Understand dataset
+repositories}\label{understand-dataset-repositories}
+
+\begin{itemize}
+\tightlist
+\item
+  Files, configurations, splits and revisions.
+\item
+  Dataset cards and provenance.
+\item
+  Licences, consent and personal information.
+\item
+  Streaming versus local materialization.
+\end{itemize}
+
+\subsection{Define the target
+behaviour}\label{define-the-target-behaviour}
+
+\begin{itemize}
+\tightlist
+\item
+  Inputs and expected outputs.
+\item
+  Positive examples and counterexamples.
+\item
+  Coverage, imbalance and duplicates.
+\item
+  Train, validation and test separation.
+\item
+  Preventing evaluation leakage.
+\end{itemize}
+
+\subsection{Prepare the data}\label{prepare-the-data}
+
+\begin{itemize}
+\tightlist
+\item
+  Chat and instruction formats.
+\item
+  Column mapping.
+\item
+  Tokenization and length inspection.
+\item
+  Validation and deterministic transforms.
+\end{itemize}
+
+\subsection{Run a small PEFT
+experiment}\label{run-a-small-peft-experiment}
+
+\begin{itemize}
+\tightlist
+\item
+  Why parameter-efficient fine-tuning exists.
+\item
+  LoRA concepts without hiding the trade-offs.
+\item
+  A small, locally runnable experiment.
+\item
+  Loss is a training signal, not proof of product quality.
+\end{itemize}
+
+\section{Lab}\label{lab-3}
+
+\textbf{Lab 4: From messy rows to an evaluated adapter}
+
+The reader will:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  inspect a small licensed dataset;
+\item
+  define the intended behaviour;
+\item
+  validate and transform the examples;
+\item
+  create fixed splits;
+\item
+  train a small adapter;
+\item
+  compare base and adapted behaviour on held-out examples.
+\end{enumerate}
+
+Provide a CPU-safe preparation path. Mark the training path with its
+hardware expectations.
+
+\section{Figures}\label{figures-3}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Intervention ladder: prompt, retrieval, tools, fine-tuning and model
+  replacement.
+\item
+  Dataset lifecycle and provenance chain.
+\item
+  Base model plus low-rank adapter.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case-3}
+
+Training loss decreases while task quality remains unchanged or becomes
+worse because the dataset encodes the wrong behaviour.
+
+\section{Decision tool}\label{decision-tool-3}
+
+Create a ``Should we fine-tune?'' checklist that requires:
+
+\begin{itemize}
+\tightlist
+\item
+  a stable target behaviour;
+\item
+  enough representative examples;
+\item
+  a baseline;
+\item
+  a held-out evaluation set;
+\item
+  a deployment reason that simpler interventions cannot satisfy;
+\item
+  a plan for data rights, deletion and updates.
+\end{itemize}
+
+\section{Evidence required}\label{evidence-required-3}
+
+\begin{itemize}
+\tightlist
+\item
+  Official Datasets, PEFT and TRL documentation.
+\item
+  Primary sources for LoRA or other methods explained.
+\item
+  Dataset licence and provenance.
+\item
+  Base-versus-adapted evaluation results from the lab.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done-3}
+
+\begin{itemize}
+\tightlist
+\item
+  5,000--6,000 edited words.
+\item
+  One inspectable dataset pipeline.
+\item
+  One small adaptation experiment.
+\item
+  Base and adapted models evaluated on held-out data.
+\item
+  Hardware, duration and limitations reported.
+\end{itemize}
+
+\part{Part III --- Building dependable systems}
+
+\chapter{Evaluation Begins Where the Leaderboard
+Ends}\label{evaluation-begins-where-the-leaderboard-ends}
+
+\section{Reader outcome}\label{reader-outcome-4}
+
+By the end of this chapter, the reader can build a small evaluation
+suite tied to a real product decision and interpret its results without
+manufacturing certainty.
+
+\section{Central claim}\label{central-claim-4}
+
+Evaluation is not one score. It is an argument connecting model
+behaviour, user context, failure cost and evidence.
+
+\section{Opening observation}\label{opening-observation-4}
+
+\section{Chapter outline}\label{chapter-outline-4}
+
+\subsection{Start with a behaviour
+contract}\label{start-with-a-behaviour-contract}
+
+\begin{itemize}
+\tightlist
+\item
+  What the system must do.
+\item
+  What it must never do.
+\item
+  Who decides whether an output is acceptable.
+\item
+  How the cost of error changes the test.
+\end{itemize}
+
+\subsection{Build an evaluation set}\label{build-an-evaluation-set}
+
+\begin{itemize}
+\tightlist
+\item
+  Representative ordinary cases.
+\item
+  Boundary and adversarial cases.
+\item
+  Known failures.
+\item
+  Cases where abstention is correct.
+\item
+  Versioned examples with provenance.
+\end{itemize}
+
+\subsection{Choose measurements}\label{choose-measurements}
+
+\begin{itemize}
+\tightlist
+\item
+  Deterministic task metrics.
+\item
+  Human evaluation.
+\item
+  Model-based evaluation and its circularity risks.
+\item
+  Latency, throughput, memory and cost.
+\item
+  Reliability across repeated runs.
+\end{itemize}
+
+\subsection{Compare systems, not isolated
+models}\label{compare-systems-not-isolated-models}
+
+\begin{itemize}
+\tightlist
+\item
+  Prompt and generation configuration.
+\item
+  Retrieval and tools.
+\item
+  Guardrails and human review.
+\item
+  End-to-end task completion.
+\end{itemize}
+
+\subsection{Turn results into a
+decision}\label{turn-results-into-a-decision}
+
+\begin{itemize}
+\tightlist
+\item
+  Baselines and minimum thresholds.
+\item
+  Confidence intervals and sample limitations.
+\item
+  Regression tests.
+\item
+  Release, revise or reject.
+\end{itemize}
+
+\section{Lab}\label{lab-4}
+
+\textbf{Lab 5: Build a small evaluation harness}
+
+Compare two candidate systems on:
+
+\begin{itemize}
+\tightlist
+\item
+  task quality;
+\item
+  abstention behaviour;
+\item
+  latency;
+\item
+  memory or cost proxy;
+\item
+  five manually reviewed failure cases.
+\end{itemize}
+
+Generate a short decision report from the recorded results.
+
+\section{Figures}\label{figures-4}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Evaluation pyramid from unit checks to human outcomes.
+\item
+  System boundary showing everything included in an evaluation.
+\item
+  Release decision matrix.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case-4}
+
+A higher-scoring model creates a worse product because the metric
+rewards fluency while users need traceable correctness.
+
+\section{Decision tool}\label{decision-tool-4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Decision being made:}
+\NormalTok{Baseline:}
+\NormalTok{Candidate:}
+\NormalTok{Required behaviours:}
+\NormalTok{Forbidden behaviours:}
+\NormalTok{Evaluation population:}
+\NormalTok{Metrics:}
+\NormalTok{Human review process:}
+\NormalTok{Observed failures:}
+\NormalTok{Uncertainty:}
+\NormalTok{Release decision:}
+\NormalTok{Next review date:}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Evidence required}\label{evidence-required-4}
+
+\begin{itemize}
+\tightlist
+\item
+  Primary definitions for every public benchmark used.
+\item
+  Versioned evaluation data.
+\item
+  Raw result files retained locally.
+\item
+  A clear separation between measured fact and author interpretation.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done-4}
+
+\begin{itemize}
+\tightlist
+\item
+  4,500--5,500 edited words.
+\item
+  One reusable evaluation harness.
+\item
+  At least two candidates and one baseline.
+\item
+  Results table with environment and limitations.
+\item
+  Five failure cases discussed in prose.
+\end{itemize}
+
+\chapter{Ship a Dependable Open-Model
+Application}\label{ship-a-dependable-open-model-application}
+
+\section{Reader outcome}\label{reader-outcome-5}
+
+By the end of this chapter, the reader can connect a selected model to a
+small application with explicit interfaces, observability, evaluation
+and human control.
+
+\section{Central claim}\label{central-claim-5}
+
+The model is one component. Reliability comes from the harness around
+it: context, validation, feedback, observability and carefully placed
+human judgment.
+
+\section{Opening observation}\label{opening-observation-5}
+
+\section{Chapter outline}\label{chapter-outline-5}
+
+\subsection{Define the product
+boundary}\label{define-the-product-boundary}
+
+\begin{itemize}
+\tightlist
+\item
+  User and job to be done.
+\item
+  Input and output contract.
+\item
+  Model responsibility versus application responsibility.
+\item
+  Human approval point.
+\end{itemize}
+
+\subsection{Build the inference
+service}\label{build-the-inference-service}
+
+\begin{itemize}
+\tightlist
+\item
+  Load once and reuse.
+\item
+  Validate inputs and structured outputs.
+\item
+  Bound generation.
+\item
+  Handle timeouts, failures and model unavailability.
+\end{itemize}
+
+\subsection{Add context only when it earns its
+place}\label{add-context-only-when-it-earns-its-place}
+
+\begin{itemize}
+\tightlist
+\item
+  Prompt context.
+\item
+  Retrieval.
+\item
+  Tools.
+\item
+  User memory.
+\item
+  Data boundaries and prompt-injection risk.
+\end{itemize}
+
+\subsection{Observe behaviour in
+production}\label{observe-behaviour-in-production}
+
+\begin{itemize}
+\tightlist
+\item
+  Latency and throughput.
+\item
+  Errors and retries.
+\item
+  Model, revision and configuration.
+\item
+  User feedback.
+\item
+  Quality sampling without storing inappropriate data.
+\end{itemize}
+
+\subsection{Design for change}\label{design-for-change}
+
+\begin{itemize}
+\tightlist
+\item
+  Model replacement.
+\item
+  Evaluation gates.
+\item
+  Gradual rollout and rollback.
+\item
+  Dependency and licence review.
+\end{itemize}
+
+\subsection{Capstone}\label{capstone}
+
+Build a small open-model application that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  uses a model selected in Chapter 2;
+\item
+  runs through the Chapter 3 local path;
+\item
+  uses either curated data or a small adapter from Chapter 4;
+\item
+  passes the Chapter 5 evaluation suite;
+\item
+  exposes one simple interface;
+\item
+  records useful operational signals;
+\item
+  includes a human override.
+\end{enumerate}
+
+\section{Lab}\label{lab-5}
+
+\textbf{Lab 6: From model card to monitored application}
+
+The final lab should run locally with a small default model. A larger
+optional configuration may be provided separately.
+
+\section{Figures}\label{figures-5}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Complete model harness architecture.
+\item
+  Request lifecycle with validation and human approval.
+\item
+  Evaluation-gated model update sequence.
+\end{enumerate}
+
+\section{Failure case}\label{failure-case-5}
+
+The model passes offline examples but fails in production because input
+distribution, concurrency or surrounding application behaviour changed.
+
+\section{Decision tool}\label{decision-tool-5}
+
+Provide a production-readiness checklist covering:
+
+\begin{itemize}
+\tightlist
+\item
+  ownership;
+\item
+  model and data provenance;
+\item
+  evaluation threshold;
+\item
+  input and output validation;
+\item
+  privacy;
+\item
+  observability;
+\item
+  failure handling;
+\item
+  human escalation;
+\item
+  rollback;
+\item
+  cost and capacity.
+\end{itemize}
+
+\section{Evidence required}\label{evidence-required-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Direct measurements from the capstone.
+\item
+  Threat model for the implemented boundary.
+\item
+  Reproduction instructions tested from a clean environment.
+\item
+  Links to every model, dataset and dependency licence.
+\end{itemize}
+
+\section{Definition of done}\label{definition-of-done-5}
+
+\begin{itemize}
+\tightlist
+\item
+  5,000--6,000 edited words.
+\item
+  One complete locally runnable application.
+\item
+  One architecture diagram tied to the code.
+\item
+  Evaluation and operational results included.
+\item
+  A documented failure and recovery path.
+\item
+  No claim that the demonstration is automatically production-ready.
+\end{itemize}
+
+\part{Appendices}
+
+\chapter{Local setup}\label{local-setup}
+
+This appendix creates one reproducible environment for the book's Python
+examples. JavaScript setup is introduced only when Chapter 3 needs it.
+
+\section{Requirements}\label{requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  Python 3.11 or 3.12
+\item
+  \texttt{uv}
+\item
+  Quarto
+\item
+  Git
+\item
+  Node.js 20 or later for JavaScript examples
+\item
+  Enough free disk space for the selected model artifacts
+\end{itemize}
+
+\section{Create the Python
+environment}\label{create-the-python-environment}
+
+From the \texttt{book} directory:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ sync}
+\end{Highlighting}
+\end{Shaded}
+
+For the optional training lab:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ sync }\AttributeTok{{-}{-}extra}\NormalTok{ training}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Confirm the environment}\label{confirm-the-environment}
+
+Run the environment lab:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{quarto}\NormalTok{ render labs/00{-}environment{-}check.qmd }\AttributeTok{{-}{-}execute}
+\end{Highlighting}
+\end{Shaded}
+
+The generated report records the operating system, Python version and
+installed package versions. Add hardware information to every
+performance result.
+
+\section{Hugging Face authentication}\label{hugging-face-authentication}
+
+Most public artifacts do not require authentication. Some gated models
+and upload operations require an account and access token.
+
+Never place a token directly in:
+
+\begin{itemize}
+\tightlist
+\item
+  a chapter;
+\item
+  a notebook cell;
+\item
+  command history shown in the book;
+\item
+  a committed configuration file;
+\item
+  generated notebook output.
+\end{itemize}
+
+Use the official CLI login flow when authentication becomes necessary.
+The relevant chapter must explain why access is required before asking
+the reader to authenticate.
+
+\section{Download policy}\label{download-policy}
+
+Each lab must state:
+
+\begin{itemize}
+\tightlist
+\item
+  model or dataset repository;
+\item
+  exact revision when reproducibility matters;
+\item
+  approximate download size;
+\item
+  expected memory usage;
+\item
+  whether remote code is required;
+\item
+  where the artifact is cached;
+\item
+  how the reader can remove it.
+\end{itemize}
+
+\section{Build the book}\label{build-the-book}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Fast local preview}
+\ExtensionTok{quarto}\NormalTok{ preview}
+
+\CommentTok{\# HTML release}
+\ExtensionTok{quarto}\NormalTok{ render}
+
+\CommentTok{\# PDF release; requires TeX}
+\ExtensionTok{quarto}\NormalTok{ render }\AttributeTok{{-}{-}profile}\NormalTok{ pdf}
+
+\CommentTok{\# EPUB release}
+\ExtensionTok{quarto}\NormalTok{ render }\AttributeTok{{-}{-}profile}\NormalTok{ epub}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Troubleshooting record}\label{troubleshooting-record}
+
+Every setup problem discovered during beta review belongs in the
+relevant chapter or this appendix. Do not rely on an issue tracker as a
+substitute for instructions readers need to succeed.
+
+\chapter{Glossary}\label{glossary}
+
+This glossary will grow only when a term appears in the manuscript.
+
+\textbf{Adapter}\\
+A small set of additional parameters trained to modify a base model
+while most original parameters remain frozen.
+
+\textbf{Artifact}\\
+A versioned object used by an AI system, such as model weights, a
+tokenizer, dataset files or an adapter.
+
+\textbf{Base model}\\
+The pretrained model from which inference or further adaptation begins.
+
+\textbf{Dataset card}\\
+Documentation describing a dataset's purpose, structure, source,
+licence, limitations and intended use.
+
+\textbf{Evaluation set}\\
+Examples held apart from training and used to measure behaviour relevant
+to a decision.
+
+\textbf{Fine-tuning}\\
+Additional training that changes model parameters to adapt behaviour to
+a narrower objective or dataset.
+
+\textbf{Hugging Face Hub}\\
+A collaboration platform containing versioned model, dataset and Space
+repositories.
+
+\textbf{Inference}\\
+Using a trained model to produce an output from an input.
+
+\textbf{Model card}\\
+Documentation describing a model's intended use, training, evaluation,
+limitations and other relevant information.
+
+\textbf{Parameter-efficient fine-tuning (PEFT)}\\
+Methods that adapt a model by training a relatively small number of
+parameters instead of updating the entire model.
+
+\textbf{Quantization}\\
+Representing model values with lower numerical precision to reduce
+memory or computation, usually with a possible quality trade-off.
+
+\textbf{Revision}\\
+A particular version of a repository, often identified by a branch, tag
+or commit hash.
+
+\textbf{Space}\\
+A hosted application repository used to demonstrate or operate an
+interactive machine-learning application.
+
+\textbf{Tokenizer}\\
+A component that converts human-readable input into the tokens a model
+processes and converts output tokens back into readable form.
+
+\textbf{Transformers.js}\\
+A JavaScript library for running supported pretrained models in browser
+and Node.js environments.
+
+\bookmarksetup{startatroot}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\protect\phantomsection\label{refs}
+
+
+
+
+\end{document}

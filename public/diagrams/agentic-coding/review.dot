@@ -1,0 +1,33 @@
+digraph workflow {
+
+  graph [rankdir=TB, bgcolor="white", pad=0.28, nodesep=0.30, ranksep=0.46,
+    fontname="Helvetica", fontsize=18, fontcolor="#192735", labelloc=t,
+    labeljust=l, compound=true, splines=spline, outputorder=edgesfirst, dpi=300];
+  node [shape=box, style=filled, fillcolor="#F5F7F9", color="#708090", penwidth=0.8,
+    fontname="Helvetica", fontsize=14, fontcolor="#192735", margin="0.16,0.12"];
+  edge [color="#455667", penwidth=1, arrowsize=0.65, fontname="Helvetica",
+    fontsize=11, fontcolor="#455667"];
+
+  label="C   Isolated review and feature-branch QA\l";
+  cleanup [label="11  Delete temporary documentation\nResearch notes + discarded plans"];
+  pr [label="12  Raise PR\nGoal + design + verification evidence", fillcolor="#E7EFF6", color="#3C6487"];
+  subgraph cluster_context {
+    label=""; fontsize=14; color="#ADB9C4"; style=dashed; margin=16; labelloc=b;
+    context [label="Diff + repository\nGoal + acceptance criteria", shape=note, fillcolor="#FFFFFF"];
+    reviewer [label="13  Isolated PR reviewer\nTrace behaviour through code"];
+    report [label="Summary + workflow mapping\nFindings linked to code", shape=note, fillcolor="#FFFFFF"];
+    context -> reviewer -> report;
+  }
+  qa [label="14  Feature-branch preview\nQA + stakeholders", fillcolor="#EDF4EE", color="#52785D"];
+  fixes [label="Feature-branch fixes\nRerun relevant verification", fillcolor="#FFF5E9", color="#986D3E"];
+  dev [label="15  Merge to dev\nReview and QA complete", fillcolor="#E7EFF6", color="#3C6487"];
+  cleanup -> pr;
+  pr -> context [label="review inputs"];
+  report -> qa [label="review resolved"];
+  report:e -> fixes:n [label="review findings", color="#986D3E", fontcolor="#986D3E"];
+  {rank=same; qa; fixes;}
+  qa -> fixes [label="QA findings", color="#986D3E", fontcolor="#986D3E"];
+  fixes:e -> pr:e [label="reverify / review", color="#986D3E", fontcolor="#986D3E", constraint=false];
+  qa -> dev [label="validated"];
+
+}

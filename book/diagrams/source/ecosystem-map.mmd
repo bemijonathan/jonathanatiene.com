@@ -1,0 +1,10 @@
+flowchart TB
+    Reader[Software engineer] --> Hub[Hugging Face Hub]
+    Hub --> Models[Model repositories]
+    Hub --> Datasets[Dataset repositories]
+    Hub --> Spaces[Space repositories]
+    Models --> Libraries[Runtime and training libraries]
+    Datasets --> Libraries
+    Libraries --> Experiment[Local experiment]
+    Experiment --> Evaluation[Task-specific evaluation]
+    Evaluation --> Application[Dependable application]

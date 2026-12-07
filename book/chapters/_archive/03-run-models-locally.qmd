@@ -1,0 +1,104 @@
+# Run Models Locally: Python and JavaScript
+
+## Reader outcome
+
+By the end of this chapter, the reader can run a small model locally, understand the execution path and decide whether Python, Node.js or the browser fits the application.
+
+## Central claim
+
+Running locally is not only a cost decision. It changes privacy, latency, packaging, hardware access and the responsibility carried by the application.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Use FineTune Studio or another local-model project to explain why local execution changed what you could build or observe. -->
+
+## Chapter outline
+
+### What happens during `from_pretrained`
+
+- Resolve repository and revision.
+- Download configuration, tokenizer and weights.
+- Cache artifacts.
+- Construct the model.
+- Select device and numeric precision.
+
+### The canonical Python path
+
+- Start with `pipeline` for a visible result.
+- Move to tokenizer and model classes when control is required.
+- Inspect inputs, outputs and generation settings.
+- Use inference mode and deterministic settings where possible.
+
+### The focused JavaScript path
+
+- Browser versus Node.js execution.
+- Runtime model formats.
+- WebGPU and compatibility boundaries.
+- When local browser inference creates a meaningful privacy benefit.
+
+### Compare the paths
+
+- Developer experience.
+- Model and task coverage.
+- Memory and startup behaviour.
+- Deployment shape.
+- Observability and failure handling.
+
+### Package a repeatable local experiment
+
+- Pin model revision and dependencies.
+- Separate downloaded artifacts from source code.
+- Record hardware and runtime information.
+- Create a smoke test.
+
+## Lab
+
+**Lab 3: Run the same task in Python and JavaScript**
+
+Use the same small model and input set where runtime support permits it. Compare:
+
+- first-run download time;
+- warm-start time;
+- memory consumption;
+- output equivalence;
+- application constraints.
+
+The lesson is the decision, not language competition.
+
+## Figures
+
+1. Artifact download, cache, load and inference sequence.
+2. Python server versus Node server versus browser topology.
+3. Local execution decision tree.
+
+## Failure case
+
+An example works on the author's machine but fails for the reader because the device, runtime, model revision and cache state were not recorded.
+
+## Decision tool
+
+| Requirement | Python | Node.js | Browser |
+|---|---:|---:|---:|
+| Training ecosystem | Strong | Limited | Not the target |
+| Server inference | Strong | Useful | Not applicable |
+| Client-side privacy | Not direct | Not direct | Strong use case |
+| Model coverage | Broad | Narrower | Narrower |
+| Product integration | Service boundary | Native JS service | Native web experience |
+
+Replace qualitative cells with evidence-backed wording during drafting.
+
+## Evidence required
+
+- Current Transformers and Transformers.js support tables.
+- Runtime and WebGPU compatibility checked near publication.
+- Recorded measurements from both labs.
+- A documented clean-install test.
+
+## Definition of done
+
+- 4,000–5,000 edited words.
+- One tested Python example.
+- One tested JavaScript example.
+- Hardware and software environment recorded.
+- No claim that both ecosystems have identical capabilities.
+

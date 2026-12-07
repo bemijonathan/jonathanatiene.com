@@ -1,0 +1,93 @@
+# Local setup
+
+This appendix creates one reproducible environment for the book's Python examples. JavaScript setup is introduced only when Chapter 3 needs it.
+
+## Requirements
+
+- Python 3.11 or 3.12
+- `uv`
+- Quarto
+- Git
+- Node.js 20 or later for JavaScript examples
+- Enough free disk space for the selected model artifacts
+
+## Create the Python environment
+
+From the `book` directory:
+
+```bash
+uv sync
+```
+
+For the optional training lab:
+
+```bash
+uv sync --extra training
+```
+
+## Confirm the environment
+
+Run the environment lab (Quarto):
+
+```bash
+quarto render labs/00-environment-check.qmd --execute
+```
+
+The generated report records the operating system, Python version and installed package versions. Add hardware information to every performance result.
+
+## Run Marimo labs
+
+New Python lessons are Marimo notebooks. From `book/`:
+
+```bash
+uv run marimo edit labs/chapter04/01_dataset_files.py
+```
+
+A convenient `make marimo` target starts the Marimo server. Marimo runs against the same shared `uv` environment as the Quarto examples.
+
+## Hugging Face authentication
+
+Most public artifacts do not require authentication. Some gated models and upload operations require an account and access token.
+
+Never place a token directly in:
+
+- a chapter;
+- a notebook cell;
+- command history shown in the book;
+- a committed configuration file;
+- generated notebook output.
+
+Use the official CLI login flow when authentication becomes necessary. The relevant chapter must explain why access is required before asking the reader to authenticate.
+
+## Download policy
+
+Each lab must state:
+
+- model or dataset repository;
+- exact revision when reproducibility matters;
+- approximate download size;
+- expected memory usage;
+- whether remote code is required;
+- where the artifact is cached;
+- how the reader can remove it.
+
+## Build the book
+
+```bash
+# Fast local preview
+quarto preview
+
+# HTML release
+quarto render
+
+# PDF release; requires TeX
+quarto render --profile pdf
+
+# EPUB release
+quarto render --profile epub
+```
+
+## Troubleshooting record
+
+Every setup problem discovered during beta review belongs in the relevant chapter or this appendix. Do not rely on an issue tracker as a substitute for instructions readers need to succeed.
+

@@ -1,0 +1,109 @@
+# Hugging Face Is Not Just a Model Library
+
+## Reader outcome
+
+By the end of this chapter, the reader can explain the main parts of the Hugging Face ecosystem and choose the correct starting point for a task.
+
+## Central claim
+
+Hugging Face is best understood as a connected development ecosystem: repositories hold reusable artifacts, libraries operate on them, Spaces make them interactive and infrastructure helps teams run them.
+
+The reader should leave with a map, not a list of product names.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Describe your first encounter with Hugging Face and the moment you realised it was more than Transformers. Use a specific project or mistake. -->
+
+Possible opening tension:
+
+> Hugging Face makes it possible to run a model before you understand the system around it. That is both its greatest strength and the beginning of the confusion.
+
+## Chapter outline
+
+### The five-minute mental model
+
+- The Hub as a versioned collaboration layer.
+- Models as artifacts with code, weights, configuration and documentation.
+- Datasets as versioned inputs with their own provenance and risks.
+- Spaces as executable demonstrations and small applications.
+- Libraries as interfaces between artifacts and engineering workflows.
+
+### A repository is not merely a download page
+
+- Git-backed history and revisions.
+- Model, dataset and Space repositories.
+- Cards, metadata, licences and files.
+- Why downloading unknown repository code can be risky.
+
+### The library map
+
+- `huggingface_hub` for Hub operations.
+- `transformers` for model inference and training interfaces.
+- `datasets` for loading and processing data.
+- `tokenizers` for turning inputs into model-readable units.
+- `accelerate` for device and distributed execution.
+- `evaluate` for reusable evaluation components.
+- `peft` and `trl` as later-stage adaptation tools.
+- `transformers.js` for browser and Node.js inference.
+
+### Follow one artifact through the ecosystem
+
+Trace one small text-classification model from its model card to local inference, an evaluation dataset and a simple demo.
+
+### What the ecosystem does not decide for you
+
+- Whether the model fits your task.
+- Whether a benchmark reflects your users.
+- Whether the licence fits your product.
+- Whether the model is safe or affordable to operate.
+
+## Lab
+
+**Lab 1: Trace one model from repository to result**
+
+The reader will:
+
+1. inspect the model card and repository files;
+2. pin a revision;
+3. download only the required artifacts;
+4. run one inference locally;
+5. record the model, revision, task and result.
+
+## Figures
+
+1. The ecosystem map: Hub at the centre, artifacts above, libraries below and applications to the right.
+2. Anatomy of a model repository.
+3. One artifact's path from discovery to a user-facing result.
+
+## Failure case
+
+The reader chooses the most-downloaded model, runs arbitrary repository code and records neither the revision nor the licence.
+
+Explain why a successful output does not prove a sound engineering decision.
+
+## Decision tool
+
+Provide a table mapping common intentions to the correct starting point:
+
+| Intention | Start here | First question |
+|---|---|---|
+| Use an existing model | Model Hub | What task and constraints do I have? |
+| Prepare training data | Datasets | Can I verify the source and licence? |
+| Demonstrate an idea | Spaces | Is this a demo or a production service? |
+| Run AI in a browser | Transformers.js | Does the model export to a supported runtime? |
+
+## Evidence required
+
+- Current official definitions of the Hub and repository types.
+- Current library boundaries from primary documentation.
+- A reproducible repository example pinned to a revision.
+- Security guidance for remote code and downloaded artifacts.
+
+## Definition of done
+
+- 3,500–4,500 edited words.
+- One complete local example.
+- Three diagrams.
+- One failure investigation.
+- No unexplained Hugging Face library names.
+

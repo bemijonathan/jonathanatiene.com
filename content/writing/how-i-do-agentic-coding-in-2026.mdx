@@ -1,0 +1,154 @@
+---
+title: "How I Do Agentic Coding in 2026"
+description: "My 15-step engineering workflow for agentic coding, from goal-based planning and best-of-N research to multi-agent implementation, verification and isolated PR review."
+topics: ["Agentic Systems", "AI Engineering"]
+date: "2026-12-03"
+slug: how-i-do-agentic-coding-in-2026
+draft: true
+---
+
+I've been thinking about how to make agentic coding a repeatable engineering workflow. I use LLMs across research, implementation, code review and refactoring, and I make decisions about the goal, architecture and verification throughout that process.
+
+The workflow starts with a high-level goal. I explore multiple approaches, select one, establish how I'll verify it and then distribute the implementation across subagents. Once it works, I go through cleanup, verification, PR review and QA.
+
+These are the 15 steps I follow. I'll use a hypothetical CSV contact import to make the engineering decisions concrete.
+
+## 1. Define a goal-based system
+
+The aim is to clearly understand, at a high level, what I want to build. I want the agent to understand the outcome well enough to make implementation decisions and evaluate its progress against it.
+
+For a CSV import, my goal might be that a workspace admin can upload contacts, correct invalid rows and complete the import safely. I also establish the scope and the existing systems the feature has to work with.
+
+In my workflow, LLMs do well with goal-based tasks when the goal gives them a clear direction and an observable completion condition. That goal becomes the reference for the research agents, implementation agents and reviewers.
+
+## 2. Research competing approaches with best-of-N
+
+I spin up subagents to research competing approaches. This is my first best-of-N pass. Each subagent gets the same goal and investigates a candidate approach against the existing codebase.
+
+For the CSV import, the candidates might be a synchronous request, a background job or an extension of the existing upload pipeline. I ask for the dependencies, failure modes, implementation cost and maintenance trade-offs of each approach.
+
+I select a promising candidate and critique it with a colleague. I want to examine the assumptions behind the recommendation. If an agent proposes a queue, for example, I want to know which expected file sizes or execution limits justify that decision.
+
+## 3. Select an approach and use subagents to study the libraries and documentation
+
+Once I choose an approach, I use subagents to read the relevant libraries and their documentation. I ask them to inspect the installed versions and the existing integration points in the repository.
+
+For the import, that means understanding how the CSV parser handles malformed rows, how the job library retries work and where database transactions begin and end. The agents bring those findings back into the implementation plan.
+
+I want implementation grounded in the APIs we're actually using. Reading the library source is useful when the documentation leaves a behaviour unclear.
+
+## 4. Build the verification layer for the goal
+
+How will I know this goal works? What would a human test look like?
+
+I define the user journey, the expected result and the evidence I need before implementation starts. That gives the agent a verification layer to run against and gives me a way to inspect its claim that the task is complete.
+
+For the import, the verification includes a valid upload, an invalid row, a permission failure and a retry after an interruption. I want to observe the UI response and inspect the resulting data. I turn the appropriate parts into automated tests and retain a manual end-to-end check.
+
+## 5. Define defensive programming specs and failure invariants
+
+Next, I set up the specs around failure. What must never happen? Which invariants have to hold when an operation fails halfway through or runs more than once?
+
+For the import, I'd specify workspace isolation, authorisation, atomic writes and idempotency for a retried submission. An invalid row must leave the workspace unchanged. A retry after a successful commit must avoid inserting the same contacts again.
+
+That last case needs a deliberate test. I would simulate a lost response after the database commit, then retry with the same submission identity. The expected result is one set of contacts. This connects the defensive spec to an observable failure scenario.
+
+<Figure
+  src="/diagrams/agentic-coding/planning-imagegen.png"
+  alt="Steps 1 to 5. A goal fans out to N research agents. Candidate approaches converge on human selection and colleague critique. Library research informs the chosen design, which produces acceptance checks and defensive invariants for implementation."
+  caption="Figure 1. Goal-based planning and best-of-N selection. Implementation receives a selected design, a verification layer and defensive specs. Step numbers correspond to the workflow."
+  width={1536}
+  height={1024}
+/>
+
+[Full-resolution PNG](/diagrams/agentic-coding/planning-imagegen.png)
+
+## 6. Split implementation into a multi-agent workflow
+
+I define a respective goal for each subagent. Each task needs enough context to be completed independently, including its inputs, expected outputs, interfaces and verification criteria.
+
+For the import, one subagent could own parsing and row validation, another persistence and idempotency, and another the upload UI. I agree on the shared interfaces before parallel implementation begins.
+
+I use Git worktrees or separate sub-branches where possible. They let the agents work in isolated checkouts and give me changes I can review and integrate. After integration, I run the complete workflow because the interfaces between those tasks are part of what needs verification.
+
+## 7. Use smaller models for bounded tasks and code review
+
+I choose the model according to the task. I use smaller, less expensive models for bounded implementation work and focused code review. I give them a specific responsibility and enough context to investigate it.
+
+For example, I might ask a smaller model to trace the retry path and check whether the submission identity survives from the request to the worker. Its review should identify the relevant code, describe a concrete failure and explain how I can reproduce it.
+
+I inspect those findings and feed the valid ones back into implementation. I still own the decision about whether the code satisfies the spec.
+
+## 8. Run a crude manual test of the feature
+
+At this point I open the application and try the feature myself. I follow the human test I defined earlier, upload files, trigger failures and inspect what happened.
+
+This pass can be rough. I want to establish that the feature works through the real entry point. For the CSV import, I need to see whether I can find the row error, fix the file and complete the import. I also check what happens when I repeat the action.
+
+Once it works, I move on to cleaning the implementation.
+
+## 9. Clean the code with skills and rearchitect with best-of-N
+
+I use the relevant coding skills to guide cleanup. If the architecture needs more work, I run another best-of-N pass and use a state-of-the-art model for the reasoning involved.
+
+I ask it to investigate alternative structures against the goal and the working implementation. Where are responsibilities mixed? Which abstractions are making changes difficult? What existing repository logic can we reuse?
+
+In the CSV example, the upload handler and worker might both translate parser errors. A refactor could give that translation one owner and make both execution paths return consistent errors. I select an approach, review the consequences and have the agent implement it.
+
+## 10. Rerun the verification layer and update tests
+
+After cleanup or rearchitecture, I rerun the verification layer. That includes the original acceptance criteria, the defensive specs and the end-to-end workflow.
+
+I update tests for behaviours the manual pass exposed and adjust tests affected by legitimate interface changes. I check that the original goal still holds through the refactor. If the retry test now fails, the agent has more work to do before the feature moves forward.
+
+<Figure
+  src="/diagrams/agentic-coding/execution-imagegen.png"
+  alt="Steps 6 to 10. Shared contracts guide parallel implementation in separate worktrees. Changes integrate, receive focused review from a smaller model, and undergo manual testing. Skills and a state-of-the-art model support refactoring before verification against the original checks. Failures return to implementation or refactoring."
+  caption="Figure 2. Multi-agent implementation and verification. Worktrees converge before review and manual testing. The original acceptance criteria and invariants are reused after refactoring."
+  width={1536}
+  height={1024}
+/>
+
+[Full-resolution PNG](/diagrams/agentic-coding/execution-imagegen.png)
+
+## 11. Delete temporary documentation generated during the work
+
+I remove the temporary research documents, implementation plans, discarded proposals and agent summaries that accumulated while building. I check what each document is for before deleting it.
+
+Some decisions and operating instructions still belong with the code. If the import has a retry requirement that a maintainer needs to understand, I keep that information in the appropriate place. The cleanup removes the working documents that have finished serving their purpose.
+
+## 12. Raise a PR
+
+I open a pull request with the goal, the implementation summary and the verification evidence. I include the architectural decisions a reviewer needs to assess the change.
+
+For the import, I'd explain the execution model, transaction boundary and retry behaviour, then show how I tested them. The PR should give someone enough context to review the feature without reconstructing the agent conversation.
+
+## 13. Run an isolated PR-based code review on GitHub
+
+I start a separate review against the GitHub PR. The reviewer gets the diff, repository context, goal and verification criteria. A fresh context makes it examine the implementation again from the evidence available in the PR.
+
+I ask for a summary and workflow mapping alongside the findings. For the import, I want the reviewer to trace the request through authorisation, parsing, validation, persistence and the response. I also want it to map the retry path and identify the tests covering those transitions.
+
+I use that mapping to compare the implemented workflow with the intended workflow. I resolve the findings and rerun the relevant verification before moving forward.
+
+## 14. Deploy the feature branch for QA and stakeholder review
+
+I deploy the feature branch so QA and stakeholders can exercise the actual feature. QA tests the user journey and failure scenarios. Stakeholders check whether the behaviour meets the goal in the product context.
+
+For the import, a representative customer CSV can expose assumptions that a small fixture missed. I work through that feedback and verify the changes on the branch deployment.
+
+## 15. Merge into dev
+
+Once the PR review, verification and feature branch QA are complete, I merge into `dev`.
+
+Across this workflow, I keep returning to the goal and the verification layer. The agents research, implement, critique and refactor. I make the engineering decisions about which approach to select, what must hold and whether the evidence is sufficient to move the change forward.
+
+<Figure
+  src="/diagrams/agentic-coding/review-imagegen.png"
+  alt="Steps 11 to 15. Clean temporary documentation and open a PR. An isolated reviewer reconstructs the workflow from the diff, goal and verification criteria. Review findings and QA findings return to the feature branch for fixes and reverification. Successful review and preview QA lead to dev."
+  caption="Figure 3. PR review and release. Review context is reconstructed from the PR artifacts. Findings feed back into the feature branch, and revised code is verified before progressing."
+  width={1536}
+  height={1024}
+/>
+
+[Full-resolution PNG](/diagrams/agentic-coding/review-imagegen.png)

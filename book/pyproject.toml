@@ -1,0 +1,41 @@
+[project]
+name = "hugging-face-for-humans"
+version = "0.1.0"
+description = "Executable examples for the Hugging Face for Humans book"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "accelerate",
+  "datasets",
+  "evaluate",
+  "huggingface-hub",
+  "jupyterlab",
+  "marimo>=0.24.2",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "peft",
+  "pyarrow>=22",
+  "sentencepiece",
+  "torch",
+  "transformers",
+]
+
+[project.optional-dependencies]
+training = ["trl"]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+# Marimo uses bare expressions as cell outputs and serialises explicit returns.
+"labs/chapter*/*.py" = ["B018", "PLR1711"]

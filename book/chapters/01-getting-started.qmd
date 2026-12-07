@@ -1,0 +1,287 @@
+# Part 1 — Getting Started
+
+## What Is Hugging Face?
+
+Hugging Face is often described as GitHub for AI. I think that comparison is useful,
+but incomplete.
+
+The GitHub part is easy to see. Hugging Face gives machine learning projects a place
+to live. People can publish models, datasets and applications, keep track of changes,
+and build on work shared by others. You can open a working demo, inspect the
+model behind it and follow the code back to its source.
+
+Hugging Face describes itself as the place where the machine learning community
+collaborates on models, datasets and applications. At the time of writing, the Hub
+lists more than two million models, more than one million applications and more than
+500,000 datasets [@huggingface_homepage]. Those numbers will change. The more useful
+point is that the work is connected. A model can link to the dataset used to train
+it, an application can show the model running, and a profile can collect the work of
+the person or team behind both.
+
+The company did not start with this plan. Clément Delangue, Julien Chaumond and
+Thomas Wolf founded Hugging Face in New York in 2016. Their original product was a
+chatbot for teenagers, and the company took its name from the 🤗 emoji. After opening
+the model behind that chatbot, the team shifted its attention towards tools and a
+platform for machine learning [@wikipedia_hugging_face]. The chatbot disappeared.
+The collaborative layer around the model became the more important idea.
+
+Today, the centre of that idea is the Hugging Face Hub. It is a repository for AI
+artifacts, but “repository” can sound more passive than it is. The Hub is also where
+people test models in the browser, compare alternatives, inspect documentation,
+discuss changes and publish small applications called Spaces. You can arrive as a
+beginner looking for a working example or as an engineer deciding which model can
+survive contact with a real product.
+
+Hugging Face also maintains open-source libraries that connect those artifacts to
+code. [Transformers](https://github.com/huggingface/transformers) gives you a common
+way to load and run pretrained models, and Diffusers does the same for diffusion
+models. A model on the Hub can usually be loaded in Python in a few lines
+[@transformers_quickstart]. The convenience matters less than what it enables: the
+model identifier becomes a bridge between a public artifact and your own program, so
+you can swap the model without rebuilding everything around it.
+
+Running a model is only the first step. Sooner or later you will want one tuned to
+your own work, which means fine-tuning — continuing someone else's training on your
+own data — and Transformers supports that with the same interfaces. Fine-tuning needs
+hardware, though, and a laptop is often not enough. AutoTrain runs the training and
+deployment on Hugging Face's machines instead, billed by the hardware used
+[@huggingface_autotrain].
+
+Python remains the clearest path through much of this ecosystem. It is no longer the
+only path. Projects such as Transformers.js bring supported models into JavaScript
+and the browser. The broader pattern is more interesting than any one language: the
+Hub stores the artifacts, while libraries make them usable inside different systems.
+
+There is a human layer too. A public Hugging Face profile can work as a technical
+portfolio. It shows more than a list of claims. Someone can inspect the model, open
+the dataset, run the demo and read the decisions documented around them. For a person
+trying to move into AI engineering or research, that is a much stronger signal than
+simply saying they have worked with machine learning.
+
+Two projects show the range of what this community can produce. In 2022, the
+BigScience collaboration released BLOOM, a 176-billion-parameter model trained to
+generate text in 46 natural languages and 13 programming languages. More than 1,000
+researchers from over 70 countries contributed to the project [@huggingface_bloom].
+In 2025, Hugging Face introduced SmolVLM-256M, described at release as the world's
+smallest vision-language model, with demos that could run through WebGPU
+[@huggingface_smolvlm].
+
+One project pushed towards the scale of the largest open multilingual models of its
+time. The other asked how small a useful multimodal model could become.
+
+That range is the point. Hugging Face is not one model library, one website or one
+company offering hosted compute. It is an ecosystem where models, data, code,
+applications and people meet. The useful question is not simply, “What can I
+download?” It is, “What can I understand, run, adapt and share from here?”
+
+This book follows that question. By the end of it, you will be able to:
+
+- find a model for something you actually want to do, and try it in the browser
+  before installing anything;
+- read a model page well enough to tell whether the model fits your machine, your
+  budget and your licence;
+- run models on your own computer, for text, images and audio;
+- find a dataset, or build a small one of your own;
+- fine-tune a model on your own data without a research lab behind you;
+- build a working app with a web interface and put it online for free;
+- combine several models into one project that reads, listens and generates;
+- publish your work so other people can use it, and let your profile speak for you.
+
+None of that requires a machine learning degree. It requires knowing where things
+live and what the trade-offs are, which is what the rest of this book is about.
+
+## Creating Your Hugging Face Account
+
+You can browse Hugging Face without an account. The moment you want to save a model,
+join a discussion or publish your own work, you need one.
+
+Go to [huggingface.co/join](https://huggingface.co/join).
+
+![The Hugging Face sign-up form asks for an email address and password.](../images/part-1/hugging-face-sign-up.png){#fig-hf-sign-up fig-alt="A dark Hugging Face sign-up screen with fields for an email address and password, a Next button, and a link for people who already have an account." width="85%"}
+
+1. Enter your email address and create a secure password.
+2. Click **Next** and complete the human verification check if it appears.
+3. Choose a username, then add your full name and the requested profile details.
+4. Agree to the terms of service and click **Create account**.
+5. Open the confirmation email from Hugging Face and verify your address.
+
+After verification, you land on the welcome page. Choose the path closest to what
+you want to do: **Explorer**, **App Builder**, **Engineer** or **Researcher**. It is
+a starting point, not a permanent label.
+
+![The Hugging Face welcome page introduces its learning paths, tools and community resources.](../images/part-1/hugging-face-welcome.png){#fig-hf-welcome fig-alt="A tall Hugging Face welcome page showing the Explorer, App Builder, Engineer, and Researcher paths above cards for models, Spaces, datasets, libraries, learning resources, and other tools." width="70%"}
+
+That is it. Your account is ready.
+
+Now the interesting part starts: seeing what people are building, then building
+something of your own.
+
+## Understanding the Hugging Face Dashboard
+
+The dashboard looks busy at first. It is doing three jobs: helping you move around
+Hugging Face, showing activity from people you follow and surfacing work that is
+getting attention.
+
+![The Hugging Face dashboard after signing in.](../images/part-1/hugging-face-dashboard.png){#fig-hf-dashboard fig-alt="The signed-in Hugging Face dashboard in dark mode, with global navigation across the top, account navigation on the left, a Following feed in the centre and a Trending panel on the right." width="100%"}
+
+**The top bar** is the platform-wide navigation. Search looks across models,
+datasets and users. The links beside it open **Models**, **Datasets**, **Spaces**,
+**Buckets** and **Docs**. You will also find pricing, enterprise information and
+your account menu here.
+
+**The left sidebar** belongs to you. **New** is where you begin creating something.
+Below it are your profile, inbox, settings, billing and organisations. The resource
+links at the bottom lead back to documentation, learning material and the wider
+community.
+
+**The Following feed** is the centre of the page. It shows activity from the people
+and organisations you follow. The filters change what appears in this feed; they do
+not search the whole Hub.
+
+| Filter | What it shows |
+|---|---|
+| **All** | A mixture of activity from every category. |
+| **Models**, **Datasets**, **Spaces**, **Buckets** | Updates connected to a specific type of repository or application. |
+| **Papers** | Research papers shared by people you follow. |
+| **Collections** | Curated groups of models, datasets, Spaces and papers. |
+| **Community** | Community activity around work on the Hub. |
+| **Posts**, **Articles** | Short updates and longer pieces of writing. |
+| **Upvotes**, **Likes** | Activity involving work people have upvoted or liked. |
+
+**Trending** sits on the right. It gives you a different view of the Hub: work
+receiving attention across the platform during the last seven days. Use **All** for
+a mixed view, or narrow it to **Models**, **Datasets** or **Spaces**.
+
+The distinction is useful. **Following** reflects the people you chose to pay
+attention to. **Trending** reflects what the wider community is paying attention to.
+Neither tells you whether a model or dataset is right for your project, but both give
+you somewhere sensible to begin looking.
+
+## Explorer, App Builder, Engineer, and Researcher
+
+These four tabs look like job titles, but they work more like filters. Each one
+rearranges the welcome page around a different way of using Hugging Face. Your
+choice does not lock you into a path.
+
+Open [huggingface.co/welcome](https://huggingface.co/welcome) and switch between the
+tabs to compare them:
+
+- **Explorer** gives you the broadest map of models, datasets, applications,
+  research and community work. This is where we will begin.
+- **App Builder** brings forward Spaces, HuggingChat, the Inference Playground,
+  image generation and Smolagents. It maps most closely to Part 5 and the capstone
+  project in Part 6.
+- **Engineer** focuses on the CLI, local models, hardware, datasets, inference and
+  dedicated endpoints. We cover most of this work in Parts 3 and 4.
+- **Researcher** brings models, datasets, papers, training, community writing and
+  leaderboards closer together. These ideas appear across Parts 2 and 4.
+
+Our starting point is **Explorer**, but the book becomes practical quickly.
+Hugging Face is not one tool. Each project uses a small combination of libraries
+and Hub services.
+
+| What we will do | Hugging Face tools and services we will use |
+|---|---|
+| Run local LLMs | The [Model Hub](https://huggingface.co/models) to find models, [Transformers](https://huggingface.co/docs/transformers/models) to load them and the Hub's [local-app integrations](https://huggingface.co/docs/hub/local-apps) when a model runs through software such as llama.cpp. |
+| Use the CLI | The current [`hf` command](https://huggingface.co/docs/huggingface_hub/guides/cli) from `huggingface_hub` for authentication, downloads, uploads and repository management. |
+| Work with diffusion models | The Hub for checkpoints and [Diffusers](https://huggingface.co/docs/diffusers/quicktour) for text-to-image and image-to-image pipelines. |
+| Create and share a dataset | [Datasets](https://huggingface.co/docs/datasets/) for loading and processing data, then a [dataset repository](https://huggingface.co/docs/datasets/upload_dataset) with a dataset card and Dataset Viewer. |
+| Fine-tune a model | [Datasets](https://huggingface.co/docs/datasets/), [TRL's `SFTTrainer`](https://huggingface.co/docs/trl/sft_trainer) and [PEFT](https://huggingface.co/docs/peft/) for LoRA, followed by a model repository on the Hub. |
+| Build and publish Spaces | [Spaces](https://huggingface.co/docs/hub/spaces-overview) for hosting and [Gradio](https://huggingface.co/docs/hub/spaces-sdks-gradio) for the interface. |
+| Build a RAG system | Hub-hosted embedding and language models, [Transformers](https://huggingface.co/docs/transformers/), [Inference Providers](https://huggingface.co/docs/inference-providers/) and the architecture described in the [Hugging Face RAG cookbook](https://huggingface.co/learn/cookbook/rag_with_hf_and_milvus). |
+| Build a voice agent | Transformers pipelines for [speech recognition](https://huggingface.co/docs/transformers/tasks/asr) and [text to speech](https://huggingface.co/docs/transformers/tasks/text-to-speech), with [smolagents](https://huggingface.co/docs/smolagents/) for tool use and Gradio for the interface. |
+| Vibe code with AI agents | [Inference Providers](https://huggingface.co/docs/inference-providers/) for access to coding models and [smolagents](https://huggingface.co/docs/smolagents/) for agents that can write code and call tools. |
+| Collaborate | Hub [repositories](https://huggingface.co/docs/hub/repositories), organisations, commits, [Discussions and Pull Requests](https://huggingface.co/docs/hub/repositories-pull-requests-discussions), and model, dataset and Space cards. |
+
+We will introduce each tool when the project needs it. The point is not to learn
+every Hugging Face library. It is to understand how the pieces fit together well
+enough to build something useful.
+
+## Understanding the Hugging Face Documentation
+
+Open the [documentation homepage](https://huggingface.co/docs) and you will find
+libraries, hosting services and tools grouped by purpose. Open the documentation
+selector in the left sidebar and you will see another long list of names.
+It can be difficult to know where to begin.
+
+Think of the documentation as a companion to the stages of your project.
+As you move from choosing a model to sharing an application, you open the
+collection that helps with the next piece of work.
+
+First, understand what the navigation controls do:
+
+| Where you are | What it helps you find |
+|---|---|
+| Documentation homepage | The available tools and services, grouped by purpose. |
+| Collection selector at the top of the left sidebar | A documentation collection, such as Hub, Datasets or smolagents. |
+| Left sidebar inside a collection | Guides and reference pages for that particular tool or service. |
+| Right sidebar on a documentation page | Headings within the page you are reading. |
+
+For example, **Hub** explains platform features such as repositories, model cards
+and Spaces. **Hub Python Library** explains how to interact with the platform from
+Python. Selecting one changes the documentation collection you are browsing.
+
+Now imagine we are building an agentic application that answers questions about
+a collection of documents. An agent can use tools to complete a task; ours will
+have a search tool for finding relevant passages before answering.
+
+Here is a practical order for exploring the docs as we build it:
+
+| Stage | Documentation to open | What we want to leave with |
+|---|---|---|
+| 1. Choose a model | [Hub](https://huggingface.co/docs/hub/index), especially model cards | A candidate model whose intended uses and requirements fit our application. |
+| 2. Run a first request | [Transformers](https://huggingface.co/docs/transformers/) for local execution, or [Inference Providers](https://huggingface.co/docs/inference-providers/) for a hosted API | A working request and response before adding more moving parts. |
+| 3. Prepare our documents | [Datasets](https://huggingface.co/docs/datasets/) | A usable collection of text, with source information preserved. |
+| 4. Add retrieval | [Sentence Transformers](https://sbert.net/) and the [Hugging Face RAG cookbook](https://huggingface.co/learn/cookbook/rag_with_hf_and_milvus) | A search step that returns passages relevant to a question. |
+| 5. Give the agent tools | [smolagents](https://huggingface.co/docs/smolagents/index) | An agent that can call our search tool and use its results. |
+| 6. Check its behaviour | smolagents guides on [building good agents](https://huggingface.co/docs/smolagents/tutorials/building_good_agents) | A set of representative questions and reviewed runs showing where the agent succeeds or fails. |
+| 7. Choose model serving for deployment | [Inference Providers](https://huggingface.co/docs/inference-providers/) or [Inference Endpoints](https://huggingface.co/docs/inference-endpoints/) | A hosted model connection suitable for the application. |
+| 8. Build and share a demo | [Gradio](https://www.gradio.app/docs) and [Spaces](https://huggingface.co/docs/hub/spaces-overview) | An interface other people can open and try. |
+
+Use this sequence as a reading route. Each stage gives you a reason to open
+a particular collection and a concrete result to work towards.
+
+At the **model selection** stage, browse the Model Hub and read candidate model
+cards. Use the Hub docs to understand the repository and its contents. Then move
+to the execution library or hosted API docs to get your first response.
+
+At the **data and retrieval** stages, separate preparing documents from searching
+them. Datasets helps with loading and processing data. Retrieval-augmented
+generation, or **RAG**, also needs a way to find relevant passages and supply them
+to the model. The linked cookbook demonstrates embeddings, vector storage and
+retrieval together. Datasets covers one part of that workflow.
+
+At the **agent** stage, follow the smolagents quickstart and tool guides. Connect
+the retrieval step as a tool the agent can call. Its
+[agentic RAG example](https://huggingface.co/docs/smolagents/examples/rag)
+shows how these pieces fit together. Try questions with known answers and
+questions the documents cannot answer, then inspect the tool calls and responses.
+
+At the **deployment** stage, distinguish the model service from the application.
+Inference Providers lets you call models hosted by providers. Inference Endpoints
+lets you deploy a model on dedicated managed infrastructure. Your agent code and
+interface also need somewhere to run; Spaces can host the demo application.
+Gradio supplies the interface.
+
+You may already use Inference Providers for the first prototype and keep it for
+deployment. You may also build a small Gradio interface earlier to make testing
+easier. The sequence gives us a starting route, and we revisit stages as needed.
+
+Once you reach the relevant collection, use the same reading habit each time:
+
+1. Read the introduction to understand the tool's role.
+2. Follow installation instructions and run the smallest quickstart example.
+3. Open the guide for the stage you are working on.
+4. Consult the API reference for specific functions, arguments and return values.
+
+Where a version selector is available, match it to your installed library.
+If an example fails because an import or argument is missing, check that match
+before changing the code. Use the documentation search within the collection
+to find the exact function or concept you need.
+
+For this application, our route is **model selection → first request → data
+preparation → retrieval → agent tools → checks → model serving → shared demo**.
+Keep that route beside the documentation menu and open the next collection when
+you reach the work it supports.
+
+Documentation links in this section were checked on 13 September 2026.

@@ -1,0 +1,38 @@
+# Code Companion
+
+These lessons connect the book's explanations to Python you can inspect and change.
+Use Marimo's editor to run the cells, or export a lesson for execution in a browser.
+
+## Chapter 4 — Anatomy of a Dataset {#dataset-anatomy}
+
+**Question:** what does a dataset file contain, and which fields teach a model to route a support ticket?
+
+The [notebook source](../labs/chapter04/01_dataset_files.py) contains eight fictional
+support tickets. Select a record, distinguish inputs from targets and metadata,
+compare CSV, JSONL and Parquet, and deliberately break a record to inspect validation.
+Expected result: all eight records survive a round-trip through each format, while
+the validator identifies missing fields, wrong types and unknown labels.
+
+From `book/`, after following the [local setup](local-setup.qmd):
+
+```bash
+uv run marimo edit labs/chapter04/01_dataset_files.py
+```
+
+No model download, account or GPU is needed. Allow about 10 minutes for the lesson
+(an estimate). A laptop with a modern browser is the intended minimum; memory use
+has not been benchmarked. The browser export initially downloads its Python runtime
+and packages; transfer size depends on cache state and has not been measured.
+
+To preview the version that executes Python inside the browser:
+
+```bash
+uv run marimo export html-wasm labs/chapter04/01_dataset_files.py --mode edit -o artifacts/chapter04/web
+uv run python -m http.server 2719 --bind 127.0.0.1 --directory artifacts/chapter04/web
+```
+
+Open <http://localhost:2719>. This is a local preview, not a publicly hosted page.
+The export needs internet access to fetch its runtime. File downloads are explicit;
+the browser version does not write to the book's local artifacts folder. Stop the
+preview server with Ctrl-C and remove generated files under `artifacts/chapter04/`
+when no longer needed. Your source notebook remains under `labs/chapter04/`.

@@ -1,0 +1,57 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Hugging Face for Humans"
+  subtitle: "A Software Engineer's Guide to Choosing, Evaluating, Fine-Tuning and Shipping Open Models"
+  author: "Jonathan Atiene"
+  search: true
+  reader-mode: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - preface.qmd
+    - chapters/01-getting-started.qmd
+    - chapters/02-exploring-hugging-face.qmd
+    - chapters/03-using-hugging-face.qmd
+    - chapters/04-working-with-data-and-models.qmd
+    - chapters/05-building-applications.qmd
+    - chapters/06-capstone-project.qmd
+    - chapters/07-sharing-and-collaboration.qmd
+    - chapters/08-where-to-go-next.qmd
+    - part: "Appendices"
+      chapters:
+        - appendices/local-setup.qmd
+        - appendices/code-companion.qmd
+        - appendices/glossary.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-fold: false
+    code-overflow: wrap
+    number-sections: true
+    number-depth: 2
+
+execute:
+  freeze: auto
+  error: false
+  warning: true
+  keep-ipynb: true
+
+jupyter: python3
+
+crossref:
+  chapters: true
+
+language:
+  title-block-author-single: "Author"

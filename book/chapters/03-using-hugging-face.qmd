@@ -1,0 +1,342 @@
+# Part 3 — Using Hugging Face
+
+Most support queues begin with a simple problem: someone has sent a message, and
+someone else needs to decide what happens next.
+
+That decision is rarely simple. A customer might mention an invoice and an access
+problem in the same ticket. They might leave a voicemail instead of writing a
+message. They might attach a screenshot whose error code changes the diagnosis.
+
+In this chapter, we will build the first version of an AI customer-support
+dashboard. It will not reply to customers or close tickets. It will do something
+smaller and more useful for a first project: turn incoming information into a
+suggested queue, show the evidence behind that suggestion, and flag uncertain
+cases for a person to review.
+
+The project is designed around one companion notebook. Each section will add a
+small, runnable piece. We run it, inspect the result, change one input, and keep
+the useful output for the dashboard.
+
+By the end, the dashboard will have one shared shape for every input:
+
+```json
+{
+  "ticket_id": "SUP-1042",
+  "source": "web_form",
+  "message": "We upgraded yesterday, but the team still cannot access reporting.",
+  "suggested_queue": "account_access",
+  "score": 0.64,
+  "needs_review": true
+}
+```
+
+The important question is not whether the model can return a label. It is whether
+the label helps a support team make a better next decision.
+
+## Finding the Right Model
+
+Before we load a model, we need something to work on. The notebook begins with a
+small set of synthetic tickets: access problems, billing questions, technical
+issues and feature requests. Synthetic data lets us inspect every record without
+putting customer information in a learning project.
+
+Run the first cell and display the queue as a table. Read several tickets as if
+you were the support lead. Which ones are easy to route? Which ones mention more
+than one problem?
+
+Then add one ticket that seems deliberately awkward. For example:
+
+> “We upgraded our plan yesterday, but nobody on the team can open the reporting dashboard.”
+
+Keep that ticket. It will become our first failure case.
+
+**What we learn:** an AI system starts with a representation of the work, not a
+model. The categories and examples we choose already shape what the system can
+notice.
+
+### Define a useful support decision
+
+A classifier can give us a label. A support team needs a decision it can act on.
+
+In the notebook, define the first version of that decision: four queues, a source,
+a suggested queue, a score and a review flag. Keep the output deliberately small.
+We are making a routing assistant, not pretending we have automated support.
+
+Run a cell that turns one raw ticket into this incomplete record:
+
+```json
+{
+  "ticket_id": "SUP-1042",
+  "source": "web_form",
+  "message": "We upgraded yesterday, but nobody on the team can open reporting."
+}
+```
+
+Then add the fields the model will later fill in. The output should make the
+missing work visible.
+
+**What we learn:** model output is only one part of an application record. The
+system needs enough context for a person to understand and challenge its decision.
+
+### Choose a first text model
+
+We need a model that can compare a ticket with the queues we care about. A
+zero-shot classifier is a useful first experiment because we can supply our own
+candidate labels without training a model.
+
+Use the Model Hub to shortlist two text-classification candidates. For each one,
+record the task, license, revision, model size and the loading example. Do not try
+to decide from downloads alone.
+
+The notebook contains the same three support tickets for both candidates. Run
+them with the same queue labels and put the results next to one another.
+
+**What we learn:** model selection is an experiment. We are looking for evidence
+that a model is suitable enough to investigate, not trying to find a universal
+winner.
+
+## Understanding a Model Page
+
+The model card is where we check what we are about to assume. Look for the
+intended task, languages, evaluation setup, limitations, license and usage
+instructions. Record the exact revision used by the notebook.
+
+Then compare the model's reported task with our support queue. A benchmark may
+show that the model can classify text. It does not show that it understands the
+difference between a billing issue and an access issue in our product.
+
+Add the model identifier and revision to the notebook configuration. Print them
+with the first result.
+
+**What we learn:** reproducibility begins before the first prediction. If we
+cannot name the model and revision we tested, we cannot investigate a surprising
+result later.
+
+## Using Models in the Browser
+
+Before writing Python, try the candidate model with one clear ticket and one
+ambiguous one in the browser. Use the same queue names planned for the dashboard.
+
+Record what you see. Does the model put “account access” above “billing” for the
+upgrade-and-reporting ticket? Does the interface reveal the model and the
+configuration clearly enough to reproduce the result?
+
+This is a quick way to form a question for the notebook. It is not a benchmark.
+
+**What we learn:** a browser demo is useful for exploration. It gives us a
+hypothesis to test in a controlled, repeatable environment.
+
+## Using the Inference Playground
+
+The browser demo gives us a quick first impression. The Inference Playground
+lets us repeat that experiment with the same ticket and compare available hosted
+models. Keep the queue labels fixed while you switch models.
+
+Record the model name, input, output and any visible settings. Then compare one
+clear ticket and one ambiguous ticket. The point is to find a behaviour worth
+testing in Python, not to rank the available models from two examples.
+
+**What we learn:** a hosted playground is a useful experiment surface. It also
+reminds us that a response depends on the selected model and the surrounding
+request configuration.
+
+## Running Your First Model with Python
+
+Now we load the selected model in the notebook and run one ticket through it.
+This is the first complete code sample in the chapter: model identifier, candidate
+labels, one input and the returned result.
+
+Run the cell. Then change only the ticket text and run it again. Keep the
+candidate labels fixed.
+
+The output should show the labels in ranked order with their scores. Print the
+input beside the result so that readers can see exactly what produced it.
+
+**What we learn:** a pipeline is a convenient way to run a supported task. It
+does not decide what labels we should use or what the application should do with
+the result.
+
+## Hugging Face Transformers
+
+The queue names are part of the system. Change “account access” to “login
+problem” and run the same ticket again. Then try a broader label such as
+“customer problem.”
+
+The results may change because the labels are part of the model's input. That is
+the point of the exercise. A support taxonomy is not just an administrative list;
+it tells the model how we have chosen to divide the work.
+
+Write a small function that accepts a ticket and returns the highest-ranked queue
+and its score. Use it on every synthetic text ticket.
+
+**What we learn:** the application owns the taxonomy. A model helps us apply it,
+but it does not remove the need to design it.
+
+## Working with Text Models
+
+A high-ranked label is not necessarily a safe decision. The score tells us how
+the model ranked the labels we supplied. It does not automatically tell us how
+confident the support team should be.
+
+In the notebook, add a provisional rule: send a ticket for review when the top
+score falls below a chosen threshold. Run the queue twice with two different
+thresholds and watch the review backlog change.
+
+Inspect the tickets that moved. Are they genuinely uncertain, or did the threshold
+only make the dashboard look more cautious?
+
+**What we learn:** a threshold is a product policy. We can test it, adjust it and
+disagree with it. We should not mistake it for a fact supplied by the model.
+
+### Build the first dashboard
+
+Process the complete synthetic queue and create a small operations view. Show the
+number of tickets assigned to each queue, the tickets marked for review and a
+table that keeps the original message beside the suggested decision.
+
+The dashboard is intentionally modest. A support lead should be able to answer
+three questions:
+
+1. What kind of work is arriving?
+2. Which tickets need a person now?
+3. What did the model see when it made each suggestion?
+
+Change one ticket and re-run the cells. The counts and review table should update.
+
+**What we learn:** the useful product is the work queue around the prediction. A
+score without the original case, source and review state is hard to act on.
+
+## Working with Diffusion Models
+
+Diffusion models do not have an honest role in this first support dashboard. They
+generate images, while our project needs to classify tickets, transcribe audio
+and inspect attachments. We will not add an image-generation step just to use
+another model type.
+
+This is still a useful engineering decision. A project is not improved by adding
+every capability a library supports. We will return to diffusion models when the
+application has a problem that image generation can actually solve.
+
+**What we learn:** choosing not to use a model is part of choosing an architecture.
+
+## Working with Audio Models
+
+Support requests do not always arrive as text. The next notebook cell takes a
+short synthetic voicemail and transcribes it. We add that transcript to the same
+ticket record used by the text workflow.
+
+Run the transcription. Listen to the recording, then compare it with the text the
+model produced. Next, route the transcript through the same queue function.
+
+Try a version with background noise or a product name that is easy to mishear.
+Record the result beside the audio source.
+
+**What we learn:** audio support starts as a transcription problem, but the
+transcript becomes evidence in a later routing decision. A transcription error
+can travel through the system.
+
+## Working with Multimodal Models
+
+A customer may write, “I cannot export this report,” and attach a screenshot.
+The words in the screenshot can contain the useful detail: an error code, a
+permission message or the page where the problem occurred.
+
+The notebook pairs a synthetic ticket with a sample screenshot. Run a
+vision-language step that answers a narrow question about the image, such as
+“What error code is visible?” Store the answer as attachment evidence rather than
+replacing the original image.
+
+Ask a second question that is too broad. Compare the answers. Then try a screenshot
+where the text is small or unclear.
+
+**What we learn:** a multimodal model can add context, but it can also produce a
+plausible description of weak evidence. The dashboard needs to retain the
+attachment and signal when a person should inspect it.
+
+## Running Local LLMs
+
+At this point, the project has one workflow: text and enriched evidence enter the
+same ticket record, then the routing rule produces a suggested queue and review
+state.
+
+Run the text version locally. Record the hardware, model revision and how long the
+first and second predictions take. The first run often includes model loading;
+the second gives a better sense of the ongoing interaction.
+
+The goal is not to claim a universal performance number. It is to make the local
+constraint visible.
+
+**What we learn:** “it runs on my laptop” is an observation about a particular
+model, runtime and machine. It is not a property of the task.
+
+## Understanding Model Size, RAM, VRAM, and Quantization
+
+Before adding another model for audio or screenshots, inspect the cost of the
+models already in the project. Record the downloaded file size, the available
+memory and the observed runtime from the previous exercise.
+
+Then make a decision: which features can run locally in this first version, and
+which should be treated as an optional hosted experiment?
+
+Quantisation belongs to this decision. It can reduce memory use, but it changes
+the runtime and may change behaviour. We will test it later when we have a
+representative evaluation set.
+
+**What we learn:** hardware is part of the system design. We choose a model within
+a constraint; we do not discover the constraint after building the application.
+
+## Using the Hugging Face CLI
+
+Use the Hugging Face CLI to inspect or download the exact model revision used by
+the notebook. Compare the files it retrieves with the model card and the cached
+files created by the pipeline.
+
+Add the model identifier and revision to a small project configuration. Re-run the
+notebook from a clean environment using that configuration.
+
+This is a small exercise, but it changes the project from “something that worked
+once” into an experiment we can repeat.
+
+**What we learn:** the model name is not enough. A dependable experiment records
+the version of the artifact it actually used.
+
+## Using Inference APIs and Providers
+
+Now send one of the same tickets to a hosted inference provider. Keep the input,
+candidate labels and expected output shape the same as the local experiment.
+
+Compare what changes: setup, latency, data leaving the machine, available models
+and operational dependence on a provider. Do not compare one response time and
+call it a performance study.
+
+The dashboard should not care whether a prediction came from a local model or a
+provider. Store the execution route with the result so that a surprising output
+has context.
+
+**What we learn:** local and hosted inference are different ways to run the same
+decision workflow. The relevant trade-off is not only speed; it includes privacy,
+cost, control and operational complexity.
+
+## Dedicated Inference Endpoints
+
+A dedicated endpoint is not the next step because we have successfully called a
+model once. It becomes relevant when the support workflow has a known volume,
+latency need, privacy requirement and owner.
+
+For the final exercise, write a short deployment note for this project. Include
+the expected number of tickets, which inputs may contain sensitive information,
+what happens when the model is unavailable and who reviews uncertain cases.
+
+Then make the decision for this first version: keep it local, use a hosted
+provider for an experiment, or delay deployment until we have better evidence.
+
+**What we learn:** a working demo tells us that a path exists. A deployment
+decision asks whether that path fits the system around it.
+
+The dashboard is only a first version. It has not learned from real support data,
+and its review threshold is provisional. But we now have something concrete to
+improve: an observable workflow, a set of failure cases and a record of the
+assumptions we made.
+
+Carry those into Part 4. The next question is not “how do we make the model more
+impressive?” It is “what evidence would make this routing decision more useful?”
