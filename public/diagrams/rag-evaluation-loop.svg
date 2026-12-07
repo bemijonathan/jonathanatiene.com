@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="404" viewBox="0 0 640 404" role="img" aria-labelledby="rag-evaluation-loop-title rag-evaluation-loop-desc">
+  <title id="rag-evaluation-loop-title">A proposed comparison of retrieval representations</title>
+  <desc id="rag-evaluation-loop-desc">A proposed evaluation holds the corpus, real questions, gold source spans, answer model, and embedder for dense variants fixed. It compares raw dense and keyword or hybrid baselines with contextual chunks, propositions, synthetic questions, and multi-view fusion, then measures evidence retrieval, source-backed answers, index size, and query time.</desc>
+  <rect width="640" height="404" fill="#FAF9F6"/>
+
+  <text x="24" y="27" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1">PROPOSED COMPARISON · NO RESULTS SHOWN</text>
+  <rect x="24" y="40" width="592" height="84" fill="#FFFFFF" stroke="#E8E6DF" stroke-width="1.2"/>
+  <text x="40" y="65" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">HOLD FIXED</text>
+  <text x="40" y="91" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="17">Corpus · real questions · gold source spans · answer model</text>
+  <text x="40" y="114" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Same embedding model for all dense variants</text>
+
+  <text x="24" y="150" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">BASELINES</text>
+  <text x="224" y="150" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">REPRESENTATION CHANGES</text>
+
+  <rect x="24" y="160" width="184" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="40" y="184" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">RAW DENSE</text>
+  <text x="40" y="208" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Original chunks</text>
+  <rect x="24" y="236" width="184" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="40" y="260" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">KEYWORD / HYBRID</text>
+  <text x="40" y="284" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Lexical or combined</text>
+
+  <rect x="224" y="160" width="184" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="240" y="184" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">CONTEXTUAL</text>
+  <text x="240" y="208" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Add document context</text>
+  <rect x="420" y="160" width="196" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="436" y="184" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">PROPOSITION</text>
+  <text x="436" y="208" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">One fact per entry</text>
+  <rect x="224" y="236" width="184" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="240" y="260" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">SYNTHETIC Q</text>
+  <text x="240" y="284" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Question tied to source</text>
+  <rect x="420" y="236" width="196" height="64" fill="#FFFFFF" stroke="#E8E6DF"/>
+  <text x="436" y="260" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="16" font-weight="600">MULTI-VIEW</text>
+  <text x="436" y="284" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Merge ranked results</text>
+
+  <line x1="24" y1="326" x2="616" y2="326" stroke="#E8E6DF"/>
+  <text x="24" y="349" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">MEASURE BY QUESTION TYPE</text>
+  <text x="24" y="380" fill="#B45309" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600">Gold span in top 5</text>
+  <line x1="194" y1="359" x2="194" y2="387" stroke="#E8E6DF"/>
+  <text x="208" y="380" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="15">Answer backed by source</text>
+  <line x1="414" y1="359" x2="414" y2="387" stroke="#E8E6DF"/>
+  <text x="428" y="380" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="15">Index size + query time</text>
+</svg>
