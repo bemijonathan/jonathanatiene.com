@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="424" viewBox="0 0 640 424" role="img" aria-labelledby="rag-representation-views-title rag-representation-views-desc">
+  <title id="rag-representation-views-title">Four index views of one source passage</title>
+  <desc id="rag-representation-views-desc">A release-retrospective passage can be indexed unchanged, as a proposition, with document context and metadata, or as a question the passage answers. These are parallel retrieval entries, not steps; a match returns to the source passage.</desc>
+  <rect width="640" height="424" fill="#FAF9F6"/>
+
+  <line x1="248" y1="88" x2="284" y2="88" stroke="#A8A8A3" stroke-width="1.2"/>
+  <line x1="248" y1="200" x2="284" y2="200" stroke="#A8A8A3" stroke-width="1.2"/>
+  <line x1="248" y1="312" x2="284" y2="312" stroke="#A8A8A3" stroke-width="1.2"/>
+
+  <rect x="24" y="40" width="224" height="320" fill="#FFFFFF" stroke="#E8E6DF" stroke-width="1.2"/>
+  <text x="40" y="65" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.5">SOURCE PASSAGE</text>
+  <text x="40" y="101" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="17">We delayed the release</text>
+  <text x="40" y="126" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="17">because tests missed</text>
+  <text x="40" y="151" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="17">multi-turn failures.</text>
+  <text x="40" y="176" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="17">Staffing also changed.</text>
+  <line x1="40" y1="236" x2="232" y2="236" stroke="#E8E6DF"/>
+  <text x="40" y="266" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600">01  ORIGINAL TEXT</text>
+  <text x="40" y="293" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Index as written</text>
+
+  <rect x="284" y="40" width="332" height="96" fill="#FFF9F2" stroke="#B45309" stroke-width="1.2"/>
+  <text x="300" y="65" fill="#B45309" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600">02  PROPOSITION</text>
+  <text x="300" y="95" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">Release delayed: tests missed</text>
+  <text x="300" y="119" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">multi-turn failures.</text>
+
+  <rect x="284" y="152" width="332" height="96" fill="#FFFFFF" stroke="#E8E6DF" stroke-width="1.2"/>
+  <text x="300" y="177" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600">03  CONTEXT + METADATA</text>
+  <text x="300" y="207" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">Release retrospective</text>
+  <text x="300" y="231" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">+ evaluation gap + passage</text>
+
+  <rect x="284" y="264" width="332" height="96" fill="#FFFFFF" stroke="#E8E6DF" stroke-width="1.2"/>
+  <text x="300" y="289" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600">04  SYNTHETIC QUESTION</text>
+  <text x="300" y="326" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">Why was the release delayed?</text>
+
+  <line x1="24" y1="384" x2="616" y2="384" stroke="#E8E6DF"/>
+  <text x="320" y="409" text-anchor="middle" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">A matched view returns the original passage as evidence.</text>
+</svg>

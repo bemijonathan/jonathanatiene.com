@@ -1,0 +1,330 @@
+# Part 4 — Working with Data and Models
+
+## Understanding Datasets
+
+### Anatomy of a Dataset
+
+Try the [interactive dataset anatomy lesson](../appendices/code-companion.qmd#dataset-anatomy): inspect a support ticket, identify its input and target, compare file formats, and catch an invalid record.
+
+- Records, columns and features: reading one example.
+- Inputs, targets and metadata: what each field contributes.
+- The relationship between a dataset and a learning task.
+
+### Supervised Learning: Examples with Targets
+
+- Classification: predicting a category.
+- Regression: predicting a number.
+- Annotation: who decides the correct answer?
+- Ambiguous labels, class imbalance and inconsistent examples.
+
+### Learning from Unlabelled Data
+
+- Unlabelled does not mean unstructured.
+- Unsupervised learning: discovering groups and patterns.
+- Self-supervised learning: deriving targets from the data.
+- Language modelling: predicting the next token.
+
+### Instruction Datasets: Teaching a Model to Respond
+
+- Anatomy of an instruction, context and response.
+- Single-turn examples versus multi-turn conversations.
+- System, user and assistant roles.
+- Response quality, task coverage and conflicting instructions.
+
+### Reasoning Datasets: Problems, Solutions and Verification
+
+- Final answers versus worked solutions.
+- Mathematical problems, coding tasks and logical puzzles.
+- Checking answers and checking intermediate steps.
+- Incorrect solutions, unverifiable explanations and benchmark contamination.
+
+### Image Datasets: Understanding Visual Annotations
+
+- Classification: one label for an image.
+- Object detection: labels and bounding boxes.
+- Segmentation: labels for individual pixels.
+- Image–text pairs: captions and visual questions.
+
+### Synthetic Data: Creating Examples Deliberately
+
+- Template-generated examples and model-generated examples.
+- Generating from scratch versus transforming existing data.
+- Diversity, duplication and inherited errors.
+- Verification, human review and recording provenance.
+
+### What Makes a Dataset Fit for Use?
+
+- Coverage: whose inputs and situations are represented?
+- Training, validation and test splits.
+- Data leakage and near-duplicate examples.
+- Provenance, permissions and sensitive information.
+
+## Finding and Loading Datasets
+
+## Creating and Sharing Your Own Dataset
+
+## Dataset Cards and Documentation
+
+## Understanding Training and Fine-Tuning
+
+### When Should You Fine-Tune?
+
+- Identifying knowledge gaps, behaviour problems and application problems.
+- Choosing between prompting, retrieval, fine-tuning and another model.
+- Establishing a baseline before changing the model.
+- Defining a measurable outcome and deciding whether training is justified.
+
+### Inside a Model: From Input to Prediction
+
+- Tokens and embeddings: turning text into numbers.
+- Weights and biases: the parameters learned during training.
+- Layers and activations: how information moves through a model.
+- Output heads: turning internal representations into predictions.
+- Following one short sentence through a model.
+
+### Understanding Model Architectures
+
+- Encoders: building representations of an input.
+- Decoders: generating a sequence.
+- Encoder–decoder models: transforming one sequence into another.
+- Attention, feed-forward layers and residual connections.
+- Dense models and mixture-of-experts models.
+- Matching the architecture to the task.
+
+### What Actually Happens During Training?
+
+- The forward pass: producing a prediction.
+- Loss: measuring the prediction against the training objective.
+- Backpropagation: calculating gradients for trainable parameters.
+- The optimiser and learning rate: updating parameters.
+- Batches, steps and epochs.
+- Following a simple numerical example through one weight update.
+- Overfitting and forgetting previously learned capabilities.
+
+### Training Memory and Inference Memory
+
+- Stored weights versus temporary activations.
+- Gradients and optimiser state.
+- Attention's queries, keys and values.
+- KV caching: reusing previous attention computation during generation.
+- Distinguishing cached computations from learned parameters.
+- How input length and batch size affect memory requirements.
+
+### What Are We Teaching the Model?
+
+- Pretraining: learning from a broad collection of data.
+- Continued pretraining: adapting to a domain's language and material.
+- Task-specific fine-tuning: classification, extraction and other defined tasks.
+- Supervised instruction tuning: learning from example responses.
+- Preference optimisation: learning which responses are preferred.
+- Training with feedback or verifiable rewards: learning from scored outcomes.
+- Connecting each objective to its dataset and training signal.
+
+### Which Parameters Should We Train?
+
+- Full fine-tuning: updating all model parameters.
+- Training only a task head.
+- Freezing and selectively unfreezing layers.
+- Parameter-efficient fine-tuning: adapting a model with fewer trainable parameters.
+- Separating the learning objective from the parameter-update method.
+- Comparing trainable parameter counts, memory requirements and saved artifacts.
+
+### Adapters: Adapting a Model with Small Trainable Components
+
+- Preserving the pretrained model while learning additional parameters.
+- Showing a transformer block before and after adding an adapter.
+- Bottleneck adapters: compressing, transforming and projecting a representation back.
+- Frozen base weights versus trainable adapter parameters.
+- Added adapter modules versus low-rank updates to existing weights.
+- Loading, activating, disabling and switching adapters.
+- Saving an adapter with its configuration and base-model revision.
+- Compatibility, storage, training memory and inference overhead.
+
+### A Map of Fine-Tuning Methods
+
+- Full fine-tuning and selective layer fine-tuning.
+- Bottleneck adapters and other parameter-efficient approaches.
+- LoRA: learning a compact weight update.
+- QLoRA: training LoRA adapters with a quantised base model.
+- Prompt tuning and prefix tuning: learning continuous prompts.
+- IA3: learning vectors that rescale internal activations.
+- Comparing what each method trains, freezes and saves.
+- Choosing a method based on evidence, data and hardware constraints.
+
+### Understanding Model Meaning, Names and Versions
+
+- Representations: how context changes an embedding's meaning.
+- Architecture, configuration and checkpoint: three different things.
+- Base, instruct and reasoning variants: reading beyond the model name.
+- Tokenizers, chat templates and model compatibility.
+- Model releases, training checkpoints and Hub revisions.
+- Recording the exact base model used by an adapter.
+
+### Turning a Dataset into Training Inputs
+
+- Tokenisation and applying the model's chat template.
+- Special tokens and end-of-response markers.
+- Padding, truncation and sequence packing.
+- Attention masks versus loss masks.
+- Choosing which tokens contribute to the learning objective.
+- Inspecting one example exactly as the trainer receives it.
+
+### Inside Diffusion Models
+
+- Learning to remove noise.
+- Pixels and latent representations.
+- Text conditioning: connecting a prompt to image generation.
+- The text encoder, denoiser and image decoder in a latent diffusion pipeline.
+- U-Net and transformer-based denoisers.
+- Training objectives versus generation-time sampling.
+
+### Fine-Tuning Diffusion Models
+
+- Preparing images and captions.
+- Subject personalisation versus style adaptation.
+- DreamBooth and its relationship to LoRA.
+- Textual inversion: learning new token embeddings.
+- Choosing which components to train or freeze.
+- Evaluating subject fidelity, prompt adherence, diversity and overfitting.
+
+### Applying the Same Ideas to Other Models
+
+- Vision models: adapting classifiers and detectors.
+- Audio models: adapting speech recognition.
+- Multimodal models: training projectors, encoders or language components.
+- How the inputs, training targets and evaluation change across model families.
+- Choosing an approach from the task, available data and hardware.
+
+## Fine-Tuning Your First Model
+
+### Defining the Experiment
+
+- Choosing one task and a suitable pretrained model.
+- Recording the baseline and success criteria.
+- Selecting a small dataset and checking its train, validation and test splits.
+- Pinning the model, dataset and software versions.
+- Stating the hardware requirements before running the example.
+
+### Preparing and Inspecting the Training Data
+
+- Loading, validating and formatting the examples.
+- Inspecting tokenised inputs, targets and masks.
+- Checking sequence lengths and truncated examples.
+- Running a small batch through the model before starting training.
+
+### Choosing Training Settings
+
+- Learning rate, warmup and scheduling.
+- Batch size and gradient accumulation.
+- Sequence length, epochs and total training steps.
+- Regularisation and early stopping.
+- Changing one setting at a time and recording the result.
+
+### Making Training Fit Your Hardware
+
+- Numerical precision, mixed precision and quantisation.
+- Gradient accumulation and effective batch size.
+- Gradient checkpointing: trading recomputation for memory.
+- Distinguishing gradient checkpointing from saving training progress.
+- Estimating memory needs and diagnosing out-of-memory errors.
+
+### Running and Monitoring Training
+
+- Starting with a short run to check the setup.
+- Reading training loss and validation loss.
+- Inspecting generated outputs or predictions during training.
+- Recognising unstable training, overfitting and ineffective updates.
+- Recording runtime, memory use and the training configuration.
+
+### Saving, Resuming and Reproducing a Run
+
+- Inference weights versus checkpoints sufficient to resume training.
+- Saving optimiser state, scheduler state and training progress.
+- Saving the tokenizer or processor with the appropriate artifacts.
+- Resuming an interrupted run.
+- Reloading the result in a fresh process.
+- Recording seeds, hardware and the limits of reproducibility.
+
+### Reviewing the First Result
+
+- Comparing the baseline and tuned model on the same held-out examples.
+- Showing expected output alongside a realistic failure case.
+- Checking whether lower loss produced more useful behaviour.
+- Deciding whether to keep the result, revise the data or stop training.
+
+## LoRA and PEFT
+
+### Configuring a LoRA Experiment
+
+- Choosing target modules and checking the model's module names.
+- Understanding rank, scaling and dropout.
+- Inspecting trainable parameters before training.
+- Applying LoRA to the same task and evaluation setup as the first experiment.
+
+### Moving from LoRA to QLoRA
+
+- Loading a quantised base model and preparing it for adapter training.
+- Separating weight storage precision from computation precision.
+- Checking hardware and library support.
+- Comparing memory use, runtime and task quality.
+
+### Working with Trained Adapters
+
+- Saving and loading an adapter with the correct base revision.
+- Activating, disabling and switching adapters.
+- Comparing base-model and adapter-enabled outputs.
+- Merging supported adapters and understanding precision and compatibility limits.
+- Choosing between distributing an adapter and a merged model.
+
+### Choosing a PEFT Method
+
+- Comparing LoRA with bottleneck adapters, prompt tuning and prefix tuning.
+- Balancing quality, memory, storage and inference overhead.
+- Recording the evidence behind the chosen method.
+
+## Evaluating Models
+
+### Designing a Fair Comparison
+
+- Keeping the test set separate from training and tuning decisions.
+- Evaluating the baseline and fine-tuned model under the same conditions.
+- Selecting task metrics and a human-review rubric.
+- Separating measurements from interpretation.
+
+### Looking Beyond the Average Score
+
+- Inspecting errors and performance across different groups of examples.
+- Checking overfitting, memorisation and loss of existing capabilities.
+- Evaluating ambiguous, unfamiliar and difficult inputs.
+- Applying appropriate checks to text, image, audio and multimodal outputs.
+
+### Selecting a Checkpoint and Making a Decision
+
+- Using validation results to select a checkpoint.
+- Running the final test evaluation after selection.
+- Comparing quality gains with training and inference costs.
+- Deciding whether to adopt, revise or reject the fine-tuned model.
+- Recording limitations and unresolved failure cases.
+
+## Uploading Your Model to Hugging Face
+
+### Preparing the Model Artifacts
+
+- Packaging a full model, an adapter or a supported merged model.
+- Including the configuration, tokenizer or processor and required usage details.
+- Recording the base model and its exact revision.
+- Testing a fresh load before uploading.
+
+### Documenting the Fine-Tuned Model
+
+- Describing the task, training data and training method.
+- Reporting evaluation results, hardware and limitations.
+- Recording provenance and reviewing applicable licences and sharing permissions.
+- Providing a minimal loading and inference example.
+
+### Publishing and Versioning a Release
+
+- Choosing repository visibility and uploading the intended artifacts.
+- Distinguishing release names, tags and immutable commit revisions.
+- Loading the uploaded revision and checking its output.
+- Documenting changes between releases and preserving the experiment record.

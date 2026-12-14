@@ -1,0 +1,112 @@
+# Ship a Dependable Open-Model Application
+
+## Reader outcome
+
+By the end of this chapter, the reader can connect a selected model to a small application with explicit interfaces, observability, evaluation and human control.
+
+## Central claim
+
+The model is one component. Reliability comes from the harness around it: context, validation, feedback, observability and carefully placed human judgment.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Use TrendMind, CodeRabbit, FineTune Studio or your current production work. Show when the surrounding system mattered more than the model. Remove employer-confidential details. -->
+
+## Chapter outline
+
+### Define the product boundary
+
+- User and job to be done.
+- Input and output contract.
+- Model responsibility versus application responsibility.
+- Human approval point.
+
+### Build the inference service
+
+- Load once and reuse.
+- Validate inputs and structured outputs.
+- Bound generation.
+- Handle timeouts, failures and model unavailability.
+
+### Add context only when it earns its place
+
+- Prompt context.
+- Retrieval.
+- Tools.
+- User memory.
+- Data boundaries and prompt-injection risk.
+
+### Observe behaviour in production
+
+- Latency and throughput.
+- Errors and retries.
+- Model, revision and configuration.
+- User feedback.
+- Quality sampling without storing inappropriate data.
+
+### Design for change
+
+- Model replacement.
+- Evaluation gates.
+- Gradual rollout and rollback.
+- Dependency and licence review.
+
+### Capstone
+
+Build a small open-model application that:
+
+1. uses a model selected in Chapter 2;
+2. runs through the Chapter 3 local path;
+3. uses either curated data or a small adapter from Chapter 4;
+4. passes the Chapter 5 evaluation suite;
+5. exposes one simple interface;
+6. records useful operational signals;
+7. includes a human override.
+
+## Lab
+
+**Lab 6: From model card to monitored application**
+
+The final lab should run locally with a small default model. A larger optional configuration may be provided separately.
+
+## Figures
+
+1. Complete model harness architecture.
+2. Request lifecycle with validation and human approval.
+3. Evaluation-gated model update sequence.
+
+## Failure case
+
+The model passes offline examples but fails in production because input distribution, concurrency or surrounding application behaviour changed.
+
+## Decision tool
+
+Provide a production-readiness checklist covering:
+
+- ownership;
+- model and data provenance;
+- evaluation threshold;
+- input and output validation;
+- privacy;
+- observability;
+- failure handling;
+- human escalation;
+- rollback;
+- cost and capacity.
+
+## Evidence required
+
+- Direct measurements from the capstone.
+- Threat model for the implemented boundary.
+- Reproduction instructions tested from a clean environment.
+- Links to every model, dataset and dependency licence.
+
+## Definition of done
+
+- 5,000–6,000 edited words.
+- One complete locally runnable application.
+- One architecture diagram tied to the code.
+- Evaluation and operational results included.
+- A documented failure and recovery path.
+- No claim that the demonstration is automatically production-ready.
+

@@ -1,0 +1,25 @@
+# Part 7 — Sharing and Collaboration
+
+## Hugging Face Repositories
+
+## Model Cards
+
+## Dataset Cards
+
+## Space Documentation
+
+## Commits, Branches, and Pull Requests
+
+## Discussions and Community Contributions
+
+## Organizations and Teams
+
+## Public and Private Repositories
+
+## Licensing Your Work
+
+## Building Your Hugging Face Profile
+
+## Collections, Posts, and Sharing Your Work
+
+## Contributing to Open Source

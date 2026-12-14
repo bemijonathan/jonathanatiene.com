@@ -1,0 +1,36 @@
+digraph workflow {
+
+  graph [rankdir=TB, bgcolor="white", pad=0.28, nodesep=0.30, ranksep=0.46,
+    fontname="Helvetica", fontsize=18, fontcolor="#192735", labelloc=t,
+    labeljust=l, compound=true, splines=spline, outputorder=edgesfirst, dpi=300];
+  node [shape=box, style=filled, fillcolor="#F5F7F9", color="#708090", penwidth=0.8,
+    fontname="Helvetica", fontsize=14, fontcolor="#192735", margin="0.16,0.12"];
+  edge [color="#455667", penwidth=1, arrowsize=0.65, fontname="Helvetica",
+    fontsize=11, fontcolor="#455667"];
+
+  label="A   Goal formulation and design selection\l";
+  goal [label="1  Goal-based system\nOutcome + completion condition", fillcolor="#E7EFF6", color="#3C6487"];
+  subgraph cluster_research {
+    label=""; fontsize=14; color="#ADB9C4"; style=dashed; margin=16; labelloc=b;
+    a [label="Research agent 1\nApproach A"];
+    b [label="Research agent 2\nApproach B"];
+    n [label="Research agent N\nApproach N"];
+    {rank=same; a; b; n;}
+  }
+  research [label="2  Best-of-N research", fillcolor="#FFFFFF"];
+  selection [label="Human selection\nCritique with colleague", shape=diamond, fillcolor="#FFFFFF", fontsize=13, margin="0.05,0.03"];
+  docs [label="3  Library research subagents\nInstalled APIs + documentation"];
+  design [label="Selected design\nDependencies + plan", shape=note, fillcolor="#FFFFFF"];
+  verify [label="4  Verification layer\nHuman workflow + tests", fillcolor="#EDF4EE", color="#52785D"];
+  specs [label="5  Defensive programming\nFailure invariants", fillcolor="#EDF4EE", color="#52785D"];
+  handoff [label="To implementation (step 6)\nDesign + checks + defensive specs", shape=box, fillcolor="#E7EFF6", color="#3C6487"];
+  goal -> research; research -> a; research -> b; research -> n;
+  a -> selection; b -> selection; n -> selection;
+  selection -> docs [label="chosen approach"];
+  docs -> design;
+  design -> verify [label="expected behaviour"];
+  verify -> specs [label="failure cases"];
+
+  specs -> handoff;
+
+}

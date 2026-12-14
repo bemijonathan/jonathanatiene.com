@@ -1,0 +1,21 @@
+_book/
+.quarto/
+.jupyter_cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+__marimo__/
+node_modules/
+.DS_Store
+*.log
+
+# Keep downloaded models and generated datasets outside Git.
+models/
+data/generated/
+artifacts/
+
+
+
+/.quarto/
+**/*.quarto_ipynb

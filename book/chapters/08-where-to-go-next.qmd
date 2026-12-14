@@ -1,0 +1,13 @@
+# Part 8 — Where to Go Next
+
+## The Explorer Path
+
+## The App Builder Path
+
+## The AI Engineer Path
+
+## The Researcher Path
+
+## Learning from the Hugging Face Community
+
+## Your Next Hugging Face Project

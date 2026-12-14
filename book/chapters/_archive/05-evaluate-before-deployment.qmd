@@ -1,0 +1,109 @@
+# Evaluation Begins Where the Leaderboard Ends
+
+## Reader outcome
+
+By the end of this chapter, the reader can build a small evaluation suite tied to a real product decision and interpret its results without manufacturing certainty.
+
+## Central claim
+
+Evaluation is not one score. It is an argument connecting model behaviour, user context, failure cost and evidence.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Describe a confident AI output that was technically valid but operationally wrong, or a metric that hid the failure users cared about. -->
+
+## Chapter outline
+
+### Start with a behaviour contract
+
+- What the system must do.
+- What it must never do.
+- Who decides whether an output is acceptable.
+- How the cost of error changes the test.
+
+### Build an evaluation set
+
+- Representative ordinary cases.
+- Boundary and adversarial cases.
+- Known failures.
+- Cases where abstention is correct.
+- Versioned examples with provenance.
+
+### Choose measurements
+
+- Deterministic task metrics.
+- Human evaluation.
+- Model-based evaluation and its circularity risks.
+- Latency, throughput, memory and cost.
+- Reliability across repeated runs.
+
+### Compare systems, not isolated models
+
+- Prompt and generation configuration.
+- Retrieval and tools.
+- Guardrails and human review.
+- End-to-end task completion.
+
+### Turn results into a decision
+
+- Baselines and minimum thresholds.
+- Confidence intervals and sample limitations.
+- Regression tests.
+- Release, revise or reject.
+
+## Lab
+
+**Lab 5: Build a small evaluation harness**
+
+Compare two candidate systems on:
+
+- task quality;
+- abstention behaviour;
+- latency;
+- memory or cost proxy;
+- five manually reviewed failure cases.
+
+Generate a short decision report from the recorded results.
+
+## Figures
+
+1. Evaluation pyramid from unit checks to human outcomes.
+2. System boundary showing everything included in an evaluation.
+3. Release decision matrix.
+
+## Failure case
+
+A higher-scoring model creates a worse product because the metric rewards fluency while users need traceable correctness.
+
+## Decision tool
+
+```text
+Decision being made:
+Baseline:
+Candidate:
+Required behaviours:
+Forbidden behaviours:
+Evaluation population:
+Metrics:
+Human review process:
+Observed failures:
+Uncertainty:
+Release decision:
+Next review date:
+```
+
+## Evidence required
+
+- Primary definitions for every public benchmark used.
+- Versioned evaluation data.
+- Raw result files retained locally.
+- A clear separation between measured fact and author interpretation.
+
+## Definition of done
+
+- 4,500–5,500 edited words.
+- One reusable evaluation harness.
+- At least two candidates and one baseline.
+- Results table with environment and limitations.
+- Five failure cases discussed in prose.
+

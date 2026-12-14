@@ -1,0 +1,926 @@
+# Part 2 — Exploring Hugging Face
+
+The Hugging Face welcome screen puts models, applications, research, libraries
+and robotics beside one another. They belong to the same ecosystem, but each
+handles a different part of the work. A model repository holds files. A Space
+gives you an application to try. A library provides code that helps you use those
+files.
+
+Understanding how these pieces connect makes the platform easier to navigate.
+It also helps answer a practical question: what do I need to build the thing
+I have in mind?
+
+Keep [the welcome screen](https://huggingface.co/welcome) open as you read. We'll
+explore the destinations and follow the connections between them. You can do this
+part in a browser, before installing any libraries. Some interactive features
+need an account or available compute.
+
+As we go, we'll ask what each resource provides, what we can learn by inspecting
+it, and what still needs testing. Each section includes a small exercise and a
+suggestion for where to go next. Models and image generation get more attention
+because their terminology comes up throughout the book.
+
+The welcome page changes over time and rearranges entries across its audience
+tabs. The links and documentation in this chapter were reviewed on
+14 September 2026. Follow the named destination if a tile moves; featured items,
+model availability and interface controls may differ from those described here.
+
+## Models
+
+Open [Models](https://huggingface.co/models) and you'll find the Model Hub, a
+directory of model repositories. Each belongs to a person or organisation and has
+an identifier such as `owner/model-name`. You'll use that identifier later when
+loading a model in code.
+
+A trained model contains learned numerical values called **weights** or
+**parameters**. A repository packages those values with the configuration and
+other files needed to use them. A **checkpoint** is a saved state of a model;
+it may be an original release or the result of further training.
+
+Start with the task filter, then narrow by relevant library,
+language, model size or availability through an inference provider. Sorting by
+trending or downloads helps discover candidates. It does not establish which one
+will work best on your inputs.
+
+![The Models directory. Use the task and library filters to narrow the list, then
+open a model card to inspect a candidate.](../images/part-2/models-directory.png){#fig-models-directory}
+
+In Figure @fig-models-directory, start with the search box at the top. It searches
+across the Hub. The model-page filters below it narrow the results by task,
+parameter range, library, application and inference provider. Each result opens
+a repository. The numbers on a card can help you decide what to inspect first;
+the repository gives you more of the evidence needed to choose.
+
+Once you open a candidate, use this reading order:
+
+| Part of the repository | What you want to learn |
+|---|---|
+| Model card | What the model does, how to use it, and what the author reports about training, evaluation and limitations. |
+| Task and library tags | The intended capability and software integration. |
+| Files and versions | Which weights, configuration, tokenizer or processor files are provided, and how the repository has changed. |
+| Usage examples | The loading method, input format and dependencies expected by the author. |
+| Community discussions | Reported problems, questions and clarifications. |
+
+The question to keep in mind is: how much of this evidence applies to my inputs?
+Publishers write their own model cards, so the detail you find will vary.
+
+![A model repository page. The header identifies the publisher and model, while
+the tabs and model card provide files, metadata, usage information and discussion.](../images/part-2/model-card.png){#fig-model-card}
+
+Figure @fig-model-card is a map for reading a repository. Work from the top down:
+
+1. **The title and owner at the top** identify the exact repository. Copy the full
+   `owner/model-name` value; similarly named models can be different releases.
+2. **The row immediately below the title** contains tags. Task tags describe what
+   the model is meant to do. Library tags show how it can be loaded, such as with
+   Transformers or Diffusers. Other tags identify language, modality, license,
+   parameter scale or hosted inference availability.
+3. **The tabs below the header** switch between the model card, files and versions,
+   community discussions and, when available, evaluations or other repository
+   views. The labels can vary slightly by repository.
+4. **The main model-card area** explains intended use, training, evaluation,
+   limitations and example code. Read this before downloading anything.
+
+Use the screenshot to find your way around. Some repositories have different
+tabs, missing metadata or custom sections. If the example code disagrees with a
+tag, configuration or file list, check the specific revision. You need to know
+which instructions and files belong together.
+
+### Reading every part of the model page
+
+There's a lot on this page. Reading it in bands makes it easier to see what each
+part tells you about the model and how you might use it.
+
+- **The title row** shows the publisher, exact model name, Like and Follow controls.
+  The full `owner/model-name` identifier is the value you copy into code.
+- **The tag rows below the title** contain the task, libraries, runtimes, file
+  formats, datasets, language, license and other metadata. Tags make the model
+  searchable. They are clues about intended use, not a complete specification.
+- **The tab row** switches between **Model card**, **Files and versions** and
+  **Community**. The `xet` label indicates the repository's storage backend. On
+  some repositories you will also see evaluation or other tabs.
+- **The actions on the right of the tabs** let you deploy, copy files to a bucket
+  and open **Use this model**. Use the last control to find provider examples or
+  code snippets when the model supports hosted inference.
+- **The main left column** is the model card. Its table of contents links to model
+  details, getting started instructions, uses, risks and limitations, and training.
+  Read these sections before treating an example as a recommendation.
+- **The right column's download panel** reports recent download activity. It helps
+  you understand adoption and momentum; it is not a quality score or a guarantee
+  of compatibility.
+- **The right column's inference panel** may show a provider, examples and an API
+  or widget. Availability depends on the model and provider. A missing panel does
+  not mean that the model cannot run locally.
+- **The Model tree** links related adapters, fine-tunes and quantisations. This is
+  where you can discover variants derived from the current model. Open each linked
+  repository to check its own requirements.
+- **Datasets used to train** links the data repositories associated with training.
+  Follow those links to inspect provenance and licensing; the presence of a
+  dataset does not by itself reproduce the training process.
+
+### Checkpoints, weights and adapters
+
+You will encounter several kinds of releases:
+
+- A **base model** has undergone its initial training. A language model at this
+  stage may continue text without behaving like a conversational assistant.
+- A **fine-tuned model** has received additional training for a purpose.
+  Instruction tuning is one way to teach models to respond to instructions.
+- An **adapter** contains additional learned weights used with a compatible base
+  model. It may not contain the complete model needed to run independently.
+- A **quantised release** represents some model values at lower numerical
+  precision to reduce storage or memory needs. Runtime support and quality depend
+  on the particular format and method.
+
+These descriptions can overlap. An instruction-tuned model can also have a
+quantised release. A file extension tells you something about storage and loading;
+it does not tell you the model's capabilities.
+
+### Reading the files and versions tab
+
+Open the **Files and versions** tab when you need to understand what will actually
+be downloaded. Common files include:
+
+| File or group | Purpose |
+|---|---|
+| Model weights (`.safetensors`, `.bin` or a runtime-specific format) | Learned parameters. Large models may split these across several shard files. |
+| `config.json` or an equivalent configuration | Architecture and model settings needed to construct the model. |
+| Tokenizer files | Rules and vocabulary for converting text into model inputs. |
+| Processor or feature-extractor files | Input preparation for images, audio or multimodal data. |
+| Generation or preprocessing configuration | Defaults for decoding or input handling, when supplied. |
+| `README.md` | The model card: usage, training context, evaluation, limitations and attribution. |
+| Adapter weights | Small additional weights that require a compatible base model. |
+
+The exact names differ by library and model family. Do not select a file merely
+because it is the largest one. The loading example and configuration tell you
+which files belong together.
+
+### A reliable model-reading checklist
+
+Before downloading or calling a model, record:
+
+1. The exact `owner/model-name` identifier.
+2. The task and modality tags.
+3. The library and runtime shown in the usage example.
+4. The model revision or commit used for your experiment.
+5. The required weights, configuration and tokenizer or processor files.
+6. The license, access conditions and any gated-model requirements.
+7. The evaluation scope, known limitations and first test you will run.
+
+These notes give you a starting point for an experiment. You know which candidate
+you chose, which files and software it needs, and which question your first test
+should answer. Keeping the revision means you can return to the same release.
+
+A model being downloadable does not mean a hosted service is
+available for it. A task tag does not guarantee quality on your inputs. An adapter
+or quantised file may require a particular base model or runtime. Check the
+repository's instructions and preserve the revision you tested.
+
+Use Tasks to clarify the capability, then Open Source Libraries to
+understand how code loads the files. Part 3 turns this inspection into a local
+experiment.
+
+## Tasks
+
+You might know what you want an application to do without knowing what that
+capability is called. [Tasks](https://huggingface.co/tasks) helps make that
+connection. It groups capabilities by their inputs and outputs, with explanations
+and links to relevant resources. The names you find here are the ones you'll use
+in model filters and documentation.
+
+![The Tasks directory groups capabilities into cards under modality and task
+families.](../images/part-2/tasks-directory.png){#fig-tasks-directory}
+
+Figure @fig-tasks-directory is the page to use when you are not sure which task
+name describes your problem. Read it from the top down:
+
+- **The page title and introduction** explain that each task is a starting point
+  for demos, use cases, models and datasets.
+- **The family headings**, such as *Multimodal* and *Natural Language Processing*,
+  group related capabilities. Start with the family that matches your input.
+- **Each card** names one task and shows how many models are associated with it.
+  The count helps you discover the size of the ecosystem; it is not a ranking.
+- **The task name** is the important handoff. Use it to filter the Models directory
+  and to search the matching Transformers or Diffusers documentation.
+
+Open a card to see the task's description, typical inputs and outputs, example
+models, datasets and demos. For example, **Text Generation** means text goes in
+and generated text comes out. **Document Question Answering** combines a document
+image or file with a question. **Visual Document Retrieval** searches documents
+using visual and textual information. Read the task description before assuming
+two similarly named cards are interchangeable.
+
+Begin with the input and expected output:
+
+| Capability | Input | Output |
+|---|---|---|
+| Text classification | A piece of text | One or more labels and associated scores. |
+| Text generation | A prompt or formatted conversation | Generated text. |
+| Automatic speech recognition | Recorded speech | A transcription. |
+| Image classification | An image | Category predictions. |
+| Text-to-image | A written description | A generated image. |
+| Sentence similarity | Texts to compare | A measure of how closely their meanings relate. |
+
+**Try it.** Suppose we want an assistant that answers questions about documents.
+Find the task page for text generation. Then explore sentence similarity, which
+introduces an idea useful for retrieving relevant passages. Write down the two
+jobs separately: find supporting text, then generate an answer using it.
+
+You now have two jobs to investigate: retrieving supporting text and generating
+an answer. Naming them separately makes it easier to choose models for each.
+
+A task label describes a capability, while a product often combines
+several capabilities. RAG also needs data preparation, retrieval and application
+logic. Finding a text-generation model does not supply those pieces automatically.
+
+Follow the task's model links to build a shortlist, or look for a
+Space that demonstrates the capability with real inputs.
+
+## Spaces
+
+A model card describes a model. A [Space](https://huggingface.co/spaces) lets you
+interact with an application. The directory includes model demos, leaderboards,
+data exploration tools and more complete applications. It's a useful place to
+try a capability and think about how someone might use it in a product.
+
+![The Spaces directory shows application categories, featured Spaces, search,
+filters and running applications.](../images/part-2/spaces-directory.png){#fig-spaces-directory}
+
+Figure @fig-spaces-directory is a map of the directory:
+
+- **The title and description** identify Spaces as the AI app directory.
+- **The prompt bar** lets you describe an application you want to find.
+- **The category row** filters by capabilities such as text generation, image
+  generation, speech synthesis and object detection.
+- **Spaces of the week** highlights selected applications. The date control changes
+  the featured period.
+- **Filter by name, Filters and Sort** narrow the directory. A card's status,
+  author, description and likes help you decide what to open first.
+- **All running apps** lists more of the directory. A running, sleeping or building
+  status describes availability, not the quality of the underlying model.
+
+Once you've tried an application, look at what produced the response. The
+interface receives your input and displays a result. A Space may run models on
+its own hardware or call an external service. Where the source is public, follow
+that connection through the repository to see how the application was assembled.
+
+Spaces supports Gradio, Docker and static HTML. **Gradio** builds interfaces in Python;
+**Spaces** provides hosting. Docker allows a custom application environment, while
+static Spaces serve static web content.
+
+**Try it.** Find a text-classification demo. Read its description, use a supplied
+example, then try a short sentence of your own. Record the input, output and named
+model. If the source is public, look for the model identifier or API client.
+
+You should be able to explain the connection: “This interface passes text to this
+model or service and displays its prediction.” If the application does not reveal
+its implementation, record that as unknown.
+
+A Space can be sleeping, building, queued or failing. Those states
+describe application availability; they do not measure model quality. A successful
+demo also leaves questions about performance under sustained use unanswered.
+
+Follow the model link to its card. Return to Gradio and Spaces in
+Part 5 when we build an interface and publish an application ourselves.
+
+## Datasets and Data Studio
+
+Choosing a model raises another question: what data will we use to understand
+its behaviour? [Datasets](https://huggingface.co/datasets) opens the dataset
+directory. The welcome screen's Data Studio tile can take you straight to a
+featured dataset; during this review it led to
+[OctoCodingBench](https://huggingface.co/datasets/MiniMaxAI/OctoCodingBench).
+That gives you one dataset to explore. Data Studio is the broader set of tools
+for inspecting supported datasets in the browser.
+
+![Data Studio displays a dataset split, searchable rows, column distributions and
+an SQL console.](../images/part-2/dataset-studio.png){#fig-dataset-studio}
+
+Figure @fig-dataset-studio shows the main areas of a dataset view:
+
+- **The top repository bar** identifies the dataset and links to the Dataset card,
+  Data Studio, Files and versions and Community tabs.
+- **The split selector** chooses a configuration or split and shows its row count.
+  In the screenshot, `test` is selected and the viewer reports 25k rows.
+- **The search field** searches supported text columns across the displayed data.
+- **The table** shows rows and columns. Column headers include type information and
+  small distribution summaries, such as text lengths or label counts.
+- **The right SQL Console panel** lets you run queries against the selected data.
+  Saved or community queries below it are starting points you can inspect and run.
+- **The pagination controls** at the bottom move through the viewer's pages. The
+  viewer is an exploration surface; for full processing, download or stream the
+  dataset with the Datasets library.
+
+Keep these related concepts separate:
+
+| Term | Role |
+|---|---|
+| Dataset repository | Stores data files and accompanying documentation on the Hub. |
+| Dataset card | Describes the data's origin, structure, intended uses and limitations. |
+| Dataset Viewer / Data Studio | Provides browser-based inspection and analysis of supported datasets. |
+| Datasets library | Loads and processes datasets in Python. |
+
+A **row** is one record, and a **column** is one field. A **configuration** or
+subset selects a particular version or grouping within a dataset. A **split**
+separates records for purposes such as training and testing. Always identify which
+configuration and split you are viewing before describing the data.
+
+Data Studio provides row browsing,
+column distributions, search, filtering and a SQL console. It also supports
+specialised views such as agent traces. Available operations depend on the data
+and viewer support; large datasets can have partial previews or restricted search
+coverage. Check any notice before treating a search result as exhaustive.
+
+**Try it.** Open [the IMDb dataset](https://huggingface.co/datasets/stanfordnlp/imdb).
+Read the card, choose a labelled split, and inspect several reviews alongside
+their labels. Find how the labels are defined. Compare a brief review with a much
+longer one and note why input length might matter when using a model.
+
+You should now be able to describe one record: the review text, its sentiment
+label and the split it belongs to. Check what each label means in both the dataset
+and the model. We need those meanings to line up before comparing predictions
+with the dataset's labels.
+
+A familiar task name does not guarantee that a dataset represents
+your users. Movie reviews and support requests can differ considerably. A dataset
+also does not become a RAG system merely because it contains documents: the
+application still needs a retrieval mechanism.
+
+Use the Datasets library when you need repeatable loading and
+processing. Part 4 examines data preparation, evaluation and training in detail.
+
+## HuggingChat
+
+[HuggingChat](https://huggingface.co/chat/) is a chat
+application powered by open models. At the time of review, the interface offered
+automatic model routing through Omni and a way to choose available models
+directly. The available selection and capabilities can change.
+
+![HuggingChat provides a chat workspace, model selection and conversation
+controls.](../images/part-2/huggingchat.png){#fig-huggingchat}
+
+Figure @fig-huggingchat gives you the useful landmarks: the **conversation area**
+is where you enter a prompt and read the response; the **model control** identifies
+the selected model or automatic router; and the **new-chat and settings controls**
+start a clean comparison or change the session configuration. Treat the response
+as the output of this complete application, including its instructions and tools.
+
+Before judging a response, note the selected model or routing mode and the tools
+and input types available. The model is one part of what you're trying. The
+conversation history, application instructions and enabled tools can also affect
+the answer. Keep those details in mind when comparing results.
+
+**Try it.** Give it this small, self-contained request:
+
+> Rewrite this message politely in one sentence without adding facts:
+> “The delivery is late. Tell me when it will arrive.”
+
+Check whether the response preserves the meaning, stays within one sentence and
+avoids inventing an arrival date. Start a fresh conversation before comparing a
+different model, and keep the request identical. This gives you a small
+comparison of how the models follow this instruction. A broader judgement would
+need more examples.
+
+Results from a chat application are not automatically reproducible
+by downloading the named model. Its surrounding instructions and tools may
+differ. With automatic routing enabled, the selected route also matters.
+
+A model card gives you the publisher's account of its capabilities. Inference
+Playground lets you try hosted model requests outside the chat interface.
+
+## Daily Papers
+
+When you want to understand the research behind a capability,
+[Daily Papers](https://huggingface.co/papers) is one place to start. It brings
+papers together with community discussion. A paper page can link the abstract
+and original publication to models, datasets or other resources on the Hub.
+
+![Daily Papers presents a dated feed of research papers with titles, authors,
+engagement and links to paper pages.](../images/part-2/daily-papers.png){#fig-daily-papers}
+
+On the page in Figure @fig-daily-papers, use the **date or navigation controls**
+to choose a daily feed, the **paper cards** to scan titles and authors, and the
+**engagement indicators** to see what the community is discussing. Open a card
+for the abstract and links; the feed itself is for discovery.
+
+Read the title and abstract for the research question, then
+look for the original paper, implementation and linked models or datasets. Check
+dates: a paper's appearance in a feed and its original publication are different
+events.
+
+**Try it.** Choose a paper related to a capability we have already explored.
+Answer three questions in your notes: What problem does it address? What evidence
+does it present? Which resource would let me investigate or reproduce the work?
+Follow at least one link to the original paper or implementation.
+
+Keep the note short, but give yourself something to follow up on. You might read
+the evaluation section to understand a comparison or inspect the card for a
+released model. The useful part is knowing what you want to learn next.
+
+Votes and discussion indicate attention. To assess a claim, inspect
+the experiment, comparison conditions and limitations in the original work. An
+interesting abstract can still leave the implementation unavailable.
+
+Save the paper with its related resources in a Collection, along with the
+question you want to investigate.
+
+## Community Articles and Posts
+
+Sometimes the missing piece is an explanation from someone working with the
+tool. The Community Articles tile opens the
+[blog directory](https://huggingface.co/blog), where you can find tutorials,
+release explanations and experiments.
+[Posts](https://huggingface.co/posts) contains shorter community updates and
+conversations. Both can help you find work related to your own questions.
+
+![The Hugging Face blog directory lists community articles with titles, authors,
+dates and topic information.](../images/part-2/community-articles.png){#fig-community-articles}
+
+Figure @fig-community-articles shows the **article listing**: use its topic or
+search controls to narrow the feed, then open a card to read the full article.
+The card's author and date help you judge context before following a technical
+recommendation.
+
+![Hugging Face Posts is a shorter community feed with author identity, timestamps
+and post content.](../images/part-2/posts.png){#fig-posts}
+
+In Figure @fig-posts, the **post feed** is the primary surface. Read the author,
+timestamp and linked resources around each post. Posts are useful for current
+updates and discoveries; the linked documentation or repository is the source to
+use when you need an exact API or reproducible procedure.
+
+Identify the author, publication date and linked project.
+For a tutorial, look for dependencies, model identifiers and an explanation of
+what the example produces. For a release announcement, follow the model,
+repository or documentation link behind the claim.
+
+**Try it.** Choose an article about a library from this chapter. Trace one
+technical statement back to the library documentation or linked source code.
+Then find a related post and compare its purpose: announcing a change, inviting
+feedback, sharing a result or teaching a procedure.
+
+Save the resource with a note about the claim you checked and the evidence behind
+it. When you return to the link, you'll know why you kept it.
+
+A tutorial may use an earlier library release. If its import or
+argument no longer matches current documentation, identify the version difference
+before adapting it. First-person community experiences also have a particular
+scope: their data and hardware may differ from yours.
+
+Follow authors whose explanations help your work, and keep useful resources
+in Collections with notes about what you learned.
+
+## Collections
+
+By this point, you may have a model, a dataset and a paper open in separate tabs.
+[Collections](https://huggingface.co/collections) gives those connections a place
+to live. A collection groups related models, datasets, Spaces and papers around
+a release, research area or project.
+
+![The Collections directory groups related models, datasets, Spaces and other
+resources into curated sets.](../images/part-2/collections.png){#fig-collections}
+
+Figure @fig-collections shows the **collection cards** and their curator or
+organisation. Open a collection to see its description and the resources it
+contains, then open those resources individually. A collection is a map through
+the ecosystem, not a single combined model or dataset.
+
+Read the title, description and curator's identity. Examine
+why the resources belong together. An organisation's release collection can help
+you find the accompanying models and data; a community collection can offer a
+useful selection across publishers.
+
+**Try it.** Find a collection about embeddings or document search. Open one model
+and one other resource from it. Write down the relationship between them. If you
+want to save your own shortlist, create a collection while signed in and check
+its visibility before adding resources.
+
+For your own project, aim to gather a candidate model, relevant data, a working
+example and background reading. Add a reason for each choice so the connections
+still make sense when you come back.
+
+Curation is a person's selection. It does not establish compatibility
+between every item or guarantee that the collection is maintained. Open the
+individual resource and check it before use.
+
+Use the collection as your starting page for later experiments. Add
+notes that explain decisions so you can remember why each resource mattered.
+
+## Leaderboards
+
+The welcome screen opens
+[Find a leaderboard](https://huggingface.co/spaces/OpenEvals/find-a-leaderboard),
+a Space for discovering leaderboards. You can also browse the
+[leaderboard-filtered Spaces directory](https://huggingface.co/spaces?filter=leaderboard),
+which is the populated view shown below. This is a directory of comparisons; each
+linked leaderboard has its own scope and evaluation method.
+
+![The leaderboard finder is a Space for locating model comparison leaderboards.](../images/part-2/leaderboards.png){#fig-leaderboards}
+
+Figure @fig-leaderboards shows the **leaderboard-filtered Spaces directory**. The
+top category row and **Clear Search** control show that a filter is active. Each
+card gives a leaderboard name, short description, author, status and likes. Open a
+card to reach the actual benchmark table and methodology. If the dedicated finder
+Space is blank or loading, use this filtered directory as the discovery route.
+
+A leaderboard gives you a comparison. What does that comparison measure?
+Before looking at the top model, read the methodology. These questions help you
+decide how much the ranking can tell you about your application:
+
+| Question | Why it matters |
+|---|---|
+| What task and dataset are measured? | The comparison may cover a different capability or domain from yours. |
+| What does the metric mean? | Higher is not always better; units and aggregation matter. |
+| Which model revision and configuration were tested? | Different versions and inference settings can change results. |
+| What tools or prompting were allowed? | Scores can reflect an entire system around a model. |
+| Who supplied the results, and how were they checked? | Submission procedures affect how much confidence to place in a row. |
+
+**Try it.** Find a comparison relevant to your project. Choose two candidates and
+write down one reason the benchmark is relevant and one question it leaves open.
+For example, a coding benchmark might help you choose two models to investigate.
+You could still need to test how they handle your codebase, how long they take
+to respond and whether their suggestions help the person reviewing them.
+
+Avoid comparing numbers from unrelated evaluation setups. A high
+rank is a reason to investigate a candidate; your own representative examples
+must still establish whether it meets your requirements.
+
+Open the candidates' model cards and build a small evaluation set.
+Part 4 develops this into a repeatable comparison.
+
+## Learn
+
+As you explore, you'll reach ideas that need more explanation than a model card
+can give. [Learn](https://huggingface.co/learn) collects courses and practical
+resources for those gaps. The catalogue covers language models, agents, diffusion,
+audio, computer vision, reinforcement learning and robotics, alongside the
+Open-Source AI Cookbook.
+
+![The Learn page presents courses for language models, agents, diffusion, audio,
+vision, reinforcement learning and robotics.](../images/part-2/learn.png){#fig-learn}
+
+Figure @fig-learn is organised as a catalogue of **course cards**. Each card names
+the subject and links into a structured sequence. Use the subject that matches
+your current gap, and distinguish a course from a cookbook notebook: the course
+builds a progression, while the cookbook usually demonstrates one workflow.
+
+Look at a course's prerequisites, outline and exercises.
+Courses build concepts in sequence. Cookbook entries demonstrate particular
+workflows. Documentation explains the current interfaces and configuration of a
+tool. You will often use all three while building.
+
+**Try it.** For our document assistant, open the Agents Course and read its
+introductory outline. Find the material that explains tools and agent behaviour.
+Then locate a relevant cookbook example and identify which concepts it assumes
+you already understand.
+
+Keep the next step small: one concept to study, one example to inspect and one
+change to try in your project.
+
+You don't need to finish the catalogue before building something. Choose a lesson
+that helps with the question in front of you, then try what you've learned.
+Check library versions when running older notebooks.
+
+Return to the model, dataset or library you were investigating and
+apply what you learned. Use the relevant course for depth when this handbook's
+summary is no longer enough.
+
+## Hardware
+
+[Hardware](https://huggingface.co/hardware) shows the
+GPUs, CPUs and Apple Silicon reported by Hugging Face users. The page includes
+search and card/table views, with hardware names, memory information and community
+counts. It is useful for understanding the range of systems people use.
+
+![The Hardware page lists community-reported GPUs, CPUs and Apple Silicon with
+memory and usage counts.](../images/part-2/hardware.png){#fig-hardware}
+
+Figure @fig-hardware shows the **hardware search field**, **Cards/Table view
+controls**, vendor groupings and device cards. A card gives the hardware name,
+memory and a community count. This page is an analysis of machines that community
+members report using; it is not a list of models that Hugging Face certifies for
+each device, and it is not a complete supported-system matrix.
+
+Finding your device is a start. The next question is whether the model you chose
+can run on it. Check the model's file format, runtime and memory requirements,
+then try it with the relevant library. That's how you'll find out whether it
+fits and how it performs. For hosted inference, check the provider or endpoint's
+supported hardware and limits.
+
+Search for your hardware and identify the exact variant.
+Record its available memory and the software runtime you intend to use. Community
+ownership counts describe adoption; they do not provide a performance measurement
+for your particular model.
+
+**Try it.** Find your device, then return to a candidate model's usage instructions.
+Look for hardware guidance and supported runtimes. Record what is known and what
+still needs a local test, such as whether the model fits and how quickly it answers.
+
+Model files occupy only part of runtime memory; intermediate computations and
+other loaded components also need space.
+
+A desktop GPU and a laptop GPU with similar names can have different
+specifications. A model running in a Space also tells you little about whether
+the same configuration will run on your laptop.
+
+Explore Local Models for local application integrations or a hosted
+inference service when that better fits the experiment. Part 3 establishes our
+local environment before we make performance claims.
+
+## Image Generation
+
+The welcome screen's Image Generation tile currently
+opens a [Model Hub view filtered for text-to-image models](https://huggingface.co/models?pipeline_tag=text-to-image).
+Choose a complete image-generation model from this list before reading about the
+software that runs it.
+
+![The Image Generation shortcut opens a Model Hub view filtered for text-to-image
+models.](../images/part-2/image-generation-models.png){#fig-image-generation-models}
+
+Figure @fig-image-generation-models shows the same Model Hub controls you saw
+earlier, with **Text-to-Image** selected. Each card is a complete model repository.
+Open a card to read its intended use, example code, files and hardware requirements.
+
+An example image can make you want to try a model immediately. First, look at
+what produced it: which model was used, how it generates images, and what
+software and hardware you need to run it.
+
+### Diffusion models, Diffusers and pipelines
+
+A useful way to picture a **diffusion model** is as a system that learns to remove
+noise. During generation, it starts with random noise and cleans it step by step
+until an image appears. A text prompt guides those steps.
+
+Modern image-generation systems vary, including diffusion and related flow-based
+approaches. The exact update rule and architecture depend on the model. The
+following explanation describes a common latent diffusion workflow, where the
+updates happen in a compressed representation of an image.
+
+| Part | Plain-English meaning |
+|---|---|
+| **Diffusion model** | The trained model that learns how to turn noise into an image. |
+| **Model checkpoint** | The saved model files you download and load. |
+| **Adapter** | A small set of extra weights that changes a compatible model. It is optional; the base model is still required. |
+| **Diffusers** | The Hugging Face library that runs image, video and audio generators. |
+| **Diffusion pipeline** | A ready-made program that connects the generator's parts. |
+
+These names are easier to follow once we separate what gets stored from what
+runs. The first diagram shows where the pieces live and how they connect.
+Read each arrow by its label: stores, loads, creates or calls.
+
+```{mermaid}
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "system-ui, sans-serif", "fontSize": "16px", "lineColor": "#64748b", "textColor": "#243447", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1"}, "flowchart": {"curve": "basis", "nodeSpacing": 32, "rankSpacing": 56, "padding": 20}}}%%
+flowchart LR
+    subgraph STORAGE["MODEL HUB"]
+        direction TB
+        HUB("Model repository")
+        CHECKPOINT("Complete checkpoint<br/>Weights + configuration")
+        ADAPTER("Optional adapter<br/>Extra weights")
+    end
+
+    subgraph SOFTWARE["DIFFUSERS"]
+        direction TB
+        LIB("Python library")
+        PIPE("DiffusionPipeline<br/>Ready-to-use object")
+    end
+
+    subgraph PRODUCT["YOUR APPLICATION"]
+        APP("Your code or Space")
+    end
+
+    HUB -->|stores| CHECKPOINT
+    HUB -.->|may store| ADAPTER
+    CHECKPOINT -->|loaded by| LIB
+    ADAPTER -.->|loaded with base model| LIB
+    LIB -->|creates| PIPE
+    APP -->|calls| PIPE
+
+    classDef storage fill:#eaf2fc,stroke:#7c9fc7,color:#203d60,stroke-width:1.3px;
+    classDef optional fill:#f8fafc,stroke:#94a3b8,color:#475569,stroke-width:1.3px,stroke-dasharray:5 4;
+    classDef software fill:#e5f3ef,stroke:#73a99a,color:#204d42,stroke-width:1.3px;
+    classDef application fill:#243d4b,stroke:#243d4b,color:#ffffff,stroke-width:1.3px;
+    class HUB,CHECKPOINT storage;
+    class ADAPTER optional;
+    class LIB,PIPE software;
+    class APP application;
+    style STORAGE fill:#f7faff,stroke:#d2dfef,color:#365475
+    style SOFTWARE fill:#f5faf8,stroke:#cce2d9,color:#356052
+    style PRODUCT fill:#f8fafb,stroke:#d7e0e5,color:#36505f
+```
+
+The Hub is the catalogue and storage location. The checkpoint is the trained model
+you download. An adapter is an optional extra that changes a compatible checkpoint;
+it cannot replace the base model. Diffusers is the Python library that knows how
+to load these files.
+`DiffusionPipeline` is the ready-to-use object created by the library. Your
+application calls that object with a prompt. In this diagram, “diffusion model”
+describes the kind of checkpoint; it is not a fifth box between the checkpoint and
+the library.
+
+Diffusers provides pipelines,
+models and schedulers. A pipeline gives us a convenient interface to those pieces.
+We can use the interface first and inspect individual components when we need more
+control.
+
+### What happens inside an image pipeline?
+
+The second diagram answers **what happens when the application generates an image**.
+The arrows now mean “passes information to”:
+
+**Prompt → tokenizer and text encoder → prompt representation**
+
+**Random noise + prompt representation → repeated model and scheduler updates
+→ image decoder → image**
+
+```{mermaid}
+flowchart TB
+    APP[Application sends a prompt] --> PIPE[DiffusionPipeline]
+    PIPE --> ENCODE[Text encoder\nturns words into numbers]
+    ENCODE --> LOOP[Repeated denoising loop]
+    NOISE[Random starting noise] --> LOOP
+    SCHED[Scheduler\nsets each update] --> LOOP
+    LOOP --> VAE[Decoder\nturns internal data into pixels]
+    VAE --> IMAGE[Generated image]
+```
+
+Follow the prompt through this second diagram. The text encoder turns it into a
+numerical representation that guides generation. Starting from noise, the
+denoising model predicts information used to update the sample. The scheduler
+determines those updates. The model and scheduler repeat this process, then a
+decoder turns the final latent representation into image pixels.
+
+That's one common text-to-image path. The pipeline coordinates these parts so
+your application can request an image without managing every step itself.
+
+Some pipelines use different components or work directly with pixels. The
+components you need depend on the model you're running.
+
+The word *transformer* may appear here too: a diffusion system can use a
+transformer as a component.
+An architecture describes how a neural network is built; diffusion
+describes a generation approach. They are not mutually exclusive categories.
+
+**Try it.** Open a model from the text-to-image listing and find its stated
+pipeline or library. Open the model card in a second tab and identify the model
+files, example prompt and hardware guidance. You should be able to name the three
+pieces: model checkpoint, Diffusers pipeline and application that calls it.
+
+If a demo is available, try a prompt and record the model, seed and settings it
+exposes. Change one setting at a time. A seed controls the initial
+randomness, although exact reproducibility
+also depends on software and hardware.
+The point is to see what changes when you adjust one setting. If the demo is
+unavailable, use the model card to identify the settings you would test later.
+
+An example image is not just the model. It also depends on the
+<abbr title="The written instruction that describes the image to generate"><strong>prompt</strong></abbr>,
+<abbr title="A number that controls the starting randomness"><strong>seed</strong></abbr>
+and <abbr title="Generation choices such as image size, steps and guidance strength"><strong>settings</strong></abbr>
+used to create it. If those details are missing, you may not be able to reproduce
+the image.
+
+The model provides the learned weights. The pipeline connects the steps that
+turn your prompt into an image. Next, we'll look at where these libraries fit
+alongside the other tools on the platform.
+
+## Open Source Libraries
+
+We've found models, inspected data and tried applications. The next question is
+which software connects those pieces in our own code. Open Source Libraries
+takes you to the documentation directory.
+Start with the job you need to do; you can learn the other libraries as the
+project needs them.
+
+Here is the route through the projects in this book. To load a model from the Hub,
+start with the Hub Python Library.
+For most text, vision, audio and multimodal models, continue to
+Transformers. For image, video or
+audio generation, use Diffusers. We'll
+use these libraries in later chapters as we start running models.
+
+When your application needs data, use Datasets
+to load and process it. When it needs to turn text into numbers for searching,
+Sentence Transformers provides embeddings and similarity
+tools. Tokenizers is the lower-level
+library you consult when you need to control how text is split into model inputs.
+
+When you train or adapt a model, PEFT helps
+reduce the amount of the model that must be updated. TRL
+covers post-training methods. Accelerate
+helps move a PyTorch workload between CPUs, GPUs and distributed setups.
+
+When you put the result in a product, Gradio
+provides a quick interface and Spaces
+provides hosting. If the product is an agent that calls tools, use
+smolagents. If the product runs in a
+browser, Transformers.js provides
+the JavaScript route.
+
+You don't need all of these libraries in one project. The useful starting point
+is knowing which job each one handles.
+
+### smolagents: a library for agents
+
+**smolagents** is a Python library for building agents that use tools. You'll
+find it in the Open Source Libraries directory and on the welcome screen.
+A tool might search
+documents, perform a calculation or call an application API.
+
+There are three pieces to recognise: the model connection, the available tools
+and the agent that coordinates them.
+smolagents supports both code-based actions and structured tool-calling agents,
+with model connections that can use hosted services or local execution.
+
+For our document assistant, the conceptual flow is:
+
+**Question → agent requests document search → tool returns passages → agent uses
+the passages to answer or requests another step**
+
+Look at where the decisions happen. The model proposes an action, and application
+code defines the tools and executes permitted calls. What the model knows about a
+tool comes from its description and inputs; what it learns from using the tool
+comes from the returned information. Each of those pieces can affect whether
+the agent completes the task.
+
+**Try it.** Imagine the document assistant has one tool that searches a set of
+documents and returns matching passages. Choose a document you know. Write down
+one question it can answer and another it cannot. What would the search tool
+need to return, and what should the assistant say in each case?
+
+That gives us enough to outline a small experiment: one model connection, one
+retrieval tool and a question. We also know what a useful answer should look
+like, so we have something to check when we run it.
+
+A generated tool call can be wrong, and a correct call can return
+irrelevant information. Inspect both the selected action and its result. An agent
+that can execute code also needs an execution environment appropriate to that
+capability; the library documents execution options separately.
+
+We'll build on this example when we put tool use into an application.
+
+### Also worth knowing
+
+You'll come across **Transformers** and **Diffusers** as you explore model
+repositories. These are libraries that help you load and use models. The usage
+example on a model card usually shows which library you need and where to start.
+
+You'll also see the word **pipeline**. A pipeline brings together the steps
+needed to turn an input into a result, such as a review into a sentiment label
+or a prompt into an image. For now, recognising the term is enough. In Part 3,
+we'll run a model ourselves and look more closely at what happens along the way.
+
+### Other welcome-screen routes
+
+The welcome screen also provides shortcuts into later parts of our workflow.
+Use this table when you encounter them while switching tabs:
+
+| Entry and destination | What it provides | Where we return to it |
+|---|---|---|
+| [Local Models](https://huggingface.co/settings/local-apps) | Account settings for local application integrations; this destination required sign-in during review. | Part 3: running models locally. |
+| HF CLI | The welcome link opens a guide to using the `hf` command with agents, with onward links to CLI reference documentation. | Part 3: command-line workflows. |
+| [Inference Playground](https://huggingface.co/playground) | An interface for trying available hosted models and providers. | Parts 3 and 5: model requests and application integration. |
+| Train a model | TRL documentation for language-model post-training. | Part 4: adapting and evaluating models. |
+| [Dedicated Endpoints](https://endpoints.huggingface.co/) | The service for deploying models on dedicated managed inference infrastructure. | Part 5: model serving for applications. |
+| [Discord](https://huggingface.co/join/discord) | An invitation to the community's Discord server. | Part 7: sharing and collaboration. |
+| [Brand](https://huggingface.co/brand) | Hugging Face brand assets and usage guidance. | When preparing project materials that reference the platform. |
+
+### Finish the tour with one connected example
+
+Before moving into Part 3, complete this browser exercise. We will assemble a
+shortlist for a small application that labels English review sentiment.
+
+1. Open Tasks and identify text classification as the required capability.
+2. Open the DistilBERT SST-2 model linked earlier. Record its identifier, labels,
+   supported library and one limitation from its card.
+3. Open the IMDb dataset. Inspect labelled records and record its label mapping.
+4. Find a relevant Space. If it identifies its model, compare that identifier with
+   your candidate; a different model makes it an interface example only.
+5. Identify the library named in the model's usage example and note what job it
+   handles in your application.
+6. Keep the links together in your notes or a Collection, with one sentence
+   explaining the role of each resource.
+
+You should now have enough information to make these initial choices. We still
+need to test the model on representative inputs:
+
+| Decision | Result of the exercise |
+|---|---|
+| Task | Classify English review text into positive or negative sentiment. |
+| Candidate model | The identified DistilBERT checkpoint, pending testing on representative inputs. |
+| Example data | Labelled IMDb reviews, with the dataset and model label mappings checked separately. |
+| Execution route | Transformers, beginning with a supported task pipeline. |
+| Interface reference | A Space whose behaviour and implementation details you have inspected where available. |
+| First failure case to test | A mixed review, such as “The acting was excellent, but the story was disappointing.” |
+
+The mixed review raises a question about the product. An overall label loses the
+distinction between the acting and the story. That may be acceptable for sorting
+a large set of reviews. For someone trying to understand what viewers liked,
+separate judgements could be more useful.
+
+The output we ask for already contains an assumption about what the person using
+the application needs to know.
+
+If a piece is still missing, return to Tasks for the capability, Models for a
+candidate, Datasets for examples, a library for execution or Spaces for an
+interface. Carry your choices and unanswered questions into Part 3. We'll start
+running models and checking whether their outputs tell us what we need to know.

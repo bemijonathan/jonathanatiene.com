@@ -1,0 +1,104 @@
+# Your Dataset Is Probably the Hard Part
+
+## Reader outcome
+
+By the end of this chapter, the reader can prepare a small dataset, determine whether fine-tuning is justified and run a constrained adaptation experiment.
+
+## Central claim
+
+Fine-tuning cannot repair an undefined task or unexamined data. The training method is often easier than deciding what behaviour the data should teach.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Draw from FineTune Studio. Describe the real complexity you found in import, format detection, mapping, validation and evaluation. -->
+
+## Chapter outline
+
+### Diagnose before you adapt
+
+- Prompting as the cheapest intervention.
+- Retrieval for changing knowledge.
+- Tool use for external capability.
+- Fine-tuning for repeated behavioural adaptation.
+- Replacing the model when the base capability is missing.
+
+### Understand dataset repositories
+
+- Files, configurations, splits and revisions.
+- Dataset cards and provenance.
+- Licences, consent and personal information.
+- Streaming versus local materialization.
+
+### Define the target behaviour
+
+- Inputs and expected outputs.
+- Positive examples and counterexamples.
+- Coverage, imbalance and duplicates.
+- Train, validation and test separation.
+- Preventing evaluation leakage.
+
+### Prepare the data
+
+- Chat and instruction formats.
+- Column mapping.
+- Tokenization and length inspection.
+- Validation and deterministic transforms.
+
+### Run a small PEFT experiment
+
+- Why parameter-efficient fine-tuning exists.
+- LoRA concepts without hiding the trade-offs.
+- A small, locally runnable experiment.
+- Loss is a training signal, not proof of product quality.
+
+## Lab
+
+**Lab 4: From messy rows to an evaluated adapter**
+
+The reader will:
+
+1. inspect a small licensed dataset;
+2. define the intended behaviour;
+3. validate and transform the examples;
+4. create fixed splits;
+5. train a small adapter;
+6. compare base and adapted behaviour on held-out examples.
+
+Provide a CPU-safe preparation path. Mark the training path with its hardware expectations.
+
+## Figures
+
+1. Intervention ladder: prompt, retrieval, tools, fine-tuning and model replacement.
+2. Dataset lifecycle and provenance chain.
+3. Base model plus low-rank adapter.
+
+## Failure case
+
+Training loss decreases while task quality remains unchanged or becomes worse because the dataset encodes the wrong behaviour.
+
+## Decision tool
+
+Create a “Should we fine-tune?” checklist that requires:
+
+- a stable target behaviour;
+- enough representative examples;
+- a baseline;
+- a held-out evaluation set;
+- a deployment reason that simpler interventions cannot satisfy;
+- a plan for data rights, deletion and updates.
+
+## Evidence required
+
+- Official Datasets, PEFT and TRL documentation.
+- Primary sources for LoRA or other methods explained.
+- Dataset licence and provenance.
+- Base-versus-adapted evaluation results from the lab.
+
+## Definition of done
+
+- 5,000–6,000 edited words.
+- One inspectable dataset pipeline.
+- One small adaptation experiment.
+- Base and adapted models evaluated on held-out data.
+- Hardware, duration and limitations reported.
+

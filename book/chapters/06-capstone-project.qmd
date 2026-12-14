@@ -1,0 +1,23 @@
+# Part 6 — Capstone Project
+
+## Designing the Multimodal Application
+
+## Choosing the Models
+
+## Choosing and Preparing the Dataset
+
+## Building the Text Features
+
+## Adding Image Understanding
+
+## Adding Audio
+
+## Adding Generation
+
+## Building the Interface
+
+## Deploying the Application
+
+## Testing and Improving the Application
+
+## Publishing the Final Project

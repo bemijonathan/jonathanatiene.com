@@ -1,0 +1,109 @@
+# Choose a Model Without Trusting the Leaderboard
+
+## Reader outcome
+
+By the end of this chapter, the reader can turn a product requirement into a model shortlist and defend the final choice with evidence.
+
+## Central claim
+
+Model selection is a constrained engineering decision. Public popularity and aggregate benchmark position are useful signals, but neither represents your product environment.
+
+## Opening observation
+
+<!-- AUTHOR DRAFT: Recall a time when a model looked suitable on paper but failed because of memory, latency, data, licence or task mismatch. -->
+
+## Chapter outline
+
+### Begin with the decision, not the model
+
+- Define the task and expected output.
+- Identify the cost of a wrong answer.
+- Establish latency, memory, privacy and deployment limits.
+- Define a minimum acceptable quality threshold.
+
+### Read the model card critically
+
+- Intended use and excluded use.
+- Architecture and parameter count.
+- Context window and tokenizer.
+- Training data disclosures.
+- Evaluation results and missing evaluations.
+- Bias, risk and known limitations.
+- Licence and gated access.
+
+### Translate model size into operational cost
+
+- Parameters, precision and approximate memory.
+- Quantization as a trade-off rather than a magic switch.
+- Input length, output length and throughput.
+- Cold starts and concurrent requests.
+
+### Use leaderboards without outsourcing judgment
+
+- Benchmark-task mismatch.
+- Contamination and overfitting.
+- Aggregate scores hiding important failures.
+- Why a smaller model can be the better system component.
+
+### Build a shortlist
+
+Compare three small models using the same inputs, environment and measurement method.
+
+## Lab
+
+**Lab 2: A constraint-first model selection matrix**
+
+The reader will:
+
+1. write a task contract;
+2. discover three candidate models;
+3. extract comparable metadata;
+4. run the same evaluation sample;
+5. measure memory, latency and task performance;
+6. record a decision with uncertainty.
+
+## Figures
+
+1. Constraint funnel from thousands of models to a shortlist of three.
+2. Estimated memory at several numeric precisions.
+3. Quality, latency and cost trade-off plot.
+
+## Failure case
+
+A benchmark-leading model cannot operate within the target device, licence or response-time constraint.
+
+## Decision tool
+
+Create a reusable model decision record:
+
+```text
+Task:
+Users:
+Cost of error:
+Minimum quality:
+Maximum latency:
+Memory budget:
+Privacy boundary:
+Licence requirement:
+Candidates:
+Chosen model and revision:
+Rejected alternatives:
+Evidence:
+Known uncertainty:
+Review date:
+```
+
+## Evidence required
+
+- Official model-card guidance.
+- Official licence and gated-model guidance.
+- Primary benchmark documentation for any benchmark discussed.
+- Measurements collected by the book's own lab.
+
+## Definition of done
+
+- 4,000–5,000 edited words.
+- Three models compared using one repeatable harness.
+- All performance claims linked to the measurement environment.
+- A downloadable decision template.
+

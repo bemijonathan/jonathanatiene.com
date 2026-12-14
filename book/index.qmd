@@ -1,0 +1,30 @@
+# Hugging Face for Humans {.unnumbered}
+
+Open models have become easier to download and harder to choose.
+
+The Hugging Face ecosystem gives us models, datasets, libraries, demos and infrastructure. That abundance is useful, but it also creates a practical problem. A software engineer can run a model in five lines of code without knowing whether it is the right model, whether its licence permits the intended use, how its evaluation should be interpreted or what will happen when it meets production traffic.
+
+This book is a map for that journey.
+
+It is written for software engineers who want to build with open models without pretending to be machine-learning researchers. We will learn enough theory to make good engineering decisions, but each concept will end in something observable: code, a measurement, a failure case or a deployed application.
+
+## What you will be able to do
+
+By the end of the book, you will be able to:
+
+- understand how the Hugging Face ecosystem fits together;
+- read model and dataset cards critically;
+- select a model using task, hardware, licence and quality constraints;
+- run small models locally with Python and JavaScript;
+- prepare data and decide whether adaptation is justified;
+- evaluate behaviour beyond a public leaderboard;
+- ship an observable application with clear human boundaries.
+
+## The governing principle
+
+> Do not begin with a fashionable model. Begin with a decision you need the system to make well.
+
+## Independent publication
+
+This is an independent educational work by Jonathan Atiene. It is not affiliated with or endorsed by Hugging Face, Inc. Product names and trademarks belong to their respective owners.
+

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="338" viewBox="0 0 640 338" role="img" aria-labelledby="rag-answer-buried-title rag-answer-buried-desc">
+  <title id="rag-answer-buried-title">One question, two retrieval units</title>
+  <desc id="rag-answer-buried-desc">The same question can search a mixed chunk containing the release reason plus a staffing change, or a proposition containing only the release reason. Both index entries retain a link to the original source; this is an illustration, not a measured retrieval result.</desc>
+  <rect width="640" height="338" fill="#FAF9F6"/>
+
+  <text x="24" y="28" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.1">QUERY</text>
+  <text x="24" y="62" fill="#1A1A1A" font-family="Spectral, Georgia, serif" font-size="25">Why was the release delayed?</text>
+
+  <path d="M320 76 V88 M164 88 H476 M164 88 V104 M476 88 V104" fill="none" stroke="#A8A8A3" stroke-width="1.2"/>
+
+  <rect x="24" y="104" width="280" height="180" fill="#FFFFFF" stroke="#E8E6DF" stroke-width="1.2"/>
+  <text x="40" y="132" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="0.5">MIXED CHUNK</text>
+  <text x="40" y="165" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">We delayed the release</text>
+  <text x="40" y="188" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">because tests missed</text>
+  <text x="40" y="211" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">multi-turn failures.</text>
+  <text x="40" y="234" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">Staffing also changed.</text>
+  <line x1="40" y1="247" x2="288" y2="247" stroke="#E8E6DF"/>
+  <text x="40" y="270" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Two claims · one index entry</text>
+
+  <rect x="336" y="104" width="280" height="180" fill="#FFF9F2" stroke="#B45309" stroke-width="1.2"/>
+  <text x="352" y="132" fill="#B45309" font-family="Geist, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="0.5">PROPOSITION</text>
+  <text x="352" y="165" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">The release was delayed</text>
+  <text x="352" y="188" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">because tests missed</text>
+  <text x="352" y="211" fill="#1A1A1A" font-family="Geist, Arial, sans-serif" font-size="18">multi-turn failures.</text>
+  <line x1="352" y1="247" x2="600" y2="247" stroke="#E8E6DF"/>
+  <text x="352" y="270" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">One claim · one index entry</text>
+
+  <line x1="24" y1="306" x2="616" y2="306" stroke="#E8E6DF"/>
+  <text x="320" y="328" text-anchor="middle" fill="#6B6B68" font-family="Geist, Arial, sans-serif" font-size="15">Either entry can point back to the same source span.</text>
+</svg>

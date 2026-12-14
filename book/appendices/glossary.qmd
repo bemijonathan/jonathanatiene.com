@@ -1,0 +1,49 @@
+# Glossary
+
+This glossary will grow only when a term appears in the manuscript.
+
+**Adapter**  
+A small set of additional parameters trained to modify a base model while most original parameters remain frozen.
+
+**Artifact**  
+A versioned object used by an AI system, such as model weights, a tokenizer, dataset files or an adapter.
+
+**Base model**  
+The pretrained model from which inference or further adaptation begins.
+
+**Dataset card**  
+Documentation describing a dataset's purpose, structure, source, licence, limitations and intended use.
+
+**Evaluation set**  
+Examples held apart from training and used to measure behaviour relevant to a decision.
+
+**Fine-tuning**  
+Additional training that changes model parameters to adapt behaviour to a narrower objective or dataset.
+
+**Hugging Face Hub**  
+A collaboration platform containing versioned model, dataset and Space repositories.
+
+**Inference**  
+Using a trained model to produce an output from an input.
+
+**Model card**  
+Documentation describing a model's intended use, training, evaluation, limitations and other relevant information.
+
+**Parameter-efficient fine-tuning (PEFT)**  
+Methods that adapt a model by training a relatively small number of parameters instead of updating the entire model.
+
+**Quantization**  
+Representing model values with lower numerical precision to reduce memory or computation, usually with a possible quality trade-off.
+
+**Revision**  
+A particular version of a repository, often identified by a branch, tag or commit hash.
+
+**Space**  
+A hosted application repository used to demonstrate or operate an interactive machine-learning application.
+
+**Tokenizer**  
+A component that converts human-readable input into the tokens a model processes and converts output tokens back into readable form.
+
+**Transformers.js**  
+A JavaScript library for running supported pretrained models in browser and Node.js environments.
+

@@ -1,0 +1,44 @@
+# Preface {.unnumbered}
+
+## Why I am writing this book
+
+<!-- AUTHOR DRAFT: Write 400–700 unpolished words before editing this section. -->
+
+Answer these questions in your first draft:
+
+1. When did you first encounter Hugging Face?
+2. What did you initially think it was?
+3. Which parts of the ecosystem confused you?
+4. What did building real AI products teach you that documentation did not?
+5. What do software engineers misunderstand about open models?
+6. Why does this book need to exist alongside the official courses and documentation?
+7. What should the reader be able to build or decide by the final page?
+
+## Who this book is for
+
+This book is for a software engineer who can read Python, use a terminal and understand an API. The reader does not need a machine-learning degree.
+
+The reader may be:
+
+- moving from backend or full-stack engineering into AI;
+- evaluating open models for a product;
+- trying to understand model cards, datasets and licences;
+- deciding between prompting, retrieval, fine-tuning and another model;
+- responsible for making an AI prototype reliable enough to operate.
+
+## Who this book is not for
+
+This book is not an encyclopaedia of every Hugging Face library. It is not a mathematical treatment of transformer architecture. It is not a list of notebook recipes without engineering judgment.
+
+## How to use the book
+
+Each chapter has five layers:
+
+1. **Observation:** the practical confusion that begins the chapter.
+2. **Mechanism:** the technical model needed to understand it.
+3. **Experiment:** runnable code that makes the mechanism observable.
+4. **Failure:** a realistic way the approach can break.
+5. **Decision:** a reusable framework for choosing what to do next.
+
+Readers can follow the book with small, public models on ordinary hardware. Heavier experiments are clearly marked and remain optional.
+

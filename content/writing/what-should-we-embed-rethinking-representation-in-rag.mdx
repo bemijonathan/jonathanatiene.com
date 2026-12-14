@@ -1,0 +1,111 @@
+---
+title: "What Should We Embed? Rethinking Representation in RAG"
+description: "I have been thinking about what we actually embed in RAG. Research on propositions, context, metadata and synthetic questions suggests the answer depends on the task."
+topics: ["AI Engineering", "Research"]
+date: 2026-09-21
+slug: what-should-we-embed-rethinking-representation-in-rag
+---
+
+I have been thinking about what we actually embed in a retrieval-augmented generation (RAG) system.
+
+We spend a lot of time choosing embedding models, chunk sizes and vector databases. But there is an earlier decision that may matter just as much: **what information should the embedding model be asked to represent?**
+
+Figure 1 compares two ways to index the same hypothetical answer. It illustrates a design choice, not a measured retrieval result.
+
+<Figure
+  src="/diagrams/rag-answer-buried.svg"
+  alt="The question 'Why was the release delayed?' points to two alternative index entries. One includes the delay reason and a staffing change; the other isolates the delay reason. Both link to the source."
+  caption="Figure 1. One question, two retrieval units."
+  width={640}
+  height={338}
+/>
+
+It is tempting to call every such miss an embedding-model problem. I am less sure.
+
+## Feature extraction is doing two different jobs
+
+The term *feature extraction* can be confusing. An embedding model already turns text into a numerical representation. I do not mean producing one vector with a separate model before embedding it again.
+
+The interesting step happens **before** that final vector is produced. We can extract facts, add context or generate likely questions, then embed those text representations. This is a question about information design, not just model selection. The generated representation helps us find evidence; the original passage remains the evidence itself.
+
+## Smaller units can make a fact easier to find
+
+One of the clearest tests of this idea is [Dense X Retrieval](https://aclanthology.org/2024.emnlp-main.845/). The researchers compared retrieval units such as passages and sentences with *propositions*: short, self-contained statements that each express a distinct fact. They found that indexing propositions improved retrieval over passage-level units in their evaluated settings. Using fine-grained retrieved units also improved downstream question answering within a fixed computation budget.
+
+The mechanism makes sense to me. A passage can contain several facts pointing in different semantic directions. One vector has to represent all of them. A proposition gives the retriever a more focused target.
+
+There is a cost, though. Proposition extraction creates more index entries, and a generated proposition can lose a qualifier or misstate a relationship. “Works on Apple Silicon” is not the same as “works on every Mac.” I would keep a link from each proposition to its source span and check the extraction before treating it as evidence.
+
+The lesson is not “always make chunks smaller.” It is that a retrieval unit should match the kind of question we expect to ask.
+
+## Sometimes the missing information is context
+
+Other failures come from making chunks too independent. A sentence such as “Revenue increased by 12%” may be meaningless in the index if the company, period and metric live in the paragraph above it.
+
+[Anthropic's Contextual Retrieval work](https://www.anthropic.com/engineering/contextual-retrieval) addresses this by generating a short explanation of where a chunk sits in its original document, then prepending that explanation before embedding and keyword indexing. In Anthropic's evaluation, contextual embeddings reduced their top-20 retrieval failure rate from 5.7% to 3.7%, a relative reduction of about 35%. That is a result from their tested corpora and configuration, not a general guarantee for every RAG system.
+
+There is a useful distinction here. Proposition extraction makes some information *more atomic*. Contextual retrieval makes a chunk *more situated*. They can solve opposite problems.
+
+Metadata offers another way to situate a passage. A chunk from a financial filing might need its company name, reporting year and section title. A [2026 preprint on metadata-aware RAG retrieval](https://arxiv.org/abs/2601.11863) compared plain-text baselines with several ways to include metadata. Prefixing metadata and using a unified metadata-content embedding generally beat the plain-text baseline in the study's structured, repetitive corpus. I would be careful about extending that finding to every kind of document, but it is a good reminder that the words around a chunk can determine whether it is retrievable.
+
+There is even a way to preserve context without asking a language model to write any new text. [Late Chunking](https://arxiv.org/abs/2409.04701) runs a long-context embedding model over the larger document first, then pools token representations into chunk embeddings. The chunk's representation can therefore reflect surrounding text it would not have seen if it had been embedded alone. It is a different intervention from proposition extraction or metadata augmentation, but it tests the same underlying concern: the representation produced at indexing time depends on what information the model can see.
+
+## The query has a representation problem too
+
+The document is only one side of retrieval. A short user question and a detailed source passage may describe the same thing in very different language.
+
+[HyDE (Hypothetical Document Embeddings)](https://aclanthology.org/2023.acl-long.99/) works on the query side. It generates a hypothetical document that might answer the question, embeds that generated text and uses the vector to search for real documents. In the paper's zero-shot experiments, this outperformed its unsupervised dense-retrieval baseline. The hypothetical document is not evidence; it is a way to find evidence. That distinction matters because the generated text can contain errors.
+
+We can also move some of that work to indexing time. Rather than wait for the user to ask a question, generate questions that each source passage can answer and index those questions. [Question-Based Retrieval using Atomic Units for Enterprise RAG](https://aclanthology.org/2024.fever-1.25/) reports improved recall from atomic statements and further gains from synthetic questions over those statements in its evaluation.
+
+In other words, a passage can have at least two useful retrieval forms: what it *says* and what someone might *ask* about it. That does not mean every generated question is worth keeping. A vague or invented question can make the index noisier, not smarter.
+
+## The research does not point to one winner
+
+This is where I think the discussion gets more interesting than a list of RAG techniques.
+
+A [2026 preprint comparing document chunking strategies](https://arxiv.org/abs/2602.16974) reproduced and evaluated several approaches across both in-document and in-corpus retrieval. Its conclusion was task-dependent: simple structure-based segmentation beat more elaborate LLM-guided methods for in-corpus retrieval, while a different method performed best for in-document retrieval. Contextualized chunking helped one setting and hurt another.
+
+That does not cancel the Dense X or contextual-retrieval results. The studies ask different questions on different collections with different evaluation setups. It does mean I would not turn any of them into a rule such as “always extract propositions before embedding.”
+
+The more precise question is:
+
+> Which transformation makes the information needed for *this task* easier to retrieve, without introducing more noise than it removes?
+
+For a support knowledge base, exact product names and error codes may matter more than elegant semantic similarity. For a research corpus, propositions might help with factual questions while a broader passage may better support synthesis. For a transcript archive, a speaker, date and topic may be indispensable context. These are hypotheses about different retrieval tasks, not results from my own experiment.
+
+## What if a document had several views?
+
+I do not think a document has one canonical embedding. Figure 2 shows four alternative entries made from one source passage.
+
+<Figure
+  src="/diagrams/rag-representation-views.svg"
+  alt="One source passage has four alternative index entries: its original text, a proposition about the delay, context and metadata attached to the passage, and a synthetic question. Each entry points back to the source."
+  caption="Figure 2. Alternative index entries, not sequential steps. HyDE instead transforms the query."
+  width={640}
+  height={424}
+/>
+
+The general idea of multiple document representations is not new. [Multi-View Document Representation Learning](https://aclanthology.org/2022.acl-long.414/) explored multiple learned embeddings for a document because one vector can struggle to match different possible queries. What I want to test is a more explicit engineering version: separate, inspectable views derived from the same source and measured against a strong single-view baseline.
+
+There are reasons it could fail. More views mean more vectors, more indexing cost and more ways for generated text to drift from the original. A merged ranking can favour documents simply because they have more entries. Maintaining the index after source updates becomes harder too. Adding representations is only useful if the extra retrieval paths recover evidence we were previously missing.
+
+## The experiment I would run
+
+I would test these views against real questions with labeled source passages. I would include a keyword or hybrid baseline too: perhaps a simpler method already solves the problem.
+
+<Figure
+  src="/diagrams/rag-evaluation-loop.svg"
+  alt="A proposed RAG test holds the corpus, questions, gold passages and answer model fixed, and uses the same embedder for dense variants. It compares six retrieval arms on gold-passage retrieval, source-backed answers, index size and query time."
+  caption="Figure 3. A proposed test, not measured results."
+  width={640}
+  height={404}
+/>
+
+I would still read the failures. Did extraction drop a qualifier? Did a generated question imply an answer the source never gave? Did multi-view fusion bury a relevant result under duplicates?
+
+That error analysis would tell me more than a single average score.
+
+My current view is that we should stop treating `chunk → embedding` as a neutral default. It is a choice about what information survives into retrieval. Proposition extraction, contextualization, metadata and question generation are different answers to the same design question.
+
+The question is not whether we can create more vectors. We can. It is whether each new representation gives the retriever a better path back to something true in the source.

@@ -1,0 +1,8 @@
+format:
+  pdf:
+    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    colorlinks: true
+    keep-tex: false
+

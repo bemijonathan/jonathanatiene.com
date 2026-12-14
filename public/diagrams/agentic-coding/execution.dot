@@ -1,0 +1,39 @@
+digraph workflow {
+
+  graph [rankdir=TB, bgcolor="white", pad=0.28, nodesep=0.30, ranksep=0.46,
+    fontname="Helvetica", fontsize=18, fontcolor="#192735", labelloc=t,
+    labeljust=l, compound=true, splines=spline, outputorder=edgesfirst, dpi=300];
+  node [shape=box, style=filled, fillcolor="#F5F7F9", color="#708090", penwidth=0.8,
+    fontname="Helvetica", fontsize=14, fontcolor="#192735", margin="0.16,0.12"];
+  edge [color="#455667", penwidth=1, arrowsize=0.65, fontname="Helvetica",
+    fontsize=11, fontcolor="#455667"];
+
+  label="B   Multi-agent execution and verification\l";
+  contracts [label="6  Decompose the goal\nGoals + shared interfaces", fillcolor="#E7EFF6", color="#3C6487"];
+  subgraph cluster_worktrees {
+    label=""; fontsize=14; color="#ADB9C4"; style=dashed; margin=16; labelloc=b;
+    ui [label="Subagent 1\nUpload UI\nWorktree A"];
+    parser [label="Subagent 2\nCSV validation\nWorktree B"];
+    data [label="Subagent 3\nPersistence + retries\nWorktree C"];
+    {rank=same; ui; parser; data;}
+  }
+  integrate [label="Integrate changes\nCheck shared interfaces"];
+  review [label="7  Smaller-model code review\nBounded failure analysis"];
+  manual [label="8  Crude manual testing\nExercise the actual user workflow"];
+  refactor [label="9  Skills + frontier model\nBest-of-N rearchitecture", fillcolor="#E7EFF6", color="#3C6487"];
+  criteria [label="From steps 4–5\nAcceptance checks\nDefensive invariants", shape=note, fillcolor="#EDF4EE", color="#52785D"];
+  verify [label="10  Run verification layer\nTests + human workflow", fillcolor="#EDF4EE", color="#52785D"];
+  ready [label="To documentation cleanup and PR\nSteps 11–12", fillcolor="#FFFFFF"];
+  contracts -> ui; contracts -> parser; contracts -> data;
+  ui -> integrate; parser -> integrate; data -> integrate;
+  integrate -> review;
+  review -> manual [label="findings resolved"];
+  manual -> refactor [label="working feature"];
+  refactor -> verify;
+  {rank=same; criteria; verify;}
+  criteria -> verify [style=dashed, color="#52785D", label="evaluate against"];
+  verify -> ready [label="pass"];
+  manual:e -> integrate:e [label="fix behaviour", color="#986D3E", fontcolor="#986D3E", constraint=false];
+  verify:e -> refactor:e [label="regression", color="#986D3E", fontcolor="#986D3E", constraint=false];
+
+}
