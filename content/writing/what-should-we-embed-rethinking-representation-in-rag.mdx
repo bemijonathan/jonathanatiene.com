@@ -13,11 +13,11 @@ We spend a lot of time choosing embedding models, chunk sizes and vector databas
 Figure 1 compares two ways to index the same hypothetical answer. It illustrates a design choice, not a measured retrieval result.
 
 <Figure
-  src="/diagrams/rag-answer-buried.svg"
+  src="/images/writing/rag/answer-buried.webp"
   alt="The question 'Why was the release delayed?' points to two alternative index entries. One includes the delay reason and a staffing change; the other isolates the delay reason. Both link to the source."
   caption="Figure 1. One question, two retrieval units."
-  width={640}
-  height={338}
+  width={1360}
+  height={718}
 />
 
 It is tempting to call every such miss an embedding-model problem. I am less sure.
@@ -79,11 +79,11 @@ For a support knowledge base, exact product names and error codes may matter mor
 I do not think a document has one canonical embedding. Figure 2 shows four alternative entries made from one source passage.
 
 <Figure
-  src="/diagrams/rag-representation-views.svg"
+  src="/images/writing/rag/representation-views.webp"
   alt="One source passage has four alternative index entries: its original text, a proposition about the delay, context and metadata attached to the passage, and a synthetic question. Each entry points back to the source."
   caption="Figure 2. Alternative index entries, not sequential steps. HyDE instead transforms the query."
-  width={640}
-  height={424}
+  width={1360}
+  height={902}
 />
 
 The general idea of multiple document representations is not new. [Multi-View Document Representation Learning](https://aclanthology.org/2022.acl-long.414/) explored multiple learned embeddings for a document because one vector can struggle to match different possible queries. What I want to test is a more explicit engineering version: separate, inspectable views derived from the same source and measured against a strong single-view baseline.
@@ -95,11 +95,11 @@ There are reasons it could fail. More views mean more vectors, more indexing cos
 I would test these views against real questions with labeled source passages. I would include a keyword or hybrid baseline too: perhaps a simpler method already solves the problem.
 
 <Figure
-  src="/diagrams/rag-evaluation-loop.svg"
+  src="/images/writing/rag/evaluation-loop.webp"
   alt="A proposed RAG test holds the corpus, questions, gold passages and answer model fixed, and uses the same embedder for dense variants. It compares six retrieval arms on gold-passage retrieval, source-backed answers, index size and query time."
   caption="Figure 3. A proposed test, not measured results."
-  width={640}
-  height={404}
+  width={1360}
+  height={858}
 />
 
 I would still read the failures. Did extraction drop a qualifier? Did a generated question imply an answer the source never gave? Did multi-view fusion bury a relevant result under duplicates?

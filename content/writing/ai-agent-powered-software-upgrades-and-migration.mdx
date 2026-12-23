@@ -63,13 +63,33 @@ Here are the core entities that define the system:
 
 ### [System Interface](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery#api-or-system-interface-5-minutes)
 
-![](https://cdn-images-1.medium.com/max/600/1*PngCQPxBN8lAxWZbqA0eWg.png)
+<Figure
+  src="/images/writing/migration-agents/orchestrator.webp"
+  alt="Class diagram for workflow orchestration, showing WorkflowOrchestrator and MigrationTask."
+  width={600}
+  height={317}
+/>
 
-![](https://cdn-images-1.medium.com/max/600/1*BIyTdOP3btGBVSazluDmLg.png)
+<Figure
+  src="/images/writing/migration-agents/context-engine.webp"
+  alt="Class diagram for the data store and ContextEngine."
+  width={550}
+  height={288}
+/>
 
-![](https://cdn-images-1.medium.com/max/400/1*vfWQN5dkMWMK9yBP-mxqPg.png)
+<Figure
+  src="/images/writing/migration-agents/repository.webp"
+  alt="Class diagram for codebase specifics, showing Repository and Dependency."
+  width={400}
+  height={247}
+/>
 
-![](https://cdn-images-1.medium.com/max/1200/1*uWiIqjicEF6SafNcXDIqdA.png)
+<Figure
+  src="/images/writing/migration-agents/agents.webp"
+  alt="Class diagrams for the reader, planner, migration, validation and context agents."
+  width={1054}
+  height={925}
+/>
 
 ### The Central Nervous System: Workflow Orchestration Engine
 
@@ -144,7 +164,12 @@ It integrates with external systems like:
 
 **Final High-Level Design**
 
-![](https://cdn-images-1.medium.com/max/2560/1*Ad0L_RvRuWZ_2bTr8b_3qQ.png)
+<Figure
+  src="/images/writing/migration-agents/architecture.webp"
+  alt="Architecture diagram connecting the migration agents, data store, workflow orchestration and codebase components."
+  width={1200}
+  height={795}
+/>
 
 ### Deeper Dive & Other Considerations
 

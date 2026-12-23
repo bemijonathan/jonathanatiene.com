@@ -1,241 +1,602 @@
+import Image from "next/image";
 import Link from "next/link";
-import { getFeaturedArticles, getLatestArticles } from "@/lib/content";
+import { MachineRoom } from "@/components/machine-room";
+import { ListenStrip } from "@/components/writing/listen-strip";
+import { WritingRow } from "@/components/related-articles";
+import { getAllArticles } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const skills = [
-  {
-    area: "LLM and agent architecture",
-    expertise:
-      "Production agent harnesses, multi-agent workflows, LangGraph state graphs, tool orchestration, Pydantic-validated structured outputs, context windows, long-term memory, human approval gates and failure recovery.",
-  },
-  {
-    area: "Retrieval and knowledge systems",
-    expertise:
-      "RAG pipelines, vector retrieval with Qdrant, query and document representation, reranking, citation grounding and knowledge graphs—including retrieval across more than 70,000 clinical records.",
-  },
-  {
-    area: "Language models and fine-tuning",
-    expertise:
-      "Llama 3B fine-tuning with PyTorch, Hugging Face and Vertex AI; dataset preparation, synthetic-data pipelines, prompt and context optimisation, and open-model inference workflows.",
-  },
-  {
-    area: "Deep learning and model efficiency",
-    expertise:
-      "RAAGR²-Net brain-tumour segmentation, model pruning, weight sharing and parameter-efficiency research focused on reducing model size and deployment cost without losing useful performance.",
-  },
-  {
-    area: "Evaluation and reliability",
-    expertise:
-      "Agent evaluation, red teaming, Langfuse tracing, schema validation, evidence checks, observability and recovery paths for long-running model and tool workflows.",
-  },
-  {
-    area: "AI platform engineering",
-    expertise:
-      "Python, TypeScript, Node.js, PostgreSQL, AWS Glue, serverless AWS services, GCP, Docker, Terraform, CI/CD and scalable data and ML pipelines.",
-  },
-];
-
-const selectedSystems = [
-  {
-    name: "Docket AI",
-    title: "Business documents from a WhatsApp message",
-    summary:
-      "A WhatsApp-native agent that turns plain messages into branded invoices, quotes, receipts, agreements and delivery notes, asking for missing details before it generates anything.",
-  },
-  {
-    name: "HiveScience AI",
-    title: "Audience intelligence at enterprise scale",
-    summary:
-      "A patent-pending ML environment for Fortune 500 teams, with a production agent harness spanning context, memory, tool orchestration, structured outputs, validation and failure recovery.",
-  },
-  {
-    name: "Axon · Neurochecklists",
-    title: "Evidence-grounded answers for neurology",
-    summary:
-      "A privacy-conscious RAG agent that searches and reranks more than 70,000 clinical checklist records to return structured, cited answers in under 2.5 seconds.",
-  },
-  {
-    name: "AskHook",
-    title: "Social intelligence from short-form video",
-    summary:
-      "An agentic system that distinguishes organic virality from paid promotion and turns patterns across more than 500 content pieces into actionable ideas in minutes.",
-  },
-];
-
-const currentlyExploring = [
-  "Agentic memory",
-  "Open-model fine-tuning",
-  "AI system reliability",
-  "Agent evaluation",
-  "Context engineering",
-];
-
 export default async function HomePage() {
-  const [featured] = await getFeaturedArticles();
-  const latest = (await getLatestArticles(4)).filter((a) => a.slug !== featured?.slug).slice(0, 3);
+  const articles = (await getAllArticles()).filter((article) => !article.draft);
+  // The four curated essays have a homepage question in MDX frontmatter.
+  const picks = articles.filter(
+    (article) => article.question && !article.archived,
+  );
+  const writing = [
+    ...picks,
+    ...articles.filter((article) => !article.question && !article.archived),
+  ].slice(0, 4);
+  const featured = writing.find((article) => article.featured) ?? writing[0];
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
-      {/* Hero */}
-      <section className="max-w-2xl">
-        <h1 className="font-serif text-4xl leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-          {site.name}
-        </h1>
-        <p className="mt-3 font-sans text-lg text-muted">{site.descriptor}</p>
-        <p className="mt-1 font-sans text-sm text-subtle">
-          United Kingdom <span aria-label="United Kingdom">🇬🇧</span>
-        </p>
-        <p className="mt-6 max-w-xl font-serif text-lg leading-relaxed text-foreground/90">
-          {site.tagline}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <Link
-            href="/projects"
-            className="text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover"
-          >
-            See selected systems →
-          </Link>
-          <Link href="/writing" className="text-muted hover:text-foreground">
-            Read my writing
-          </Link>
-          <Link href="/about" className="text-muted hover:text-foreground">
-            About me
-          </Link>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section className="mt-24">
-        <SectionLabel>Deep technical skills</SectionLabel>
-        <ul className="mt-6 divide-y divide-border border-y border-border">
-          {skills.map((skill) => (
-            <li key={skill.area} className="py-5">
-              <p className="font-serif text-xl text-foreground">{skill.area}</p>
-              <p className="mt-1 font-serif text-base leading-relaxed text-muted">
-                {skill.expertise}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Featured */}
-      {featured ? (
-        <section className="mt-24">
-          <SectionLabel>Featured writing</SectionLabel>
-          <Link href={`/writing/${featured.slug}`} className="group mt-4 block">
-            <h2 className="font-serif text-3xl leading-tight tracking-tight text-foreground transition-colors group-hover:text-accent">
-              {featured.title}
-            </h2>
-            <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-muted">
-              {featured.description}
-            </p>
-            <p className="mt-3 font-sans text-xs uppercase tracking-widest text-subtle">
-              {featured.topics[0] ?? "Writing"} · {featured.readingTimeMinutes} min
-            </p>
-          </Link>
-
-          {latest.length > 0 ? (
-            <ul className="mt-10 space-y-6 border-t border-border pt-8">
-              {latest.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    href={`/writing/${a.slug}`}
-                    className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-                  >
-                    <span className="font-serif text-xl leading-snug text-foreground transition-colors group-hover:text-accent">
-                      {a.title}
-                    </span>
-                    <span className="font-sans text-xs uppercase tracking-widest text-subtle whitespace-nowrap">
-                      {a.topics[0] ?? "Writing"}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <Link
-            href="/writing"
-            className="mt-8 inline-block text-sm text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover"
-          >
-            View all articles →
+    <div id="homeView">
+      <Introduction />
+      <MachineRoom />
+      {featured && (
+        <section
+          className="page-section wrap"
+          id="writing"
+          aria-label="Writing"
+        >
+          <div className="section-head">
+            <h2>Writing</h2>
+          </div>
+          <ListenStrip
+            title={featured.title}
+            slug={featured.slug}
+            description={featured.description}
+            readingTimeMinutes={featured.readingTimeMinutes}
+            text={featured.content}
+            linkedTitle
+          />
+          <ul className="write-list">
+            {writing.map((article) => (
+              <WritingRow key={article.slug} article={article} />
+            ))}
+          </ul>
+          <Link className="view-all" href="/writing">
+            View all {articles.length} articles
           </Link>
         </section>
-      ) : null}
-
-      {/* Selected systems */}
-      <section className="mt-24">
-        <SectionLabel>Selected systems</SectionLabel>
-        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
-          My strongest work sits in the engineering around the model: context, memory,
-          retrieval, tools, evaluation, infrastructure and human review.
-        </p>
-        <ul className="mt-8 space-y-10 border-t border-border pt-8">
-          {selectedSystems.map((project) => (
-            <li key={project.name}>
-              <p className="font-sans text-xs uppercase tracking-widest text-accent">
-                {project.name}
-              </p>
-              <h2 className="mt-2 font-serif text-2xl leading-snug text-foreground">
-                {project.title}
-              </h2>
-              <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-muted">
-                {project.summary}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/projects"
-          className="mt-8 inline-block text-sm text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover"
-        >
-          View all projects →
-        </Link>
-      </section>
-
-      {/* Currently exploring */}
-      <section className="mt-24">
-        <SectionLabel>Currently exploring</SectionLabel>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-serif text-lg text-foreground/90">
-          {currentlyExploring.map((topic) => (
-            <li key={topic}>{topic}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Newsletter */}
-      <section className="mt-24 border-t border-border pt-10">
-        <SectionLabel>Essays in your inbox</SectionLabel>
-        <p className="mt-4 max-w-xl font-serif text-lg text-muted">
-          Occasional writing about intelligent systems, agents and the engineering behind them.
-        </p>
-        <form
-          action={`${site.social.substack}/api/v1/free`}
-          method="post"
-          target="_blank"
-          className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row"
-        >
-          <input
-            type="email"
-            name="email"
-            required
-            placeholder="your@email.com"
-            className="flex-1 border-b border-border bg-transparent px-1 py-2 font-sans text-base placeholder:text-subtle focus:border-accent focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="font-sans text-sm uppercase tracking-widest text-accent hover:text-accent-hover"
-          >
-            Subscribe →
-          </button>
-        </form>
-      </section>
+      )}
+      <SelectedSystems />
+      <Expertise />
     </div>
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function Introduction() {
   return (
-    <p className="font-sans text-xs uppercase tracking-[0.18em] text-subtle">{children}</p>
+    <>
+      <section className="hero" aria-label="Introduction">
+        <div className="wrap">
+          <div className="hero-copy">
+            <div className="name-row">
+              <span className="name">Jonathan Atiene</span>
+              <span className="swarm-status" aria-hidden="true">
+                <span className="sloths">
+                  <span>🦥</span>
+                  <span>🦥</span>
+                  <span>🦥</span>
+                </span>
+              </span>
+            </div>
+
+            <h1>
+              Senior AI engineer and researcher{" "}
+              <span className="phil">
+                building intelligent systems people can depend on.
+              </span>
+            </h1>
+
+            <p className="hero-description">
+              I study how AI systems reason, remember and act, then turn that
+              research into production software. My work spans agents,
+              retrieval, model training, inference and evaluation.
+            </p>
+
+            <ul className="education" aria-label="Education">
+              <li>
+                <span className="degree">
+                  BSc Human Anatomy / Neuroscience&nbsp;
+                  <span className="sep" aria-hidden="true">
+                    ·
+                  </span>
+                </span>{" "}
+                <span className="school">University of Port Harcourt</span>
+              </li>
+              <li>
+                <span className="degree">
+                  MSc Artificial Intelligence&nbsp;
+                  <span className="sep" aria-hidden="true">
+                    ·
+                  </span>
+                </span>{" "}
+                <span className="school">De Montfort University</span>
+              </li>
+            </ul>
+
+            <div className="cta-row">
+              <span className="ant-guide" aria-hidden="true">
+                <span className="ant-trail">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+                <span className="ant">🐜</span>
+              </span>
+              <a
+                className="btn btn-dark"
+                href={`mailto:${site.email}?subject=Consulting%20%2F%20speaking%20enquiry`}
+              >
+                Consulting &amp; speaking
+              </a>
+              <a className="btn btn-light" href="/resume.pdf">
+                Download CV
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="shipped wrap"
+        aria-label="Teams Jonathan has worked with"
+      >
+        <div className="lab">Teams I have worked with</div>
+        <div className="shipped-row">
+          <Image
+            unoptimized
+            className="logo-hive"
+            src="/images/teams/hive-science.png"
+            alt="Hive Science"
+            width="542"
+            height="113"
+            loading="lazy"
+          />
+          <span className="logo-lockup">
+            <Image
+              unoptimized
+              className="logo-trend"
+              src="/images/teams/trendmind.png"
+              alt="TrendMind"
+              width="256"
+              height="256"
+              loading="lazy"
+            />
+            <span className="word" aria-hidden="true">
+              TrendMind
+            </span>
+          </span>
+          <Image
+            unoptimized
+            className="logo-cr"
+            src="/images/teams/coderabbit.png"
+            alt="CodeRabbit"
+            width="2094"
+            height="314"
+            loading="lazy"
+          />
+          <Image
+            unoptimized
+            className="logo-oaks"
+            src="/images/teams/oaks-lab.png"
+            alt="OAK'S LAB"
+            width="1584"
+            height="192"
+            loading="lazy"
+          />
+          <Image
+            unoptimized
+            className="logo-second"
+            src="/images/teams/second-company.png"
+            alt="Second Company"
+            width="1108"
+            height="196"
+            loading="lazy"
+          />
+          <Image
+            unoptimized
+            className="logo-swys"
+            src="/images/teams/swys.png"
+            alt="Deposits, swys"
+            width="493"
+            height="150"
+            loading="lazy"
+          />
+          <Image
+            unoptimized
+            className="logo-engage"
+            src="/images/teams/engage.png"
+            alt="Engage"
+            width="1080"
+            height="280"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SelectedSystems() {
+  return (
+    <section
+      className="page-section wrap"
+      id="systems"
+      aria-label="Selected systems"
+    >
+      <div className="section-head">
+        <h2>Selected systems</h2>
+      </div>
+
+      <div className="sys-grid">
+        <a className="sys-card" href="https://docketbusiness.com/">
+          <div className="film film-docket" aria-hidden="true">
+            <div className="chat">
+              <div className="bubble">
+                Invoice Amara £450 for the branding work, due Friday
+              </div>
+              <div className="bubble small">Done, branded invoice sent ✓</div>
+            </div>
+            <div className="invoice">
+              <div className="inv-h">INV-0001</div>
+              <i style={{ width: "88%" }}></i>
+              <i style={{ width: "64%" }}></i>
+              <i style={{ width: "76%" }}></i>
+              <div className="inv-total">£450.00</div>
+            </div>
+          </div>
+          <div className="sys-body">
+            <div className="sys-role">Product · 2026</div>
+            <h3>Docket AI</h3>
+            <p className="sys-claim">
+              Business documents from a WhatsApp message.
+            </p>
+            <p className="sys-copy">
+              Small businesses sell on WhatsApp, but invoices, receipts and
+              agreements still happen somewhere else, often by hand. Docket
+              turns a plain message into a branded, numbered document, asking
+              for missing details instead of guessing.
+            </p>
+            <p className="sys-outcome">
+              Invoices, quotes, receipts, agreements and delivery notes from one
+              message.
+            </p>
+            <span className="sys-link">Visit docketbusiness.com</span>
+          </div>
+        </a>
+
+        <Link className="sys-card" href="/experience">
+          <div className="film film-hive" aria-hidden="true">
+            <div className="visual-card">
+              <div className="visual-head">
+                <span>Agent run</span>
+                <span className="visual-status">Completed</span>
+              </div>
+              <ul className="run-steps">
+                <li>
+                  <span>Load context and memory</span>
+                  <span className="step-status">✓ Done</span>
+                </li>
+                <li>
+                  <span>Plan and call tools</span>
+                  <span className="step-status">✓ Done</span>
+                </li>
+                <li>
+                  <span>Validate structured output</span>
+                  <span className="step-status">✓ Passed</span>
+                </li>
+                <li>
+                  <span>Recover from a failed step</span>
+                  <span className="step-status">✓ Recovered</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="sys-body">
+            <div className="sys-role">Employer work · Current</div>
+            <h3>HiveScience AI</h3>
+            <p className="sys-claim">
+              Audience intelligence at enterprise scale.
+            </p>
+            <p className="sys-copy">
+              A patent-pending ML environment for Fortune 500 teams. I build the
+              production agent system around the model: context, memory, tool
+              orchestration, structured outputs, validation and failure
+              recovery.
+            </p>
+            <p className="sys-outcome">
+              Processing scaled from roughly 20 runs a month to more than 60 a
+              week, helping revenue grow by over 100%.
+            </p>
+            <span className="sys-link">See the experience</span>
+          </div>
+        </Link>
+
+        <Link className="sys-card" href="/projects">
+          <div className="film film-axon" aria-hidden="true">
+            <div className="visual-card">
+              <p className="answer-q">What does the evidence say?</p>
+              <p className="answer-text">
+                A structured answer assembled from the highest ranked records,
+                with every claim tied to its source.<sup> [1] [2] [3]</sup>
+              </p>
+              <div className="cite-row">
+                <span className="cite-chip">[1] Checklist record</span>
+                <span className="cite-chip">[2] Checklist record</span>
+                <span className="cite-chip">[3] Checklist record</span>
+              </div>
+            </div>
+          </div>
+          <div className="sys-body">
+            <div className="sys-role">Product · 2025</div>
+            <h3>Axon · NeuroChecklists</h3>
+            <p className="sys-claim">
+              Evidence-grounded answers for neurology.
+            </p>
+            <p className="sys-copy">
+              Clinicians need precise answers from a large specialist corpus
+              without losing provenance. Axon searches and reranks more than
+              70,000 clinical checklist records and returns structured, cited
+              answers.
+            </p>
+            <p className="sys-outcome">
+              More than 70,000 clinical records searched, with structured cited
+              answers in under 2.5 seconds.
+            </p>
+            <span className="sys-link">Read the project story</span>
+          </div>
+        </Link>
+
+        <Link className="sys-card" href="/projects">
+          <div className="film film-hook" aria-hidden="true">
+            <div className="visual-card">
+              <table className="evidence-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Signal</th>
+                    <th scope="col">Organic</th>
+                    <th scope="col">Paid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Saves and shares</td>
+                    <td className="verdict">Strong</td>
+                    <td>Weak</td>
+                  </tr>
+                  <tr>
+                    <td>Comments</td>
+                    <td className="verdict">Specific</td>
+                    <td>Generic</td>
+                  </tr>
+                  <tr>
+                    <td>Promotion markers</td>
+                    <td className="verdict">Absent</td>
+                    <td>Present</td>
+                  </tr>
+                  <tr>
+                    <td>Pattern repeats</td>
+                    <td className="verdict">Yes</td>
+                    <td>No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="sys-body">
+            <div className="sys-role">Product · 2025</div>
+            <h3>AskHook</h3>
+            <p className="sys-claim">
+              Social intelligence from short-form video.
+            </p>
+            <p className="sys-copy">
+              Trend data shows what moved, not whether a pattern was earned,
+              bought or repeatable. AskHook analyses more than 500 short-form
+              videos in minutes, separates organic virality from paid promotion,
+              and turns the patterns into content decisions a strategist can
+              defend.
+            </p>
+            <p className="sys-outcome">
+              More than 500 short-form videos analysed in minutes.
+            </p>
+            <span className="sys-link">Read the project story</span>
+          </div>
+        </Link>
+      </div>
+      <div className="systems-more">
+        <Link className="view-all" href="/projects">
+          View all projects
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function Expertise() {
+  return (
+    <>
+      <section
+        className="page-section wrap"
+        id="depth"
+        aria-label="Deep technical skills"
+      >
+        <div className="section-head">
+          <h2>Depth behind the systems</h2>
+        </div>
+        <p className="section-intro">
+          The machine room shows the shape of the work. This is the technical
+          depth underneath it, from agent architecture and retrieval to model
+          efficiency and the platforms that keep systems running.
+        </p>
+        <div className="depth-grid">
+          <article className="depth-item">
+            <h3>LLM and agent architecture</h3>
+            <p>
+              Production agent harnesses, multi-agent workflows, LangGraph state
+              graphs, tool orchestration, Pydantic-validated structured outputs,
+              context windows, long-term memory, human approval gates and
+              failure recovery.
+            </p>
+            <div className="depth-links">
+              <a href="#machine-room" data-cluster-link="agentic">
+                Open Agentic Systems
+              </a>
+              <Link href="/writing/how-i-do-agentic-coding-in-2026">
+                Read the workflow
+              </Link>
+            </div>
+          </article>
+          <article className="depth-item">
+            <h3>Retrieval and knowledge systems</h3>
+            <p>
+              RAG pipelines, vector retrieval with Qdrant, query and document
+              representation, reranking, citation grounding and knowledge
+              graphs, including retrieval across more than 70,000 clinical
+              records.
+            </p>
+            <div className="depth-links">
+              <Link href="/writing/what-should-we-embed-rethinking-representation-in-rag">
+                What should we embed?
+              </Link>
+              <Link href="/projects">See Axon</Link>
+            </div>
+          </article>
+          <article className="depth-item">
+            <h3>Language models and fine-tuning</h3>
+            <p>
+              Llama 3B fine-tuning with PyTorch, Hugging Face and Vertex AI;
+              dataset preparation, synthetic-data pipelines, prompt and context
+              optimisation, and open-model inference workflows.
+            </p>
+            <div className="depth-links">
+              <a href="#machine-room" data-cluster-link="training">
+                Open AI Training
+              </a>
+              <Link href="/writing/ship-your-own-ai-i-built-a-desktop-app-that-turns-any-dataset-into-a-fine-tuned-model">
+                Ship your own AI
+              </Link>
+            </div>
+          </article>
+          <article className="depth-item">
+            <h3>Deep learning and model efficiency</h3>
+            <p>
+              RAAGR²-Net brain-tumour segmentation, model pruning, weight
+              sharing and parameter-efficiency research focused on reducing
+              model size and deployment cost without losing useful performance.
+            </p>
+            <div className="depth-links">
+              <Link href="/research">Explore the research</Link>
+              <Link href="/projects">See RAAGR²-Net</Link>
+            </div>
+          </article>
+          <article className="depth-item">
+            <h3>Evaluation and reliability</h3>
+            <p>
+              Agent evaluation, red teaming, Langfuse tracing, schema
+              validation, evidence checks, observability and recovery paths for
+              long-running model and tool workflows.
+            </p>
+            <div className="depth-links">
+              <a href="#machine-room" data-cluster-link="evaluation">
+                Open Evaluation
+              </a>
+              <Link href="/writing/how-i-do-agentic-coding-in-2026">
+                Verification in practice
+              </Link>
+            </div>
+          </article>
+          <article className="depth-item">
+            <h3>AI platform engineering</h3>
+            <p>
+              Python, TypeScript, Node.js, PostgreSQL, AWS Glue, serverless AWS
+              services, GCP, Docker, Terraform, CI/CD and scalable data and ML
+              pipelines.
+            </p>
+            <div className="depth-links">
+              <a href="#machine-room" data-cluster-link="pipelines">
+                Open Data Pipelines
+              </a>
+              <Link href="/experience">See the experience</Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        className="page-section wrap"
+        id="exploring"
+        aria-label="Currently exploring"
+      >
+        <div className="section-head">
+          <h2>Currently exploring</h2>
+        </div>
+        <ul className="explore-list">
+          <li>
+            <span className="explore-topic">Agentic memory</span>
+            <p className="explore-q">
+              What should an agent remember, and what should it forget?
+            </p>
+          </li>
+          <li>
+            <span className="explore-topic">Open-model fine-tuning</span>
+            <p className="explore-q">
+              How far can a small open model be pushed on task?
+            </p>
+          </li>
+          <li>
+            <span className="explore-topic">AI system reliability</span>
+            <p className="explore-q">
+              Where do agent systems actually fail in production?
+            </p>
+          </li>
+          <li>
+            <span className="explore-topic">Agent evaluation</span>
+            <p className="explore-q">
+              What evidence would make you trust an agent&rsquo;s output?
+            </p>
+          </li>
+          <li>
+            <span className="explore-topic">Context engineering</span>
+            <p className="explore-q">
+              What belongs in the window, and who decides?
+            </p>
+          </li>
+        </ul>
+        <section className="newsletter" aria-labelledby="newsletterTitle">
+          <div className="newsletter-grid">
+            <div>
+              <h2 id="newsletterTitle">Essays in your inbox</h2>
+              <p>
+                Occasional writing about intelligent systems, agents and the
+                engineering behind them.
+              </p>
+            </div>
+            <div>
+              <form
+                className="newsletter-form"
+                id="newsletterForm"
+                action={`${site.social.substack}/api/v1/free`}
+                method="post"
+                target="_blank"
+              >
+                <label>
+                  <span className="sr-only">Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    autoComplete="email"
+                    required
+                  />
+                </label>
+                <button className="btn btn-dark" type="submit">
+                  Subscribe
+                </button>
+              </form>
+              <p
+                className="newsletter-status"
+                id="newsletterStatus"
+                role="status"
+                aria-live="polite"
+              >
+                Substack opens in a new tab to finish subscribing.
+              </p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </>
   );
 }

@@ -7,13 +7,23 @@ slug: authentication-in-rails-with-out-devise
 archived: true
 originalUrl: "https://medium.com/@bemijonathan/d4d7ff994c54"
 ---
-![](https://cdn-images-1.medium.com/max/800/1*dvX5VDRMPbFTYvN2DU3vPQ.png)
+<Figure
+  src="/images/writing/rails-auth/devise.webp"
+  alt="RubyGems page for Devise, showing version and download statistics."
+  width={800}
+  height={398}
+/>
 
 devise stats from ruby gems
 
 Devise is one of the most downloaded library in Ruby on Rails Development for authentication it quick fast and good to go… But how to you build an authentication system in Ruby on Rails with out devise today am going to show you sit tight and enjoy.
 
-![](https://cdn-images-1.medium.com/max/800/1*ajKkpGPh4l0hDqwd2gg7Qw.gif)
+<Figure
+  src="/images/writing/rails-auth/getting-started.webp"
+  alt="Animated title card reading Let’s get started."
+  width={498}
+  height={280}
+/>
 
 Lets get started
 
@@ -23,7 +33,12 @@ then go into the directory type cd auth-app in the commad line..
 
 Then we start our server with: rails s
 
-![](https://cdn-images-1.medium.com/max/800/1*HaSOTvKU7yZuNEgrT8-sTA.png)
+<Figure
+  src="/images/writing/rails-auth/puma.webp"
+  alt="Terminal showing a Rails application booting with Puma on localhost port 3000."
+  width={556}
+  height={272}
+/>
 
 On our browser we can type [http://localhost:3000/](http://localhost:3000/) and see the default rails home page, next we are going to scaffold a simple contact list where contacts are added in a company’s list of contacts
 
@@ -33,7 +48,12 @@ this commands builds a simple rails template
 
 again we migrate our database by running rails db:migrate on the command line
 
-![](https://cdn-images-1.medium.com/max/800/1*rbQwI-2MJroRaxcnBYRcNw.png)
+<Figure
+  src="/images/writing/rails-auth/contacts-migration.webp"
+  alt="Terminal showing the contacts database migration running successfully."
+  width={658}
+  height={149}
+/>
 
 rails migration
 
@@ -41,11 +61,21 @@ opening the project on the editor you have your views file generated and the con
 
 Next we generate a model for users.. and everyone that must view our contacts must be logged in.
 
-![](https://cdn-images-1.medium.com/max/800/1*evYnKjopsmd7Dl1BkRlP_g.png)
+<Figure
+  src="/images/writing/rails-auth/user-model.webp"
+  alt="Terminal showing the user model being generated and the users migration running."
+  width={656}
+  height={313}
+/>
 
 So we will create a sign up route as shown in auth-app/config/routes.rb and add our login and log out functions
 
-![](https://cdn-images-1.medium.com/max/800/1*l6C-y4koomV8xvAuRCKTLw.png)
+<Figure
+  src="/images/writing/rails-auth/routes.webp"
+  alt="Rails routes file with contacts resources and sign-up, login and logout routes."
+  width={356}
+  height={214}
+/>
 
 then we generate out user controller
 

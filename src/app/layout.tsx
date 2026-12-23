@@ -1,37 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Spectral } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Providers } from "./providers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { personJsonLd, jsonLdString } from "@/lib/seo";
 import { site } from "@/lib/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const sans = Geist({
-  variable: "--font-geist-sans",
+const sans = Space_Grotesk({
+  variable: "--space-grotesk",
   subsets: ["latin"],
   display: "swap",
-});
-
-const mono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const serif = Spectral({
-  variable: "--font-spectral",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.descriptor}`,
+    default: `${site.name}, Senior AI Engineer and Researcher`,
     template: `%s — ${site.name}`,
   },
   description: site.metaDescription,
@@ -42,7 +29,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: `${site.name} — Writing` }],
+      "application/rss+xml": [
+        { url: "/rss.xml", title: `${site.name} — Writing` },
+      ],
     },
   },
   openGraph: {
@@ -50,14 +39,16 @@ export const metadata: Metadata = {
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — ${site.descriptor}`,
+    images: [{ url: "/images/me.jpg", alt: "Portrait of Jonathan Atiene" }],
+    title: `${site.name}, Senior AI Engineer and Researcher`,
     description: site.metaDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.descriptor}`,
+    title: `${site.name}, Senior AI Engineer and Researcher`,
     description: site.metaDescription,
     creator: "@bemijonathan",
+    images: ["/images/me.jpg"],
   },
   robots: {
     index: true,
@@ -76,17 +67,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${serif.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Providers>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </Providers>
+    <html lang="en-GB" className={sans.variable} data-scroll-behavior="smooth">
+      <body>
+        <SmoothScroll />
+        <a className="skip-link" href="#mainContent">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="mainContent">{children}</main>
+        <SiteFooter />
         <Analytics />
         <script
           type="application/ld+json"

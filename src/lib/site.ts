@@ -6,12 +6,12 @@ export const site = {
   metaDescription:
     "Senior AI engineer building production LLM and agentic systems, RAG pipelines, model fine-tuning, evaluation and AI infrastructure.",
   url: "https://jonathanatiene.com",
-  locale: "en_US",
+  locale: "en_GB",
   email: "bemijonathan@gmail.com",
   social: {
     github: "https://github.com/bemijonathan",
     x: "https://x.com/bemijonathan",
-    linkedin: "https://www.linkedin.com/in/jonathan-atiene",
+    linkedin: "https://www.linkedin.com/in/bemijonathan/",
     substack: "https://mixedcode.substack.com",
   },
   themes: [

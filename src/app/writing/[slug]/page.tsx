@@ -2,31 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import {
-  getAllArticles,
-  getArticleBySlug,
-  getRelatedArticles,
-  topicToSlug,
-} from "@/lib/content";
+import { getAllArticles, getArticleBySlug, getRelatedArticles, topicToSlug } from "@/lib/content";
 import { mdxComponents } from "@/components/mdx";
 import { mdxOptions } from "@/lib/mdx-options";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { extractToc } from "@/lib/toc";
 import { TableOfContents } from "@/components/toc";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ListenStrip } from "@/components/writing/listen-strip";
 import { RelatedArticles } from "@/components/related-articles";
-
-const TOC_MIN_WORDS = 1200;
 
 export async function generateStaticParams() {
   const all = await getAllArticles();
   return all.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata(
-  { params }: PageProps<"/writing/[slug]">,
-): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/writing/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return {};
@@ -60,15 +53,14 @@ export async function generateMetadata(
   };
 }
 
-export default async function ArticlePage(
-  { params }: PageProps<"/writing/[slug]">,
-) {
+export default async function ArticlePage({ params }: PageProps<"/writing/[slug]">) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
   const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString("en-GB", {
+      timeZone: "UTC",
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -77,86 +69,99 @@ export default async function ArticlePage(
   const wasUpdated = !!article.updated && article.updated !== article.date;
   const updatedDate = wasUpdated ? formatDate(article.updated!) : null;
 
-  const toc = article.wordCount >= TOC_MIN_WORDS ? extractToc(article.content) : [];
+  const toc = extractToc(article.content);
   const related = await getRelatedArticles(article.slug, 3);
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-      <Breadcrumbs
-        crumbs={[
-          { name: "Home", href: "/" },
-          { name: "Writing", href: "/writing" },
-          { name: article.title },
-        ]}
-      />
-
-      <header className="mt-6 max-w-2xl">
-        {article.topics[0] ? (
+    <article className="article-shell">
+      <div className="article-top">
+        <Link className="text-link" href="/writing">
+          Back to Writing
+        </Link>
+        {article.originalUrl && (
+          <a className="text-link" href={article.originalUrl}>
+            Original article
+          </a>
+        )}
+      </div>
+      <header className="article-head">
+        {article.topics[0] && (
           <Link
+            className="article-category"
             href={`/writing/topics/${topicToSlug(article.topics[0])}`}
-            className="font-sans text-xs uppercase tracking-[0.18em] text-accent hover:text-accent-hover"
           >
             {article.topics[0]}
           </Link>
-        ) : null}
-        <h1 className="mt-4 font-serif text-4xl leading-[1.15] tracking-tight text-foreground sm:text-5xl">
+        )}
+        <h1 className="article-title" tabIndex={-1}>
           {article.title}
         </h1>
-        {article.description ? (
-          <p className="mt-5 font-serif text-xl leading-relaxed text-muted">
-            {article.description}
-          </p>
-        ) : null}
-        <p className="mt-6 font-sans text-sm text-subtle">
-          {site.name}
-          <span className="mx-2">·</span>
-          <time dateTime={article.date}>{publishedDate}</time>
-          {wasUpdated ? (
-            <>
-              <span className="mx-2">·</span>
-              <span>
-                Updated <time dateTime={article.updated}>{updatedDate}</time>
-              </span>
-            </>
-          ) : null}
-          <span className="mx-2">·</span>
-          {article.readingTimeMinutes} min
-        </p>
-      </header>
-
-      <hr className="my-12 border-border" />
-
-      <TableOfContents headings={toc} />
-
-      <div className="prose">
-        <MDXRemote
-          source={article.content}
-          components={mdxComponents}
-          options={{ mdxOptions }}
+        <p className="article-subtitle">{article.description}</p>
+        <div className="byline">
+          <span className="avatar" aria-hidden="true">
+            JA
+          </span>
+          <span>
+            <span className="byline-name">{site.name}</span>
+            <span className="byline-meta">
+              <time dateTime={article.date}>{publishedDate}</time>
+              {wasUpdated && (
+                <>
+                  {" "}
+                  · Updated <time dateTime={article.updated}>{updatedDate}</time>
+                </>
+              )}
+              {" · "}
+              {article.readingTimeMinutes} min read
+            </span>
+          </span>
+        </div>
+        <ListenStrip
+          title={article.title}
+          slug={article.slug}
+          description={article.description}
+          readingTimeMinutes={article.readingTimeMinutes}
+          articleBodyId="sec-introduction"
         />
+      </header>
+      <div className="article-grid">
+        <TableOfContents headings={toc} />
+        <div className="article-main">
+          <TableOfContents headings={toc} mobile />
+          <div className="article-body" id="sec-introduction">
+            <MDXRemote
+              source={article.content}
+              components={mdxComponents}
+              options={{ mdxOptions }}
+            />
+          </div>
+          <div className="article-end">
+            {article.topics.length > 0 && (
+              <ul className="tag-row" aria-label="Topics">
+                {article.topics.map((topic) => (
+                  <li key={topic}>
+                    <Link href={`/writing/topics/${topicToSlug(topic)}`}>{topic}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {article.originalUrl && (
+              <div className="original-block">
+                <p>Originally published on {new URL(article.originalUrl).hostname}.</p>
+                <a className="text-link" href={article.originalUrl}>
+                  Read the original article
+                </a>
+              </div>
+            )}
+            <p>
+              <Link className="text-link" href="/writing">
+                Back to Writing
+              </Link>
+            </p>
+          </div>
+          <RelatedArticles articles={related} />
+        </div>
       </div>
-
-      {article.topics.length > 0 ? (
-        <p className="mt-16 flex flex-wrap gap-x-4 gap-y-2 font-sans text-xs uppercase tracking-widest">
-          {article.topics.map((t) => (
-            <Link
-              key={t}
-              href={`/writing/topics/${topicToSlug(t)}`}
-              className="text-subtle hover:text-accent"
-            >
-              #{t}
-            </Link>
-          ))}
-        </p>
-      ) : null}
-
-      <RelatedArticles articles={related} />
-
-      <footer className="mt-16 border-t border-border pt-8">
-        <Link href="/writing" className="font-sans text-sm text-muted hover:text-foreground">
-          ← All writing
-        </Link>
-      </footer>
 
       <script
         type="application/ld+json"
