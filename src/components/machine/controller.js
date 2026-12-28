@@ -1,3 +1,4 @@
+import { websites } from "@/data/websites";
 import { clusters } from "./clusters";
 
 /**
@@ -373,7 +374,7 @@ export function mountMachineRoom() {
           return '<li><b>'+n.title+'</b>: '+n.sub+' <span>'+n.metric+'</span></li>';
         }).join("")+
       '</ol></details>'+
-      '<p class="cp-note">Axon, NeuroChecklists: <b>70,000+ records</b>, cited answers in under 2.5 seconds. Per-node rates are illustrative.</p>';
+      '<p class="cp-note">Axon, <a href="'+websites.neurochecklists+'">NeuroChecklists</a>: <b>70,000+ records</b>, cited answers in under 2.5 seconds. Per-node rates are illustrative.</p>';
     },
     evaluation: function(){
       function mini(title, heights, hot, read){
