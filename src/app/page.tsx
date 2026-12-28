@@ -72,11 +72,17 @@ function Introduction() {
               </span>
             </div>
 
-            <h1>{site.jobTitle}</h1>
+            <h1>
+              {site.jobTitle}{" "}
+              <span className="phil">
+                building intelligent systems people can depend on.
+              </span>
+            </h1>
 
             <p className="hero-description">
-              At Hive Science, I build AI tools for customer research teams. I also built Docket AI
-              so a business owner can turn a WhatsApp message into an invoice.
+              I study how AI systems reason, remember and act, then turn that
+              research into production software. My work spans agents,
+              retrieval, model training, inference and evaluation.
             </p>
 
             <ul className="education" aria-label="Education">

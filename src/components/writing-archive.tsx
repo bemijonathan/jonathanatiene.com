@@ -24,7 +24,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 const intro =
-  "Essays and field notes from building AI products. I write about how agents use tools, what happens when they fail and how I test them.";
+  "Essays and research notes from a senior product engineer: how agent systems should be built, evaluated and trusted, and what software becomes next.";
 
 export function WritingArchive({
   articles,

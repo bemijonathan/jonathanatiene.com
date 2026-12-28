@@ -67,25 +67,28 @@ export default function PressPage() {
         <section className="bio-block" aria-labelledby="shortBioTitle">
           <h2 id="shortBioTitle">Short bio</h2>
           <p>
-            Jonathan Atiene is a senior AI product engineer based in London. He builds AI tools
-            for customer research teams at Hive Science and writes about how to test AI agents.
+            Jonathan Atiene is a senior product engineer and writer based in London. He builds and
+            studies intelligent systems, and writes about AI agents, memory, evaluation, open models
+            and the engineering required to make AI work in the real world.
           </p>
         </section>
         <section className="bio-block" aria-labelledby="mediumBioTitle">
           <h2 id="mediumBioTitle">Medium bio</h2>
           <p>
-            Jonathan Atiene is a senior AI product engineer in London. At Hive Science, he builds
-            AI workflows that help teams investigate how customers make decisions. He originally
+            Jonathan Atiene is a London-based senior product engineer and writer working at the
+            intersection of production AI, agentic systems and applied research. He originally
             trained in human anatomy and neuroscience before moving into software engineering, and
-            later completed an MSc in Artificial Intelligence. He also built Docket AI, which lets
-            small businesses create invoices and receipts through WhatsApp.
+            later completed an MSc in Artificial Intelligence. He currently builds production AI
+            systems at Hive Science and writes about the engineering and research questions emerging
+            as software becomes AI-native.
           </p>
         </section>
         <section className="bio-block" aria-labelledby="fullBioTitle">
           <h2 id="fullBioTitle">Full bio</h2>
           <p>
-            Jonathan Atiene is a senior AI product engineer based in London. He originally
-            studied human anatomy and neuroscience at the University of Port Harcourt
+            Jonathan Atiene is a London-based senior product engineer and writer whose work sits
+            between artificial intelligence, software engineering and applied research. He
+            originally studied human anatomy and neuroscience at the University of Port Harcourt
             before moving into software engineering, where he spent several years building
             production backend, frontend, cloud and full-stack systems across companies including
             CodeRabbit, Oaks Lab and TrendMind. He later completed an MSc in Artificial Intelligence
