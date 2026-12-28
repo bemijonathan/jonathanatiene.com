@@ -501,7 +501,10 @@
   .lever .lv-state{display:block;font-family:var(--font);font-size:12.5px;color:var(--grey);margin-top:var(--s4);line-height:1.4}
   .lever[aria-pressed="true"] .lv-state{color:var(--active-text);font-weight:700}
   /* training / evaluation visuals */
-  .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s16)}
+  .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s12);
+    width:min(100%,620px);margin-inline:auto}
+  .viz-grid .plot-card{padding:var(--s12)}
+  .viz-grid .plot-card svg{max-width:560px}
   .adapter-bars{display:grid;gap:var(--s8);margin-top:var(--s4)}
   .adapter-row{font-family:var(--font);font-size:13px;line-height:1.5;color:var(--ink-2)}
   .adapter-row .ab-track{height:14px;border-radius:6px;background:var(--track);margin-top:var(--s4);overflow:hidden}
@@ -702,11 +705,11 @@
      it; the headline + See works pill stay pinned at the panel
      top; panel content taller than the space (Inference plots,
      a long trace) scrolls inside the panel, and short panels
-     (Evaluation, Training) stretch their visuals to fill.
+     such as Evaluation stretch their visuals to fill.
      Mobile stays stacked with a panel min-height floor. */
   /* main visuals fill spare height but never shrink below natural
      size, overflow goes to the panel's internal scroll instead */
-  .cp-inner>.plot-grid,.cp-inner>.viz-grid,.cp-inner>.mini-grid,
+  .cp-inner>.plot-grid,.cp-inner>.mini-grid,
   .cp-inner>.trace-card,.cp-inner>.flow-canvas{flex:1 0 auto}
   .plot-grid{grid-auto-rows:1fr}
   .plot-card{display:flex;flex-direction:column}
