@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "A little about me",
   description:
-    "I am a senior product engineer and software builder. I study how AI systems reason, remember and act, then turn that research into production software.",
+    "I am a senior AI product engineer and software builder. I study how AI systems reason, remember and act, then turn that research into production software.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
             <div className="page-head" style={{ marginBottom: 0 }}>
               <h1 tabIndex={-1}>A little about me</h1>
               <p className="page-intro">
-                I am a senior product engineer and software builder. I study how AI systems
+                I am a senior AI product engineer and software builder. I study how AI systems
                 reason, remember and act, then turn that research into production software.
               </p>
             </div>

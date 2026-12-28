@@ -24,7 +24,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 const intro =
-  "Essays and research notes from a senior product engineer: how agent systems should be built, evaluated and trusted, and what software becomes next.";
+  "Essays and research notes from a senior AI product engineer: how agent systems should be built, evaluated and trusted, and what software becomes next.";
 
 export function WritingArchive({
   articles,

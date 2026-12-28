@@ -67,7 +67,7 @@ export default function PressPage() {
         <section className="bio-block" aria-labelledby="shortBioTitle">
           <h2 id="shortBioTitle">Short bio</h2>
           <p>
-            Jonathan Atiene is a senior product engineer and writer based in London. He builds and
+            Jonathan Atiene is a senior AI product engineer and writer based in London. He builds and
             studies intelligent systems, and writes about AI agents, memory, evaluation, open models
             and the engineering required to make AI work in the real world.
           </p>
@@ -75,7 +75,7 @@ export default function PressPage() {
         <section className="bio-block" aria-labelledby="mediumBioTitle">
           <h2 id="mediumBioTitle">Medium bio</h2>
           <p>
-            Jonathan Atiene is a London-based senior product engineer and writer working at the
+            Jonathan Atiene is a London-based senior AI product engineer and writer working at the
             intersection of production AI, agentic systems and applied research. He originally
             trained in human anatomy and neuroscience before moving into software engineering, and
             later completed an MSc in Artificial Intelligence. He currently builds production AI
@@ -86,7 +86,7 @@ export default function PressPage() {
         <section className="bio-block" aria-labelledby="fullBioTitle">
           <h2 id="fullBioTitle">Full bio</h2>
           <p>
-            Jonathan Atiene is a London-based senior product engineer and writer whose work sits
+            Jonathan Atiene is a London-based senior AI product engineer and writer whose work sits
             between artificial intelligence, software engineering and applied research. He
             originally studied human anatomy and neuroscience at the University of Port Harcourt
             before moving into software engineering, where he spent several years building
