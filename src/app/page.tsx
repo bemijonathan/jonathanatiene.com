@@ -93,7 +93,7 @@ function Introduction() {
                   <span className="degree">
                     {degree.title}&nbsp;<span className="sep" aria-hidden="true">·</span>
                   </span>{" "}
-                  <span className="school">{degree.company} ({degree.period})</span>
+                  <span className="school">{degree.company} ({degree.period.split(" – ").pop()})</span>
                 </li>
               ))}
             </ul>

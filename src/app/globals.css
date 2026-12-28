@@ -501,8 +501,7 @@
   .lever .lv-state{display:block;font-family:var(--font);font-size:12.5px;color:var(--grey);margin-top:var(--s4);line-height:1.4}
   .lever[aria-pressed="true"] .lv-state{color:var(--active-text);font-weight:700}
   /* training / evaluation visuals */
-  .viz-grid{display:grid;gap:var(--s16)}
-  @media(min-width:900px){.viz-grid{grid-template-columns:1.35fr 1fr}}
+  .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s16)}
   .adapter-bars{display:grid;gap:var(--s8);margin-top:var(--s4)}
   .adapter-row{font-family:var(--font);font-size:13px;line-height:1.5;color:var(--ink-2)}
   .adapter-row .ab-track{height:14px;border-radius:6px;background:var(--track);margin-top:var(--s4);overflow:hidden}
@@ -709,7 +708,7 @@
      size, overflow goes to the panel's internal scroll instead */
   .cp-inner>.plot-grid,.cp-inner>.viz-grid,.cp-inner>.mini-grid,
   .cp-inner>.trace-card,.cp-inner>.flow-canvas{flex:1 0 auto}
-  .plot-grid,.viz-grid{grid-auto-rows:1fr}
+  .plot-grid{grid-auto-rows:1fr}
   .plot-card{display:flex;flex-direction:column}
   .plot-card svg{margin-top:auto;margin-bottom:auto}
   .plot-card .lever-grid{flex:1;grid-auto-rows:1fr}
