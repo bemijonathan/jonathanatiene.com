@@ -501,13 +501,15 @@
   .lever .lv-state{display:block;font-family:var(--font);font-size:12.5px;color:var(--grey);margin-top:var(--s4);line-height:1.4}
   .lever[aria-pressed="true"] .lv-state{color:var(--active-text);font-weight:700}
   /* training / evaluation visuals */
-  .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s12);
-    width:min(100%,620px);margin-inline:auto}
-  .viz-grid .plot-card{padding:var(--s12)}
-  .viz-grid .plot-card svg{max-width:560px}
+  .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s8);
+    width:min(100%,560px);margin-inline:auto}
+  .viz-grid .plot-card{padding:var(--s8) var(--s12)}
+  .viz-grid .plot-card h4{font-size:14px}
+  .viz-grid .plot-sub{font-size:12px;margin-bottom:var(--s4)}
+  .viz-grid .plot-card svg{max-width:500px}
   .adapter-bars{display:grid;gap:var(--s8);margin-top:var(--s4)}
-  .adapter-row{font-family:var(--font);font-size:13px;line-height:1.5;color:var(--ink-2)}
-  .adapter-row .ab-track{height:14px;border-radius:6px;background:var(--track);margin-top:var(--s4);overflow:hidden}
+  .adapter-row{font-family:var(--font);font-size:12px;line-height:1.5;color:var(--ink-2)}
+  .adapter-row .ab-track{height:12px;border-radius:6px;background:var(--track);margin-top:var(--s4);overflow:hidden}
   .adapter-row .ab-fill{height:100%;border-radius:6px}
   .mini-grid{display:grid;gap:var(--s12)}
   @media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
