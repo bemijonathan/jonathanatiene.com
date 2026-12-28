@@ -104,7 +104,7 @@ export function mountMachineRoom() {
   var ELVEX = "https://elvex.ai/blog/context-length-comparison-ai-models-2026";
   /* Plot A data, advertised context windows, makers' docs via Elvex, checked 8–14 Dec 2026 */
   var CTX_ROWS = [
-    {label:"Llama 4 Scout", maker:"Meta · open weights", value:10000000, display:"10M", color:"#0072B2"},
+    {label:"Llama 4 Scout", maker:"Meta · open weights", value:10000000, display:"10M", color:"var(--chart-blue)"},
     {label:"GPT-6.3 Astra", maker:"OpenAI", value:1050000, display:"1.05M", color:"#E69F00"},
     {label:"Gemini 4 Carbon", maker:"Google", value:1048576, display:"1,048,576", color:"#009E73"},
     {label:"DeepSeek V4 Pro", maker:"DeepSeek", value:1048576, display:"1,048,576", color:"#CC79A7"},
@@ -114,7 +114,7 @@ export function mountMachineRoom() {
   /* Plot B data, Google GraphWalks 256K to 1M, Google-published (vendor-reported) */
   var MEM_ROWS = [
     {label:"Gemini 4 Carbon", maker:"Google", value:96.2, display:"96.2%", color:"#009E73", vendor:true},
-    {label:"Gemini 4 Neon", maker:"Google", value:95.2, display:"95.2%", color:"#0072B2", vendor:true},
+    {label:"Gemini 4 Neon", maker:"Google", value:95.2, display:"95.2%", color:"var(--chart-blue)", vendor:true},
     {label:"GPT-6.2 Sol", maker:"OpenAI, in Google's table", value:80.1, display:"80.1%", color:"#E69F00"},
     {label:"Claude Opus 5.5", maker:"Anthropic, in Google's table", value:66.8, display:"66.8%", color:"#D55E00"}
   ];
@@ -134,17 +134,17 @@ export function mountMachineRoom() {
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(unit)+'">';
     ticks.forEach(function(t){
       var x=(x0+frac(t.v)*plotW).toFixed(1);
-      s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(H-axisH+4)+'" stroke="#e7e8ec" stroke-width="1"/>';
+      s+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(H-axisH+4)+'" stroke="var(--line)" stroke-width="1"/>';
       var anchor = t.v===ticks[0].v ? "start" : (t.v===ticks[ticks.length-1].v ? "end" : "middle");
-      s+='<text x="'+x+'" y="'+(H-6)+'" font-size="11.5" fill="#8a8f98" text-anchor="'+anchor+'">'+t.l+'</text>';
+      s+='<text x="'+x+'" y="'+(H-6)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="'+anchor+'">'+t.l+'</text>';
     });
     rows.forEach(function(r,i){
       var y=top+i*rowH, bw=Math.max(frac(r.value)*plotW,3);
       var tip=r.label+": "+r.display+" "+unit+" ("+r.maker+")";
       s+='<g tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'">';
-      s+='<text x="'+x0+'" y="'+(y+12)+'" font-size="12.5" font-weight="700" fill="#17191d">'+esc(r.label)+'</text>';
-      s+='<text x="'+x1+'" y="'+(y+12)+'" font-size="12.5" font-weight="700" fill="#33373d" text-anchor="end">'+esc(r.display)+'</text>';
-      s+='<rect x="'+x0+'" y="'+(y+18)+'" width="'+plotW+'" height="11" rx="5.5" fill="#eef0ea"/>';
+      s+='<text x="'+x0+'" y="'+(y+12)+'" font-size="12.5" font-weight="700" fill="var(--ink)">'+esc(r.label)+'</text>';
+      s+='<text x="'+x1+'" y="'+(y+12)+'" font-size="12.5" font-weight="700" fill="var(--ink-2)" text-anchor="end">'+esc(r.display)+'</text>';
+      s+='<rect x="'+x0+'" y="'+(y+18)+'" width="'+plotW+'" height="11" rx="5.5" fill="var(--track)"/>';
       s+='<rect class="bar" x="'+x0+'" y="'+(y+18)+'" width="'+bw.toFixed(1)+'" height="11" rx="5.5" fill="'+r.color+'"/>';
       s+='</g>';
     });
@@ -156,22 +156,22 @@ export function mountMachineRoom() {
     function Y(gb){ return yBot-(gb/maxGB)*(yBot-yTop); }
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Schematic KV-cache memory in gigabytes against context length">';
     [0,50,100,150].forEach(function(g){
-      s+='<line x1="'+x0+'" y1="'+Y(g)+'" x2="'+x1+'" y2="'+Y(g)+'" stroke="#e7e8ec"/>';
-      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" font-size="11.5" fill="#8a8f98" text-anchor="end">'+g+'</text>';
+      s+='<line x1="'+x0+'" y1="'+Y(g)+'" x2="'+x1+'" y2="'+Y(g)+'" stroke="var(--line)"/>';
+      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">'+g+'</text>';
     });
-    s+='<text x="'+x0+'" y="13" font-size="11.5" fill="#8a8f98">KV cache · GB per sequence</text>';
+    s+='<text x="'+x0+'" y="13" font-size="11.5" fill="var(--grey-2)">KV cache · GB per sequence</text>';
     var pts=KV_POINTS.map(function(p,i){ return X(i).toFixed(1)+","+Y(p.gb).toFixed(1); }).join(" ");
     s+='<polyline points="'+pts+'" fill="none" stroke="#76b900" stroke-width="2.5" stroke-linejoin="round"/>';
     KV_POINTS.forEach(function(p,i){
       var gb=p.gb<10 ? p.gb.toFixed(1) : Math.round(p.gb);
       var tip=p.label+" context, about "+gb+" GB of KV cache per sequence (schematic: 32-layer GQA, 8 KV heads, head dim 128, FP16)";
       s+='<g tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'">';
-      s+='<circle cx="'+X(i)+'" cy="'+Y(p.gb)+'" r="5" fill="#fff" stroke="#4d7c00" stroke-width="2.5"/>';
-      s+='<text x="'+X(i)+'" y="'+(Y(p.gb)-11)+'" font-size="12.5" font-weight="700" fill="#17191d" text-anchor="middle">'+gb+' GB</text>';
-      s+='<text x="'+X(i)+'" y="'+(yBot+18)+'" font-size="11.5" fill="#8a8f98" text-anchor="middle">'+p.label+'</text>';
+      s+='<circle cx="'+X(i)+'" cy="'+Y(p.gb)+'" r="5" fill="var(--paper)" stroke="var(--active-text)" stroke-width="2.5"/>';
+      s+='<text x="'+X(i)+'" y="'+(Y(p.gb)-11)+'" font-size="12.5" font-weight="700" fill="var(--ink)" text-anchor="middle">'+gb+' GB</text>';
+      s+='<text x="'+X(i)+'" y="'+(yBot+18)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="middle">'+p.label+'</text>';
       s+='</g>';
     });
-    s+='<text x="'+x1+'" y="'+(H-2)+'" font-size="11.5" fill="#8a8f98" text-anchor="end">context length (log scale)</text>';
+    s+='<text x="'+x1+'" y="'+(H-2)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">context length (log scale)</text>';
     return s+'</svg>';
   }
   function lossPlot(){
@@ -181,21 +181,21 @@ export function mountMachineRoom() {
     function Y(v){ return yBot-(v/3.2)*(yBot-yTop); }
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Illustrative training loss curve descending over steps, with checkpoints">';
     [0,1,2,3].forEach(function(g){
-      s+='<line x1="'+x0+'" y1="'+Y(g)+'" x2="'+x1+'" y2="'+Y(g)+'" stroke="#e7e8ec"/>';
-      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" font-size="11.5" fill="#8a8f98" text-anchor="end">'+g.toFixed(1)+'</text>';
+      s+='<line x1="'+x0+'" y1="'+Y(g)+'" x2="'+x1+'" y2="'+Y(g)+'" stroke="var(--line)"/>';
+      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">'+g.toFixed(1)+'</text>';
     });
-    s+='<text x="'+x0+'" y="12" font-size="11.5" fill="#8a8f98">training loss (illustrative)</text>';
+    s+='<text x="'+x0+'" y="12" font-size="11.5" fill="var(--grey-2)">training loss (illustrative)</text>';
     var line=pts.map(function(p){ return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
-    s+='<polyline points="'+line+'" fill="none" stroke="#0072B2" stroke-width="2.5" stroke-linejoin="round"/>';
+    s+='<polyline points="'+line+'" fill="none" stroke="var(--chart-blue)" stroke-width="2.5" stroke-linejoin="round"/>';
     [[130,"ckpt-130"],[500,"ckpt-500"],[900,"ckpt-900 · eval"]].forEach(function(c){
       var p=pts.filter(function(q){ return q[0]===c[0]; })[0];
       var tip=c[1]+": checkpoint saved, then evaluated before anything ships (illustrative curve)";
       s+='<g tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'">';
-      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="#fff" stroke="#0072B2" stroke-width="2.5"/>';
-      s+='<text x="'+X(p[0])+'" y="'+(Y(p[1])-11)+'" font-size="11.5" font-weight="700" fill="#17191d" text-anchor="'+(c[0]===900?"end":"middle")+'">'+c[1]+'</text>';
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="var(--paper)" stroke="var(--chart-blue)" stroke-width="2.5"/>';
+      s+='<text x="'+X(p[0])+'" y="'+(Y(p[1])-11)+'" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="'+(c[0]===900?"end":"middle")+'">'+c[1]+'</text>';
       s+='</g>';
     });
-    s+='<text x="'+x1+'" y="'+(H-4)+'" font-size="11.5" fill="#8a8f98" text-anchor="end">training steps</text>';
+    s+='<text x="'+x1+'" y="'+(H-4)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">training steps</text>';
     return s+'</svg>';
   }
   function cpHead(title){
@@ -353,7 +353,7 @@ export function mountMachineRoom() {
         '<div class="flow-viewport" id="flowViewport" role="group" aria-label="Pipeline node canvas. Drag the background to pan, drag a node to move it, or use the stage list below.">'+
           '<div class="flow-world" id="flowWorld">'+
             '<svg class="flow-edges" id="flowEdges" aria-hidden="true" focusable="false">'+
-              '<defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker></defs>'+
+              '<defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--grey-2)"/></marker></defs>'+
             '</svg>'+
             FLOW_NODES.map(function(n){
               return '<div class="flow-node" data-node="'+n.id+'" tabindex="0" role="button" '+

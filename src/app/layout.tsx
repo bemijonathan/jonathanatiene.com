@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ThemeProvider } from "next-themes";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -67,15 +68,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={sans.variable} data-scroll-behavior="smooth">
+    <html lang="en-GB" className={sans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <SmoothScroll />
-        <a className="skip-link" href="#mainContent">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="mainContent">{children}</main>
-        <SiteFooter />
+        <ThemeProvider defaultTheme="system" disableTransitionOnChange>
+          <SmoothScroll />
+          <a className="skip-link" href="#mainContent">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="mainContent">{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
         <Analytics />
         <script
           type="application/ld+json"
