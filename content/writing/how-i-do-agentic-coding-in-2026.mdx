@@ -1,6 +1,7 @@
 ---
 title: "How I Do Agentic Coding in 2026"
 description: "My 15-step engineering workflow for agentic coding, from goal-based planning and best-of-N research to multi-agent implementation, verification and isolated PR review."
+question: "How do you run coding agents so the output is verifiable, not just fast?"
 topics: ["Agentic Systems", "AI Engineering"]
 date: "2026-12-03"
 slug: how-i-do-agentic-coding-in-2026
@@ -55,7 +56,7 @@ For the import, I'd specify workspace isolation, authorisation, atomic writes an
 That last case needs a deliberate test. I would simulate a lost response after the database commit, then retry with the same submission identity. The expected result is one set of contacts. This connects the defensive spec to an observable failure scenario.
 
 <Figure
-  src="/diagrams/agentic-coding/planning-imagegen.png"
+  src="/images/writing/agentic-coding/planning.webp"
   alt="Steps 1 to 5. A goal fans out to N research agents. Candidate approaches converge on human selection and colleague critique. Library research informs the chosen design, which produces acceptance checks and defensive invariants for implementation."
   caption="Figure 1. Goal-based planning and best-of-N selection. Implementation receives a selected design, a verification layer and defensive specs. Step numbers correspond to the workflow."
   width={1536}
@@ -103,7 +104,7 @@ After cleanup or rearchitecture, I rerun the verification layer. That includes t
 I update tests for behaviours the manual pass exposed and adjust tests affected by legitimate interface changes. I check that the original goal still holds through the refactor. If the retry test now fails, the agent has more work to do before the feature moves forward.
 
 <Figure
-  src="/diagrams/agentic-coding/execution-imagegen.png"
+  src="/images/writing/agentic-coding/execution.webp"
   alt="Steps 6 to 10. Shared contracts guide parallel implementation in separate worktrees. Changes integrate, receive focused review from a smaller model, and undergo manual testing. Skills and a state-of-the-art model support refactoring before verification against the original checks. Failures return to implementation or refactoring."
   caption="Figure 2. Multi-agent implementation and verification. Worktrees converge before review and manual testing. The original acceptance criteria and invariants are reused after refactoring."
   width={1536}
@@ -145,7 +146,7 @@ Once the PR review, verification and feature branch QA are complete, I merge int
 Across this workflow, I keep returning to the goal and the verification layer. The agents research, implement, critique and refactor. I make the engineering decisions about which approach to select, what must hold and whether the evidence is sufficient to move the change forward.
 
 <Figure
-  src="/diagrams/agentic-coding/review-imagegen.png"
+  src="/images/writing/agentic-coding/review.webp"
   alt="Steps 11 to 15. Clean temporary documentation and open a PR. An isolated reviewer reconstructs the workflow from the diff, goal and verification criteria. Review findings and QA findings return to the feature branch for fixes and reverification. Successful review and preview QA lead to dev."
   caption="Figure 3. PR review and release. Review context is reconstructed from the PR artifacts. Findings feed back into the feature branch, and revised code is verified before progressing."
   width={1536}

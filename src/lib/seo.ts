@@ -11,7 +11,7 @@ export function personJsonLd() {
     name: site.name,
     url: site.url,
     description: site.descriptor,
-    jobTitle: "AI engineer, researcher and writer",
+    jobTitle: site.jobTitle,
     sameAs: [site.social.github, site.social.x, site.social.linkedin],
     knowsAbout: [
       "Artificial Intelligence",

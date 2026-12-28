@@ -1,6 +1,7 @@
 ---
 title: "The Next Phase of Software Engineering: Every User Gets a Lab"
 description: "A prediction: software stops being one product shipped to everyone and becomes a personal build per user, and software engineering moves to the factory that produces it."
+question: "What changes when every user can run experiments, not just developers?"
 topics: ["AI Engineering", "Agentic Systems"]
 date: 2026-09-30
 slug: the-next-phase-of-software-engineering
@@ -19,7 +20,12 @@ The jump from "change the AI's tone" to "ask the AI to add a feature to my copy 
 
 Here is a concept I put together to make the idea concrete. It is a strategy composer for trading agents.
 
-![A strategy composer: a chat with a planning and coding agent on the left, a strategy graph and YAML spec in the middle, and a deployment gate on the right](/images/software-labs/strategy-composer.webp)
+<Figure
+  src="/images/software-labs/strategy-composer.webp"
+  alt="A strategy composer: a chat with a planning and coding agent on the left, a strategy graph and YAML spec in the middle, and a deployment gate on the right"
+  width={2000}
+  height={1422}
+/>
 
 The user asks, in plain English, for an NVDA agent: use RSI and volume as features, XGBoost for a probability and a final judge model to make the call, evaluated every 15 minutes.
 
@@ -32,6 +38,8 @@ The person using this is not a software engineer. They are a trader, a subject m
 ## Software per user
 
 If you follow that pattern outwards, you end up somewhere strange: software products made per user.
+
+<aside className="pullquote" data-pull="true">Most of us won’t be writing the software people use. We’ll be writing the thing that writes it.</aside>
 
 Today we build one application and ship it to everyone. Personalisation means a recommendation feed or a settings page. Everyone runs the same code with different data.
 

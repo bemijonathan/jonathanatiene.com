@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import {
-  getAllArticles,
-  getArticlesByTopic,
-  getTopicMap,
-  topicToSlug,
-} from "@/lib/content";
+import { getAllArticles, getArticlesByTopic, getTopicMap, topicToSlug } from "@/lib/content";
+import { WritingArchive } from "@/components/writing-archive";
 import { site } from "@/lib/site";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
@@ -17,9 +12,9 @@ export async function generateStaticParams() {
   return [...topics].map((t) => ({ topic: topicToSlug(t) }));
 }
 
-export async function generateMetadata(
-  { params }: PageProps<"/writing/topics/[topic]">,
-): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/writing/topics/[topic]">): Promise<Metadata> {
   const { topic: topicSlug } = await params;
   const map = await getTopicMap();
   const topic = map.get(topicSlug);
@@ -41,9 +36,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function TopicPage(
-  { params }: PageProps<"/writing/topics/[topic]">,
-) {
+export default async function TopicPage({ params }: PageProps<"/writing/topics/[topic]">) {
   const { topic: topicSlug } = await params;
   const map = await getTopicMap();
   const topic = map.get(topicSlug);
@@ -51,60 +44,22 @@ export default async function TopicPage(
 
   const articles = await getArticlesByTopic(topic);
 
+  const summaries = articles.map(
+    ({ slug, title, description, date, topics, featured, readingTimeMinutes, question }) => ({
+      slug,
+      title,
+      description,
+      date,
+      topics,
+      featured,
+      readingTimeMinutes,
+      question,
+    }),
+  );
+
   return (
-    <div className="mx-auto max-w-4xl px-6 py-20">
-      <nav
-        aria-label="Breadcrumb"
-        className="font-sans text-xs uppercase tracking-[0.18em] text-subtle"
-      >
-        <Link href="/writing" className="hover:text-foreground">
-          Writing
-        </Link>{" "}
-        <span aria-hidden> / </span>
-        <span className="text-muted">{topic}</span>
-      </nav>
-
-      <header className="mt-6 max-w-2xl">
-        <h1 className="font-serif text-4xl leading-tight tracking-tight text-foreground">
-          {topic}
-        </h1>
-        <p className="mt-4 font-serif text-lg text-muted">
-          {articles.length} {articles.length === 1 ? "piece" : "pieces"} on{" "}
-          {topic.toLowerCase()}.
-        </p>
-      </header>
-
-      <ul className="mt-16 divide-y divide-border border-t border-border">
-        {articles.map((a) => (
-          <li key={a.slug}>
-            <Link
-              href={`/writing/${a.slug}`}
-              className="group flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-            >
-              <div className="max-w-2xl">
-                <h2 className="font-serif text-xl leading-snug text-foreground group-hover:text-accent">
-                  {a.title}
-                </h2>
-                {a.description ? (
-                  <p className="mt-1 font-serif text-base text-muted">
-                    {a.description}
-                  </p>
-                ) : null}
-              </div>
-              <time
-                dateTime={a.date}
-                className="font-sans text-xs uppercase tracking-widest text-subtle whitespace-nowrap"
-              >
-                {new Date(a.date).toLocaleDateString("en-GB", {
-                  year: "numeric",
-                  month: "short",
-                })}
-              </time>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
+    <>
+      <WritingArchive articles={summaries} title={topic} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -117,6 +72,6 @@ export default async function TopicPage(
           ),
         }}
       />
-    </div>
+    </>
   );
 }

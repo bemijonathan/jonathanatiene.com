@@ -1,26 +1,38 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
+const pages = [
+  "Writing",
+  "Projects",
+  "Media",
+  "Experience",
+  "Research",
+  "About",
+  "Press",
+  "Talks",
+];
+
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border">
-      <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {site.name}
-        </p>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2">
-          <a href={site.social.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href={site.social.x} target="_blank" rel="noreferrer">
-            X
-          </a>
-          <a href={site.social.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <Link href="/rss.xml">RSS</Link>
-          <Link href="/press">Press</Link>
-        </nav>
+    <footer>
+      <div className="wrap">
+        <div className="foot-in">
+          <span className="f-name">{site.name}</span>
+          <p>Reliability is the interface. 🦥 The swarm clocks off never.</p>
+          <nav className="foot-links" aria-label="Footer">
+            {pages.map((name) => (
+              <Link key={name} href={`/${name.toLowerCase()}`}>
+                {name}
+              </Link>
+            ))}
+            <a href={`mailto:${site.email}`}>Email</a>
+            <a href="/resume.pdf">CV</a>
+            <a href={site.social.github}>GitHub</a>
+            <a href={site.social.linkedin}>LinkedIn</a>
+            <a href={site.social.x}>X</a>
+            <a href="/rss.xml">RSS</a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

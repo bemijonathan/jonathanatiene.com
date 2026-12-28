@@ -6,13 +6,23 @@ date: 2026-03-27
 slug: ship-your-own-ai-i-built-a-desktop-app-that-turns-any-dataset-into-a-fine-tuned-model
 originalUrl: "https://medium.com/@bemijonathan/4af9c3b00568"
 ---
-![](https://cdn-images-1.medium.com/max/800/1*XYQwVZvKz8cJjqbRw59qAQ.png)
+<Figure
+  src="/images/writing/finetune-studio/workflow.webp"
+  alt="Workflow diagram from dataset to Python training, live metrics, desktop app and fine-tuned model."
+  width={800}
+  height={447}
+/>
 
 I wanted one thing: take a dataset, pick a model, click train, and get a fine-tuned LLM — all on my MacBook Pro. No cloud bills. No Jupyter notebooks. No YAML configs, so I'm building it.
 
 **FineTune Studio** is a desktop app for fine-tuning large language models locally on Apple Silicon using MLX. It handles everything — downloading models from Hugging Face, preparing datasets, running LoRA/QLoRA training with live metrics, and chatting with your fine-tuned model — all through a visual interface.
 
-![](https://cdn-images-1.medium.com/max/800/1*o2u0ReOoItK5BVMwXgGqfQ.png)
+<Figure
+  src="/images/writing/finetune-studio/dashboard.webp"
+  alt="FineTune Studio dashboard showing jobs, datasets and models."
+  width={800}
+  height={500}
+/>
 
 Here’s how it works, what I learned building it, and how you can do the same.
 
@@ -42,7 +52,12 @@ The architecture is intentionally simple. Electron spawns Python child processes
 
 The app connects directly to the Hugging Face Hub. You search for a model, and it shows you what’s available — name, size, download count.
 
-![](https://cdn-images-1.medium.com/max/800/1*BdRmeI1-LPJtD4fVJd8Sug.png)
+<Figure
+  src="/images/writing/finetune-studio/new-job.webp"
+  alt="New fine-tuning job screen for choosing a Llama model."
+  width={800}
+  height={501}
+/>
 
 One click downloads the model to your local cache. The app tracks which models you’ve already downloaded so you don’t re-fetch anything.
 
@@ -62,7 +77,12 @@ Training frameworks expect a very specific format: JSONL with a `messages` array
 
 FineTune Studio handles this automatically.
 
-![](https://cdn-images-1.medium.com/max/800/1*9u41e8hlhOG8mtmKFHSfkQ.png)
+<Figure
+  src="/images/writing/finetune-studio/datasets.webp"
+  alt="Datasets screen showing imported dataset cards and sample rows."
+  width={800}
+  height={499}
+/>
 
 When you import a dataset, the app detects its format:
 
@@ -75,7 +95,12 @@ For custom formats, a **Convert** button opens a column-mapping modal.
 
 You map your columns to chat roles — which column is the user message, which is the assistant response, optionally a system prompt. A live preview shows exactly what the converted data looks like. Hit “Convert & Save” and you get a new `_chat.jsonl` file ready for training.
 
-![](https://cdn-images-1.medium.com/max/800/1*YjTUG-9B-ALzewdnil0zZA.png)
+<Figure
+  src="/images/writing/finetune-studio/chat-format.webp"
+  alt="Convert to Chat Format dialog with a dataset template editor."
+  width={800}
+  height={501}
+/>
 
 The template mode is powerful for Alpaca-style datasets. If your data has `instruction` and `input` as separate columns, you write a template like `{instruction}\n\n{input}` and the app merges them into a single user message.
 
@@ -83,7 +108,12 @@ The template mode is powerful for Alpaca-style datasets. If your data has `instr
 
 The New Job wizard walks you through configuration with sensible defaults.
 
-![](https://cdn-images-1.medium.com/max/800/1*y9KCz7MZpTw3Tz_9vSrpeQ.png)
+<Figure
+  src="/images/writing/finetune-studio/configuration.webp"
+  alt="Training configuration fields for learning rate, epochs and LoRA settings."
+  width={800}
+  height={285}
+/>
 
 Key parameters:
 
@@ -102,7 +132,12 @@ Hit **Start Training** and the job begins.
 
 This is the part I’m most proud of. Training isn’t a black box.
 
-![](https://cdn-images-1.medium.com/max/800/1*PJxWKUI8GwY052cE3Dy5WA.png)
+<Figure
+  src="/images/writing/finetune-studio/loss-curve.webp"
+  alt="Training job detail showing a falling loss curve."
+  width={800}
+  height={499}
+/>
 
 The job detail view shows:
 
@@ -114,19 +149,34 @@ The job detail view shows:
 
 The loss chart is a custom SVG component. No charting library — just computed paths from the metrics stream. Every training step emits a metric event over IPC, and the chart re-renders with the new data point.
 
-![](https://cdn-images-1.medium.com/max/800/1*2KA_o_pCLSJW9epNhGswLQ.png)
+<Figure
+  src="/images/writing/finetune-studio/metrics.webp"
+  alt="Diagram showing training metrics moving from Python through Electron IPC and React state to an SVG chart."
+  width={800}
+  height={447}
+/>
 
 Watching the loss curve drop in real time is genuinely satisfying. You can see the exact moment your model starts learning your data.
 
 The jobs list gives you an overview of all your training runs. Each row shows the model name, status, latest loss, and a mini progress bar for running jobs. You can filter by status to find completed runs quickly.
 
-![](https://cdn-images-1.medium.com/max/800/1*EFwWq418-TDeDVNWOmRUNg.png)
+<Figure
+  src="/images/writing/finetune-studio/jobs.webp"
+  alt="Training jobs list showing completed and failed fine-tuning runs."
+  width={800}
+  height={500}
+/>
 
 ### Step 5: Chat With Your Model
 
 Once training completes, you have a LoRA adapter — a small file (typically 10–50MB) that modifies the base model’s behavior. The app can serve the fine-tuned model locally and give you a chat interface to test it.
 
-![](https://cdn-images-1.medium.com/max/800/1*IDfRTeBG-2xS-wXg08OmxA.png)
+<Figure
+  src="/images/writing/finetune-studio/chat.webp"
+  alt="Chat screen for talking to a locally fine-tuned Llama model."
+  width={800}
+  height={500}
+/>
 
 You upload your data, train for 20 minutes, and now you’re chatting with a model that knows your domain. Customer support data becomes a support bot. Medical Q&A becomes a clinical assistant. Code examples become a specialized coding helper.
 
@@ -156,7 +206,12 @@ The Electron-haters will come for me, but for this use case it’s ideal. I need
 
 For those who want to build something similar, here’s how the pieces connect:
 
-![](https://cdn-images-1.medium.com/max/800/1*1JwaSGG9cfwjjrJFdsayHg.png)
+<Figure
+  src="/images/writing/finetune-studio/architecture.webp"
+  alt="Architecture diagram for the Electron main process, context bridge and React frontend."
+  width={800}
+  height={436}
+/>
 
 The Electron main process handles all system operations — file I/O, Python process spawning, Hugging Face API calls. The preload script exposes a `window.studio` API that the React frontend calls. Training metrics flow as JSON lines from Python's stdout through the IPC bridge into React state.
 

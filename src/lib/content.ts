@@ -1,11 +1,13 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { cache } from "react";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 
 export type ArticleFrontmatter = {
   title: string;
   description: string;
+  question?: string;
   date: string;
   updated?: string;
   slug?: string;
@@ -23,6 +25,7 @@ export type Article = {
   slug: string;
   title: string;
   description: string;
+  question?: string;
   date: string;
   updated?: string;
   topics: string[];
@@ -63,8 +66,9 @@ async function readMdxDir(dir: string): Promise<Article[]> {
         slug,
         title: fm.title,
         description: fm.description,
-        date: fm.date,
-        updated: fm.updated,
+        question: fm.question,
+        date: new Date(fm.date).toISOString(),
+        updated: fm.updated ? new Date(fm.updated).toISOString() : undefined,
         topics: fm.topics ?? [],
         featured: Boolean(fm.featured),
         draft: Boolean(fm.draft),
@@ -85,13 +89,11 @@ async function readMdxDir(dir: string): Promise<Article[]> {
     .sort((a, b) => {
       // Archived posts sort to the end, then by date desc
       if (a.archived !== b.archived) return a.archived ? 1 : -1;
-      return a.date < b.date ? 1 : -1;
+      return b.date.localeCompare(a.date);
     });
 }
 
-export async function getAllArticles(): Promise<Article[]> {
-  return readMdxDir("writing");
-}
+export const getAllArticles = cache(async (): Promise<Article[]> => readMdxDir("writing"));
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   const all = await getAllArticles();
@@ -135,10 +137,7 @@ export async function getArticlesByTopic(topic: string): Promise<Article[]> {
   return all.filter((a) => a.topics.includes(topic));
 }
 
-export async function getRelatedArticles(
-  slug: string,
-  limit = 3,
-): Promise<Article[]> {
+export async function getRelatedArticles(slug: string, limit = 3): Promise<Article[]> {
   const all = await getAllArticles();
   const current = all.find((a) => a.slug === slug);
   if (!current) return [];
@@ -154,7 +153,7 @@ export async function getRelatedArticles(
     .filter((s) => s.shared > 0)
     .sort((a, b) => {
       if (b.shared !== a.shared) return b.shared - a.shared;
-      return a.article.date < b.article.date ? 1 : -1;
+      return b.article.date.localeCompare(a.article.date);
     });
 
   const related = scored.slice(0, limit).map((s) => s.article);
