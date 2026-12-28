@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MachineRoom } from "@/components/machine-room";
 import { ListenStrip } from "@/components/writing/listen-strip";
 import { WritingRow } from "@/components/related-articles";
+import { experience } from "@/data/experience";
 import { getAllArticles } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -56,6 +57,7 @@ export default async function HomePage() {
 }
 
 function Introduction() {
+  const degrees = experience.filter((entry) => entry.type === "education").reverse();
   return (
     <>
       <section className="hero" aria-label="Introduction">
@@ -86,24 +88,14 @@ function Introduction() {
             </p>
 
             <ul className="education" aria-label="Education">
-              <li>
-                <span className="degree">
-                  BSc Human Anatomy / Neuroscience&nbsp;
-                  <span className="sep" aria-hidden="true">
-                    ·
-                  </span>
-                </span>{" "}
-                <span className="school">University of Port Harcourt</span>
-              </li>
-              <li>
-                <span className="degree">
-                  MSc Artificial Intelligence&nbsp;
-                  <span className="sep" aria-hidden="true">
-                    ·
-                  </span>
-                </span>{" "}
-                <span className="school">De Montfort University</span>
-              </li>
+              {degrees.map((degree) => (
+                <li key={degree.title}>
+                  <span className="degree">
+                    {degree.title}&nbsp;<span className="sep" aria-hidden="true">·</span>
+                  </span>{" "}
+                  <span className="school">{degree.company} ({degree.period})</span>
+                </li>
+              ))}
             </ul>
 
             <div className="cta-row">
