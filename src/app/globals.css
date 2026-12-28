@@ -435,6 +435,8 @@
     box-shadow:0 22px 50px rgba(11,12,14,.32),0 4px 14px rgba(11,12,14,.2);
     animation:panel-in .18s var(--ease)}
   .plot-tooltip[hidden]{display:none}
+  .plot-tooltip[data-cluster="training"]{width:min(268px,calc(100vw - 24px));
+    padding:var(--s8) var(--s12);border-radius:10px;font-size:12px;line-height:1.4}
   .tt-sum{color:#c6cbd2}
   .ev-head{font-family:var(--font);font-weight:600;font-size:clamp(22px,3.2vw,30px);letter-spacing:-.02em;line-height:1.2;margin:0;max-width:24em}
   .ev-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s12) var(--s16);flex-wrap:wrap}
@@ -504,11 +506,10 @@
   .viz-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s8);
     width:min(100%,560px);margin-inline:auto}
   .viz-grid .plot-card{padding:var(--s8) var(--s12)}
-  .viz-grid .plot-card h4{font-size:14px}
-  .viz-grid .plot-sub{font-size:12px;margin-bottom:var(--s4)}
+  .viz-grid .plot-sub{margin-bottom:var(--s4)}
   .viz-grid .plot-card svg{max-width:500px}
   .adapter-bars{display:grid;gap:var(--s8);margin-top:var(--s4)}
-  .adapter-row{font-family:var(--font);font-size:12px;line-height:1.5;color:var(--ink-2)}
+  .adapter-row{font-family:var(--font);font-size:13px;line-height:1.5;color:var(--ink-2)}
   .adapter-row .ab-track{height:12px;border-radius:6px;background:var(--track);margin-top:var(--s4);overflow:hidden}
   .adapter-row .ab-fill{height:100%;border-radius:6px}
   .mini-grid{display:grid;gap:var(--s12)}

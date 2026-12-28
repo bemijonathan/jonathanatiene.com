@@ -179,12 +179,12 @@ export function mountMachineRoom() {
     var pts=[[0,2.9],[60,2.2],[130,1.7],[220,1.38],[330,1.18],[500,1.06],[700,0.99],[900,0.95]];
     function X(v){ return x0+v/900*(x1-x0); }
     function Y(v){ return yBot-(v/3.2)*(yBot-yTop); }
-    var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Illustrative training loss curve descending over steps, with checkpoints">';
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" font-size="10" aria-label="Illustrative training loss curve descending over steps, with checkpoints">';
     [0,1,2,3].forEach(function(g){
       s+='<line x1="'+x0+'" y1="'+Y(g)+'" x2="'+x1+'" y2="'+Y(g)+'" stroke="var(--line)"/>';
-      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">'+g.toFixed(1)+'</text>';
+      s+='<text x="'+(x0-6)+'" y="'+(Y(g)+3.5)+'" fill="var(--grey-2)" text-anchor="end">'+g.toFixed(1)+'</text>';
     });
-    s+='<text x="'+x0+'" y="12" font-size="11.5" fill="var(--grey-2)">training loss (illustrative)</text>';
+    s+='<text x="'+x0+'" y="12" fill="var(--grey-2)">training loss (illustrative)</text>';
     var line=pts.map(function(p){ return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
     s+='<polyline points="'+line+'" fill="none" stroke="var(--chart-blue)" stroke-width="2.5" stroke-linejoin="round"/>';
     [[130,"ckpt-130"],[500,"ckpt-500"],[900,"ckpt-900 · eval"]].forEach(function(c){
@@ -192,10 +192,10 @@ export function mountMachineRoom() {
       var tip=c[1]+": checkpoint saved, then evaluated before anything ships (illustrative curve)";
       s+='<g tabindex="0" data-tip="'+esc(tip)+'" aria-label="'+esc(tip)+'">';
       s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="var(--paper)" stroke="var(--chart-blue)" stroke-width="2.5"/>';
-      s+='<text x="'+X(p[0])+'" y="'+(Y(p[1])-11)+'" font-size="11.5" font-weight="700" fill="var(--ink)" text-anchor="'+(c[0]===900?"end":"middle")+'">'+c[1]+'</text>';
+      s+='<text x="'+X(p[0])+'" y="'+(Y(p[1])-11)+'" font-weight="700" fill="var(--ink)" text-anchor="'+(c[0]===900?"end":"middle")+'">'+c[1]+'</text>';
       s+='</g>';
     });
-    s+='<text x="'+x1+'" y="'+(H-4)+'" font-size="11.5" fill="var(--grey-2)" text-anchor="end">training steps</text>';
+    s+='<text x="'+x1+'" y="'+(H-4)+'" fill="var(--grey-2)" text-anchor="end">training steps</text>';
     return s+'</svg>';
   }
   function cpHead(title){
@@ -402,6 +402,7 @@ export function mountMachineRoom() {
     el.scrollTop=0; /* tall panels scroll internally; start at the top */
     el.classList.remove("stream"); void el.offsetWidth; el.classList.add("stream");
     el.setAttribute("aria-label", INTENTS[key].label+" panel");
+    tooltipEl.dataset.cluster = key;
     if(key==="pipelines") initCanvas();
   }
   /* plot tooltips + lever controls (delegated; panel re-renders per cluster) */
