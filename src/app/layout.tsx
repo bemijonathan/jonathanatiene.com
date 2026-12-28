@@ -16,10 +16,12 @@ const sans = Space_Grotesk({
   display: "swap",
 });
 
+const siteTitle = `${site.name}, ${site.jobTitle}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, Senior AI Engineer and Researcher`,
+    default: siteTitle,
     template: `%s — ${site.name}`,
   },
   description: site.metaDescription,
@@ -41,12 +43,12 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     images: [{ url: "/images/me.jpg", alt: "Portrait of Jonathan Atiene" }],
-    title: `${site.name}, Senior AI Engineer and Researcher`,
+    title: siteTitle,
     description: site.metaDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name}, Senior AI Engineer and Researcher`,
+    title: siteTitle,
     description: site.metaDescription,
     creator: "@bemijonathan",
     images: ["/images/me.jpg"],

@@ -1,10 +1,11 @@
 export const site = {
   name: "Jonathan Atiene",
-  descriptor: "Senior AI engineer specialising in production LLM and agentic systems.",
+  jobTitle: "Senior AI Product Engineer",
+  descriptor: "Senior AI product engineer building tools for customer research teams and small businesses.",
   tagline:
     "I architect and ship agent harnesses, RAG and reranking pipelines, context and memory systems, evaluation frameworks, structured outputs, tool orchestration and human-in-the-loop workflows. My work spans Llama fine-tuning and deep-learning research through to Python and TypeScript platforms on AWS.",
   metaDescription:
-    "Senior AI engineer building production LLM and agentic systems, RAG pipelines, model fine-tuning, evaluation and AI infrastructure.",
+    "Jonathan Atiene is a senior AI product engineer in London. His work includes AI tools for customer research and Docket AI, which turns WhatsApp messages into invoices.",
   url: "https://jonathanatiene.com",
   locale: "en_GB",
   email: "bemijonathan@gmail.com",

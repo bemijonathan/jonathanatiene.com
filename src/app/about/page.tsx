@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
+const introduction =
+  "I’m a senior AI product engineer in London. At Hive Science, I build and test AI workflows that help customer research teams understand how people make decisions.";
+
 export const metadata: Metadata = {
   title: "A little about me",
-  description:
-    "I am a senior AI engineer, researcher and software builder. I study how AI systems reason, remember and act, then turn that research into production software.",
+  description: introduction,
   alternates: { canonical: "/about" },
 };
 
@@ -18,10 +20,7 @@ export default function AboutPage() {
           <div>
             <div className="page-head" style={{ marginBottom: 0 }}>
               <h1 tabIndex={-1}>A little about me</h1>
-              <p className="page-intro">
-                I am a senior AI engineer, researcher and software builder. I study how AI systems
-                reason, remember and act, then turn that research into production software.
-              </p>
+              <p className="page-intro">{introduction}</p>
             </div>
             <p className="about-question">
               What does it take to turn increasingly capable AI models into systems people can
@@ -75,12 +74,11 @@ export default function AboutPage() {
               </p>
             </li>
             <li>
-              <span className="think-role">Applied AI research</span>
+              <span className="think-role">Product design</span>
               <p className="think-copy">
-                Practical machine learning problems where model efficiency, intelligent systems and
-                real-world deployment intersect. Neuroscience and behavioural science show up as
-                supporting lenses, useful when they genuinely inform how a system should be built,
-                evaluated or trusted.
+                For Docket AI, the starting point was where small businesses already talk to
+                customers. A seller can create an invoice in WhatsApp, and the assistant asks
+                for any missing details before it draws up the document.
               </p>
             </li>
           </ul>
@@ -90,17 +88,17 @@ export default function AboutPage() {
           <h2>How I think</h2>
           <ul className="think-list">
             <li>
-              <span className="think-role">Engineer</span>
+              <span className="think-role">Engineering</span>
               <p className="think-copy">
                 Can this system be built, tested, operated and trusted in production?
               </p>
             </li>
             <li>
-              <span className="think-role">Researcher</span>
+              <span className="think-role">Evidence</span>
               <p className="think-copy">What evidence supports the assumptions we are making?</p>
             </li>
             <li>
-              <span className="think-role">Product thinker</span>
+              <span className="think-role">Product design</span>
               <p className="think-copy">
                 How will a human actually understand and use what the system produces?
               </p>
