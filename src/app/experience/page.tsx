@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { websites } from "@/data/websites";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -37,7 +38,9 @@ export default function ExperiencePage() {
                 alt="Hive Science"
                 loading="lazy"
               />
-              <h2 className="exp-company">HiveScience AI</h2>
+              <h2 className="exp-company">
+                <a href={websites.hiveScience}>HiveScience AI</a>
+              </h2>
               <p className="exp-role">Senior AI Engineer</p>
               <p className="exp-dates">Oct 2025 to Present</p>
               <p className="exp-story">
@@ -73,7 +76,9 @@ export default function ExperiencePage() {
                 alt="TrendMind"
                 loading="lazy"
               />
-              <h2 className="exp-company">TrendMind</h2>
+              <h2 className="exp-company">
+                <a href={websites.trendMind}>TrendMind</a>
+              </h2>
               <p className="exp-role">Co-founder and AI Engineer</p>
               <p className="exp-dates">Oct 2024 to Present</p>
               <p className="exp-story">
@@ -106,7 +111,9 @@ export default function ExperiencePage() {
                 alt="CodeRabbit"
                 loading="lazy"
               />
-              <h2 className="exp-company">CodeRabbit</h2>
+              <h2 className="exp-company">
+                <a href={websites.codeRabbit}>CodeRabbit</a>
+              </h2>
               <p className="exp-role">Senior Full Stack Engineer</p>
               <p className="exp-dates">Aug 2023 to Nov 2023</p>
               <p className="exp-story">
@@ -140,7 +147,9 @@ export default function ExperiencePage() {
                 alt="OAK&#x27;S LAB"
                 loading="lazy"
               />
-              <h2 className="exp-company">OAK&#x27;S LAB</h2>
+              <h2 className="exp-company">
+                <a href={websites.oaksLab}>OAK&#x27;S LAB</a>
+              </h2>
               <p className="exp-role">Senior Full Stack Engineer</p>
               <p className="exp-dates">Jul 2022 to Feb 2024</p>
               <p className="exp-story">
@@ -174,13 +183,15 @@ export default function ExperiencePage() {
                 alt="Second Company"
                 loading="lazy"
               />
-              <h2 className="exp-company">Second Company</h2>
+              <h2 className="exp-company">
+                <a href={websites.secondCompany}>Second Company</a>
+              </h2>
               <p className="exp-role">Full Stack Engineer</p>
               <p className="exp-dates">Sep 2021 to Jun 2023</p>
               <p className="exp-story">
-                I worked on iGarage in React Native, improving performance and building native
-                modules, then refactored auth and notifications and built a multi-tenant dashboard
-                system used across clients.
+                I worked on <a href={websites.iGarage}>iGarage</a> in React Native, improving performance
+                and building native modules, then refactored auth and notifications and built a
+                multi-tenant dashboard system used across clients.
               </p>
               <p className="exp-outcome">
                 Shipped: iGarage performance work, native modules, auth and notifications refactor,
@@ -209,7 +220,9 @@ export default function ExperiencePage() {
                 alt="Deposits, swys"
                 loading="lazy"
               />
-              <h2 className="exp-company">Deposits</h2>
+              <h2 className="exp-company">
+                <a href={websites.deposits}>Deposits</a>
+              </h2>
               <p className="exp-role">Full Stack Developer, Lab Head</p>
               <p className="exp-dates">Apr 2021 to Oct 2021</p>
               <p className="exp-story">
@@ -243,7 +256,9 @@ export default function ExperiencePage() {
                 alt="Engage"
                 loading="lazy"
               />
-              <h2 className="exp-company">Engage</h2>
+              <h2 className="exp-company">
+                <a href={websites.engage}>Engage</a>
+              </h2>
               <p className="exp-role">Full Stack Developer</p>
               <p className="exp-dates">Mar 2021 to Apr 2022</p>
               <p className="exp-story">

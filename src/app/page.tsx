@@ -6,6 +6,7 @@ import { WritingRow } from "@/components/related-articles";
 import { experience } from "@/data/experience";
 import { getAllArticles } from "@/lib/content";
 import { site } from "@/lib/site";
+import { websites } from "@/data/websites";
 
 export default async function HomePage() {
   const articles = (await getAllArticles()).filter((article) => !article.draft);
@@ -127,16 +128,18 @@ function Introduction() {
       >
         <div className="lab">Teams I have worked with</div>
         <div className="shipped-row">
-          <Image
-            unoptimized
-            className="logo-hive"
-            src="/images/teams/hive-science.png"
-            alt="Hive Science"
-            width="542"
-            height="113"
-            loading="lazy"
-          />
-          <span className="logo-lockup">
+          <a href={websites.hiveScience}>
+            <Image
+              unoptimized
+              className="logo-hive"
+              src="/images/teams/hive-science.png"
+              alt="Hive Science"
+              width="542"
+              height="113"
+              loading="lazy"
+            />
+          </a>
+          <a className="logo-lockup" href={websites.trendMind}>
             <Image
               unoptimized
               className="logo-trend"
@@ -149,52 +152,62 @@ function Introduction() {
             <span className="word" aria-hidden="true">
               TrendMind
             </span>
-          </span>
-          <Image
-            unoptimized
-            className="logo-cr"
-            src="/images/teams/coderabbit.png"
-            alt="CodeRabbit"
-            width="2094"
-            height="314"
-            loading="lazy"
-          />
-          <Image
-            unoptimized
-            className="logo-oaks"
-            src="/images/teams/oaks-lab.png"
-            alt="OAK'S LAB"
-            width="1584"
-            height="192"
-            loading="lazy"
-          />
-          <Image
-            unoptimized
-            className="logo-second"
-            src="/images/teams/second-company.png"
-            alt="Second Company"
-            width="1108"
-            height="196"
-            loading="lazy"
-          />
-          <Image
-            unoptimized
-            className="logo-swys"
-            src="/images/teams/swys.png"
-            alt="Deposits, swys"
-            width="493"
-            height="150"
-            loading="lazy"
-          />
-          <Image
-            unoptimized
-            className="logo-engage"
-            src="/images/teams/engage.png"
-            alt="Engage"
-            width="1080"
-            height="280"
-            loading="lazy"
-          />
+          </a>
+          <a href={websites.codeRabbit}>
+            <Image
+              unoptimized
+              className="logo-cr"
+              src="/images/teams/coderabbit.png"
+              alt="CodeRabbit"
+              width="2094"
+              height="314"
+              loading="lazy"
+            />
+          </a>
+          <a href={websites.oaksLab}>
+            <Image
+              unoptimized
+              className="logo-oaks"
+              src="/images/teams/oaks-lab.png"
+              alt="OAK'S LAB"
+              width="1584"
+              height="192"
+              loading="lazy"
+            />
+          </a>
+          <a href={websites.secondCompany}>
+            <Image
+              unoptimized
+              className="logo-second"
+              src="/images/teams/second-company.png"
+              alt="Second Company"
+              width="1108"
+              height="196"
+              loading="lazy"
+            />
+          </a>
+          <a href={websites.deposits}>
+            <Image
+              unoptimized
+              className="logo-swys"
+              src="/images/teams/swys.png"
+              alt="Deposits, swys"
+              width="493"
+              height="150"
+              loading="lazy"
+            />
+          </a>
+          <a href={websites.engage}>
+            <Image
+              unoptimized
+              className="logo-engage"
+              src="/images/teams/engage.png"
+              alt="Engage"
+              width="1080"
+              height="280"
+              loading="lazy"
+            />
+          </a>
         </div>
       </section>
     </>
@@ -213,7 +226,7 @@ function SelectedSystems() {
       </div>
 
       <div className="sys-grid">
-        <a className="sys-card" href="https://docketbusiness.com/">
+        <a className="sys-card" href={websites.docket}>
           <div className="film film-docket" aria-hidden="true">
             <div className="chat">
               <div className="bubble">
@@ -249,7 +262,7 @@ function SelectedSystems() {
           </div>
         </a>
 
-        <Link className="sys-card" href="/experience">
+        <a className="sys-card" href={websites.hiveScience}>
           <div className="film film-hive" aria-hidden="true">
             <div className="visual-card">
               <div className="visual-head">
@@ -292,11 +305,11 @@ function SelectedSystems() {
               Processing scaled from roughly 20 runs a month to more than 60 a
               week, helping revenue grow by over 100%.
             </p>
-            <span className="sys-link">See the experience</span>
+            <span className="sys-link">Visit Hive Science</span>
           </div>
-        </Link>
+        </a>
 
-        <Link className="sys-card" href="/projects">
+        <a className="sys-card" href={websites.neurochecklists}>
           <div className="film film-axon" aria-hidden="true">
             <div className="visual-card">
               <p className="answer-q">What does the evidence say?</p>
@@ -327,11 +340,11 @@ function SelectedSystems() {
               More than 70,000 clinical records searched, with structured cited
               answers in under 2.5 seconds.
             </p>
-            <span className="sys-link">Read the project story</span>
+            <span className="sys-link">Visit Neurochecklists</span>
           </div>
-        </Link>
+        </a>
 
-        <Link className="sys-card" href="/projects">
+        <a className="sys-card" href={websites.askHook}>
           <div className="film film-hook" aria-hidden="true">
             <div className="visual-card">
               <table className="evidence-table">
@@ -383,9 +396,9 @@ function SelectedSystems() {
             <p className="sys-outcome">
               More than 500 short-form videos analysed in minutes.
             </p>
-            <span className="sys-link">Read the project story</span>
+            <span className="sys-link">Visit AskHook</span>
           </div>
-        </Link>
+        </a>
       </div>
       <div className="systems-more">
         <Link className="view-all" href="/projects">
@@ -442,7 +455,7 @@ function Expertise() {
               <Link href="/writing/what-should-we-embed-rethinking-representation-in-rag">
                 What should we embed?
               </Link>
-              <Link href="/projects">See Axon</Link>
+              <a href={websites.neurochecklists}>Visit Neurochecklists</a>
             </div>
           </article>
           <article className="depth-item">
@@ -470,7 +483,7 @@ function Expertise() {
             </p>
             <div className="depth-links">
               <Link href="/research">Explore the research</Link>
-              <Link href="/projects">See RAAGR²-Net</Link>
+              <Link href="/projects#project-raagr">See RAAGR²-Net</Link>
             </div>
           </article>
           <article className="depth-item">

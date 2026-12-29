@@ -1,3 +1,5 @@
+import { websites } from "./websites";
+
 export type ProjectType = "Product" | "Open Source" | "Research" | "Archive";
 
 export type Project = {
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     learned:
       "At this scale, orchestration and recovery paths matter as much as analysis quality. A useful agent needs to know what completed, what failed, and what evidence supports each conclusion.",
     tags: ["Agentic Systems", "Multimodal AI", "Structured Outputs"],
+    link: websites.askHook,
     featured: true,
   },
   {
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     learned:
       "Good RAG depends on the representation and reranking strategy around the vector store, not simply the choice of embedding model.",
     tags: ["RAG", "Healthcare AI", "Reranking", "Privacy"],
+    link: websites.neurochecklists,
     featured: true,
   },
   {

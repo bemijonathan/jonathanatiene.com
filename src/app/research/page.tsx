@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { websites } from "@/data/websites";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -31,7 +32,7 @@ export default function ResearchPage() {
                 models that can run closer to the user.
               </p>
               <div className="research-links">
-                <Link href="/projects">See RAAGR²-Net</Link>
+                <Link href="/projects#project-raagr">See RAAGR²-Net</Link>
                 <Link href="/writing/ai-model-pruning-optimization">Read the pruning note</Link>
                 <Link href="/writing/ship-your-own-ai-i-built-a-desktop-app-that-turns-any-dataset-into-a-fine-tuned-model">
                   Local fine-tuning
@@ -52,7 +53,7 @@ export default function ResearchPage() {
                 <Link href="/writing/what-should-we-embed-rethinking-representation-in-rag">
                   What should we embed?
                 </Link>
-                <Link href="/projects">See Axon</Link>
+                <a href={websites.neurochecklists}>Visit Neurochecklists</a>
               </div>
             </div>
           </article>
@@ -67,7 +68,7 @@ export default function ResearchPage() {
               </p>
               <div className="research-links">
                 <Link href="/writing/how-i-do-agentic-coding-in-2026">Agentic coding workflow</Link>
-                <Link href="/experience">HiveScience experience</Link>
+                <Link href="/experience#hive-science">HiveScience experience</Link>
                 <Link href="/#gpu-evaluation" data-cluster-link="evaluation">
                   Open Evaluation
                 </Link>

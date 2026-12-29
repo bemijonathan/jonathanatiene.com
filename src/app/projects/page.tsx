@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectLegacyHash } from "@/components/subpages/project-legacy-hash";
+import { websites } from "@/data/websites";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -55,7 +56,7 @@ export default function ProjectsPage() {
                 </div>
               </dl>
               <div className="project-links">
-                <a href="https://docketbusiness.com">Visit Docket</a>
+                <a href={websites.docket}>Visit Docket</a>
                 <Link href="/writing/introducing-docket-ai-invoices-and-receipts-from-whatsapp">
                   Read the launch essay
                 </Link>
@@ -113,6 +114,9 @@ export default function ProjectsPage() {
                   </dd>
                 </div>
               </dl>
+              <div className="project-links">
+                <a href={websites.askHook}>Visit AskHook</a>
+              </div>
             </div>
             <div className="project-visual film-hook" aria-hidden="true">
               <div className="project-panel">
@@ -193,6 +197,10 @@ export default function ProjectsPage() {
                 </div>
               </dl>
               <div className="project-links">
+                <a href={websites.neurochecklists}>Visit Neurochecklists</a>
+                <a href="https://theneurologylounge.com/2026/08/03/introducing-axon-the-future-of-ai-powered-neurology-search-and-conversation/">
+                  Read the Axon announcement
+                </a>
                 <Link href="/writing/what-should-we-embed-rethinking-representation-in-rag">
                   Read the retrieval essay
                 </Link>
@@ -255,7 +263,7 @@ export default function ProjectsPage() {
                 </div>
               </dl>
               <div className="project-links">
-                <a href="https://trendmind.co">Visit TrendMind</a>
+                <a href={websites.trendMind}>Visit TrendMind</a>
                 <Link href="/experience">See the experience</Link>
               </div>
             </div>
@@ -429,7 +437,7 @@ export default function ProjectsPage() {
           <ul className="archive-list">
             <li className="archive-row" id="coderabbit">
               <h3>
-                <a href="https://www.coderabbit.ai/">CodeRabbit</a>
+                <a href={websites.codeRabbit}>CodeRabbit</a>
               </h3>
               <p>
                 AI-driven contextual code review for engineering teams, built as senior full-stack
@@ -449,18 +457,24 @@ export default function ProjectsPage() {
             </li>
             <li className="archive-row" id="karus-ai">
               <h3>
-                <a href="https://www.oakslab.com/case-studies/karus">Karus AI</a>
+                <a href={websites.karus}>Karus AI</a>
               </h3>
-              <p>AI-driven risk-analytics platform for auto finance.</p>
+              <p>
+                AI-driven risk-analytics platform for auto finance.{" "}
+                <a href="https://www.oakslab.com/case-studies/karus">Read the case study</a>
+              </p>
               <span className="archive-year">2022</span>
             </li>
             <li className="archive-row" id="igarage">
               <h3>
-                <a href="https://apps.apple.com/gb/app/igarage-car-passport/id1117766263">
-                  iGarage
-                </a>
+                <a href={websites.iGarage}>iGarage</a>
               </h3>
-              <p>A mobility platform connecting car-owners, garages, and commercial partners.</p>
+              <p>
+                A mobility platform connecting car-owners, garages, and commercial partners.{" "}
+                <a href="https://apps.apple.com/gb/app/igarage-car-passport/id1117766263">
+                  View on the App Store
+                </a>
+              </p>
               <span className="archive-year">2022</span>
             </li>
             <li className="archive-row" id="talenton">
