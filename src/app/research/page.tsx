@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { websites } from "@/data/websites";
 
-export const metadata: Metadata = {
-  title: "Research",
-  description:
-    "My research sits between artificial intelligence, neuroscience and efficient machine-learning systems.",
-  alternates: { canonical: "/research" },
-};
+export const metadata = pageMetadata(
+  "/research",
+  "Research",
+  "My research sits between artificial intelligence, neuroscience and efficient machine-learning systems.",
+);
 
 export default function ResearchPage() {
   return (

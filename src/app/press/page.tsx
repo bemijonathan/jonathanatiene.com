@@ -1,13 +1,12 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Press & contact",
-  description:
-    "Everything an organiser or journalist should need to prepare an event page or article, without needing to email me.",
-  alternates: { canonical: "/press" },
-};
+export const metadata = pageMetadata(
+  "/press",
+  "Press & contact",
+  "Everything an organiser or journalist should need to prepare an event page or article, without needing to email me.",
+);
 
 export default function PressPage() {
   return (

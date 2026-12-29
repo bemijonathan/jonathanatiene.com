@@ -1,14 +1,13 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "A little about me",
-  description:
-    "I am a senior AI product engineer and software builder. I study how AI systems reason, remember and act, then turn that research into production software.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMetadata(
+  "/about",
+  "A little about me",
+  "I am a senior AI product engineer and software builder. I study how AI systems reason, remember and act, then turn that research into production software.",
+);
 
 export default function AboutPage() {
   return (

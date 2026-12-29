@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getAllArticles, getFeaturedArticles, getTopics } from "@/lib/content";
 import { WritingArchive } from "@/components/writing-archive";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description:
-    "Essays, technical notes and ideas about intelligent systems, agents and the engineering behind them.",
-  alternates: { canonical: "/writing" },
-};
+export const metadata = pageMetadata(
+  "/writing",
+  "Writing",
+  "Essays, technical notes and ideas about intelligent systems, agents and the engineering behind them.",
+);
 
 export default async function WritingIndex() {
   const [all, [featured], topics] = await Promise.all([

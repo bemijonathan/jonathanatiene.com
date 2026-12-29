@@ -14,11 +14,13 @@ export async function GET() {
   const items = articles
     .map((a) => {
       const url = `${site.url}/writing/${a.slug}`;
+      // Keep the original feed identifier stable for existing subscribers.
+      const guid = `https://jonathanatiene.com/writing/${a.slug}`;
       return `
     <item>
       <title>${escape(a.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${guid}</guid>
       <pubDate>${new Date(a.date).toUTCString()}</pubDate>
       <description>${escape(a.description)}</description>
       ${a.topics.map((t) => `<category>${escape(t)}</category>`).join("")}
@@ -32,7 +34,7 @@ export async function GET() {
     <title>${escape(site.name)} — Writing</title>
     <link>${site.url}</link>
     <description>${escape(site.tagline)}</description>
-    <language>en-us</language>
+    <language>en-GB</language>
     <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />
     ${items}
   </channel>

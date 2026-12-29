@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { talks, speakingTopics } from "@/data/talks";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Talks",
-  description:
-    "I speak about AI engineering, agentic systems, open models and the engineering questions emerging as software becomes AI-native.",
-  alternates: { canonical: "/talks" },
-};
+export const metadata = pageMetadata(
+  "/talks",
+  "Talks",
+  "I speak about AI engineering, agentic systems, open models and the engineering questions emerging as software becomes AI-native.",
+);
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {

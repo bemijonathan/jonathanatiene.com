@@ -1,13 +1,12 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { websites } from "@/data/websites";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Teams I have built with, and what changed because of the work. From production AI systems today back to the full stack products that taught me how software survives real users.",
-  alternates: { canonical: "/experience" },
-};
+export const metadata = pageMetadata(
+  "/experience",
+  "Experience",
+  "Teams I have built with, and what changed because of the work. From production AI systems today back to the full stack products that taught me how software survives real users.",
+);
 
 export default function ExperiencePage() {
   return (

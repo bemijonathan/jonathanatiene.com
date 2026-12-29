@@ -3,8 +3,6 @@ import { site } from "@/lib/site";
 import { getAllArticles, getTopics, topicToSlug } from "@/lib/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/writing",
@@ -17,7 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/press",
   ].map((path) => ({
     url: `${site.url}${path}`,
-    lastModified: now,
     changeFrequency: path === "" || path === "/writing" ? "weekly" : "monthly",
     priority: path === "" ? 1 : 0.7,
   }));
@@ -33,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const topics = await getTopics();
   const topicRoutes: MetadataRoute.Sitemap = topics.map((t) => ({
     url: `${site.url}/writing/topics/${topicToSlug(t)}`,
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.6,
   }));

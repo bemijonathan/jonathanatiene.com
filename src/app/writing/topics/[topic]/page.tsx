@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getAllArticles, getArticlesByTopic, getTopicMap, topicToSlug } from "@/lib/content";
 import { WritingArchive } from "@/components/writing-archive";
 import { site } from "@/lib/site";
-import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const all = await getAllArticles();
@@ -23,17 +23,7 @@ export async function generateMetadata({
   const title = `${topic} — Writing`;
   const description = `Essays and notes on ${topic.toLowerCase()} by ${site.name}.`;
 
-  return {
-    title,
-    description,
-    alternates: { canonical: `/writing/topics/${topicSlug}` },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url: `${site.url}/writing/topics/${topicSlug}`,
-    },
-  };
+  return pageMetadata(`/writing/topics/${topicSlug}`, title, description);
 }
 
 export default async function TopicPage({ params }: PageProps<"/writing/topics/[topic]">) {

@@ -1,8 +1,36 @@
+import type { Metadata } from "next";
 import { site } from "./site";
 import type { Article } from "./content";
 
 const abs = (path: string) =>
   path.startsWith("http") ? path : `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+
+export function pageMetadata(path: string, title: string, description: string): Metadata {
+  const shareTitle = `${title} — ${site.name}`;
+  const image = { url: "/images/me.jpg", alt: `Portrait of ${site.name}` };
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: site.name,
+      locale: site.locale,
+      title: shareTitle,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      creator: "@bemijonathan",
+      title: shareTitle,
+      description,
+      images: [image],
+    },
+  };
+}
 
 export function personJsonLd() {
   return {

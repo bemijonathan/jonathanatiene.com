@@ -1,15 +1,14 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ProjectLegacyHash } from "@/components/subpages/project-legacy-hash";
 import { websites } from "@/data/websites";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "I use projects to explore ideas outside proprietary commercial work: agentic systems and AI infrastructure, applied machine-learning research, and tools I want to exist.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata = pageMetadata(
+  "/projects",
+  "Projects",
+  "I use projects to explore ideas outside proprietary commercial work: agentic systems and AI infrastructure, applied machine-learning research, and tools I want to exist.",
+);
 
 export default function ProjectsPage() {
   return (
