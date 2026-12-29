@@ -4,7 +4,7 @@ import { cache } from "react";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 
-export type ArticleFrontmatter = {
+type ArticleFrontmatter = {
   title: string;
   description: string;
   question?: string;
@@ -40,6 +40,12 @@ export type Article = {
   wordCount: number;
   content: string;
 };
+
+export function articleSummary({ slug, title, description, date, topics, readingTimeMinutes, question }: Article) {
+  return { slug, title, description, date, topics, readingTimeMinutes, question };
+}
+
+export type ArticleSummary = ReturnType<typeof articleSummary>;
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -105,11 +111,6 @@ export async function getFeaturedArticles(): Promise<Article[]> {
   const live = all.filter((a) => !a.archived);
   const featured = live.filter((a) => a.featured);
   return featured.length ? featured : live.slice(0, 1);
-}
-
-export async function getLatestArticles(limit = 5): Promise<Article[]> {
-  const all = await getAllArticles();
-  return all.filter((a) => !a.archived).slice(0, limit);
 }
 
 export async function getTopics(): Promise<string[]> {

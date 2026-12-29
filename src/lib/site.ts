@@ -15,15 +15,4 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/bemijonathan/",
     substack: "https://mixedcode.substack.com",
   },
-  themes: [
-    "AI Engineering",
-    "Agentic Systems",
-    "Memory",
-    "AI & Language",
-    "Research",
-    "Career / Engineering",
-    "Notes",
-  ] as const,
 } as const;
-
-export type SiteConfig = typeof site;

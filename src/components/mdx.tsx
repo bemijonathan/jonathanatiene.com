@@ -16,12 +16,7 @@ function Callout({
   children: ReactNode;
   tone?: "note" | "warn" | "insight";
 }) {
-  const toneClass =
-    tone === "warn"
-      ? "border-l-accent"
-      : tone === "insight"
-        ? "border-l-accent"
-        : "border-l-border";
+  const toneClass = tone === "warn" || tone === "insight" ? "border-l-accent" : "border-l-border";
   return (
     <aside
       className={`my-8 border-l-2 ${toneClass} bg-surface/60 px-5 py-4 text-[0.98em] not-italic text-muted`}

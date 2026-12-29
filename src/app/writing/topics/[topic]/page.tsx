@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllArticles, getArticlesByTopic, getTopicMap, topicToSlug } from "@/lib/content";
+import { articleSummary, getArticlesByTopic, getTopicMap } from "@/lib/content";
 import { WritingArchive } from "@/components/writing-archive";
 import { site } from "@/lib/site";
 import { breadcrumbJsonLd, jsonLdString, pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
-  const all = await getAllArticles();
-  const topics = new Set<string>();
-  for (const a of all) for (const t of a.topics) topics.add(t);
-  return [...topics].map((t) => ({ topic: topicToSlug(t) }));
+  const topics = await getTopicMap();
+  return Array.from(topics.keys(), (topic) => ({ topic }));
 }
 
 export async function generateMetadata({
@@ -34,22 +32,9 @@ export default async function TopicPage({ params }: PageProps<"/writing/topics/[
 
   const articles = await getArticlesByTopic(topic);
 
-  const summaries = articles.map(
-    ({ slug, title, description, date, topics, featured, readingTimeMinutes, question }) => ({
-      slug,
-      title,
-      description,
-      date,
-      topics,
-      featured,
-      readingTimeMinutes,
-      question,
-    }),
-  );
-
   return (
     <>
-      <WritingArchive articles={summaries} title={topic} />
+      <WritingArchive articles={articles.map(articleSummary)} title={topic} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

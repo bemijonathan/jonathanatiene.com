@@ -469,16 +469,6 @@
   .cp-note b{color:var(--ink)}
   .cp-src{font-size:13px;color:var(--grey);margin:var(--s12) 0 0;line-height:1.5}
   .cp-src a{color:var(--accent-ink);text-underline-offset:2px}
-  /* flow / stage boards (agentic, pipelines) */
-  .flow-grid{display:grid;gap:var(--s8)}
-  @media(min-width:640px){.flow-grid.cols-4{grid-template-columns:repeat(4,1fr)}.flow-grid.cols-5{grid-template-columns:repeat(5,1fr)}}
-  .stage-card{position:relative;border-radius:13px;background:var(--paper);padding:var(--s12);min-width:0}
-  .stage-card .st-top{display:flex;align-items:center;gap:var(--s8);font-family:var(--font);font-size:13px;font-weight:700}
-  .stage-card .st-sloth{font-size:17px;line-height:1;margin-left:auto}
-  .stage-card p{margin:var(--s8) 0 0;font-size:13.5px;color:var(--grey);line-height:1.5}
-  .stage-card .st-read{margin-top:var(--s8);font-family:var(--font);font-size:12.5px;color:var(--accent-ink);font-weight:700}
-  .stage-card .st-bar{height:5px;border-radius:99px;background:var(--track);margin-top:var(--s8);overflow:hidden}
-  .stage-card .st-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
   /* plots */
   .plot-grid{display:grid;gap:var(--s16)}
   @media(min-width:900px){.plot-grid{grid-template-columns:1fr 1fr}}

@@ -2,20 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Article } from "@/lib/content";
+import type { Article, ArticleSummary } from "@/lib/content";
 import { ListenStrip } from "@/components/writing/listen-strip";
-
-export type ArchiveArticle = Pick<
-  Article,
-  | "slug"
-  | "title"
-  | "description"
-  | "date"
-  | "topics"
-  | "featured"
-  | "readingTimeMinutes"
-  | "question"
->;
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -32,13 +20,14 @@ export function WritingArchive({
   title = "Writing",
   topics = [],
 }: {
-  articles: ArchiveArticle[];
+  articles: ArticleSummary[];
   featured?: Article;
   title?: string;
   topics?: string[];
 }) {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("All");
+  const searchTerm = query.trim().toLowerCase();
   const matches = articles.filter(
     (article) =>
       (topic === "All" ||
@@ -48,7 +37,7 @@ export function WritingArchive({
       [article.title, article.description, article.question, ...article.topics]
         .join(" ")
         .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+        .includes(searchTerm),
   );
 
   return (
